@@ -91,6 +91,11 @@ Não introduza abstrações ou dependências por hábito.
 - Não use React, Vue, Angular, Svelte, TypeScript, bundlers, Tailwind ou
   qualquer etapa de build.
 - Não carregue scripts, estilos, fontes ou imagens de servidores externos.
+- As perguntas das etapas e dos imprevistos ficam no `perguntas.json`, lido
+  pelo jogo ao abrir e editado pela área de administração (`admin.html`)
+  ([ADR-019](doc/ADR-019-perguntas-em-arquivo-e-administracao.md)). As listas
+  `Q` e `EVENTOS[].qs` do `index.html` são só reserva. Para mudar perguntas,
+  altere o `perguntas.json` (ou use a administração), não as listas.
 - O estado da partida fica no objeto `G`; toda ação altera `G` e chama
   `render()`. Não manipule a tela fora desse ciclo.
 - A caderneta `P` (chave `jv1` do `localStorage`) guarda somente recorde,
@@ -103,13 +108,15 @@ Não introduza abstrações ou dependências por hábito.
   `sw.js` ([ADR-002](doc/ADR-002-pwa-com-cache-versionado.md)).
 - Arquivo novo que precise funcionar sem internet deverá entrar na lista
   `FILES` do `sw.js`.
+- O `perguntas.json` é buscado primeiro na internet e o `admin.html` nunca
+  passa pelo cache; mantenha essas duas exceções no `sw.js`.
 - Mantenha `theme_color` e `background_color` do manifesto coerentes com a
   identidade visual.
 
 ## 7. Conteúdo pedagógico
 
 - Toda pergunta deverá ter base no Regimento Interno (RI) ou na Lei Orgânica
-  (LOM) e citar o artigo na posição 6
+  (LOM) e citar o artigo no campo `fonte` (posição 6 nas listas de reserva)
   ([ADR-012](doc/ADR-012-fontes-normativas.md)).
 - Toda alternativa errada deverá ter comentário próprio, que explique por que
   está errada sem revelar a resposta certa

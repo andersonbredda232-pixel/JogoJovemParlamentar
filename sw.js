@@ -5,13 +5,14 @@
    (v31 → v32...). Sem isso, quem já abriu o jogo continua com a versão
    antiga guardada no aparelho.
    ====================================================================== */
-const CACHE = 'jovem-parlamentar-v32';
+const CACHE = 'jovem-parlamentar-v33';
 
 // Arquivos guardados na instalação. Arquivo novo que precise funcionar
 // sem internet entra nesta lista.
 const FILES = [
   './',
   './index.html',
+  './perguntas.json',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -40,8 +41,28 @@ self.addEventListener('activate', event => {
 // Pedidos: abre na hora com a cópia guardada e, ao mesmo tempo, busca a
 // versão nova na internet para a próxima abertura ("stale-while-revalidate").
 // Sem internet e sem cópia, devolve o index.html guardado.
+// Duas exceções (ADR-019):
+//  - perguntas.json: busca primeiro na internet, para as perguntas editadas
+//    na administração chegarem logo; sem internet, usa a cópia guardada;
+//  - admin.html: nunca passa pelo cache; a administração trabalha sempre
+//    com os arquivos reais.
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/admin.html')) return;
+  if (url.pathname.endsWith('/perguntas.json')) {
+    event.respondWith(
+      caches.open(CACHE).then(cache =>
+        fetch(event.request)
+          .then(response => {
+            if (response.ok) cache.put('./perguntas.json', response.clone());
+            return response;
+          })
+          .catch(() => cache.match('./perguntas.json')),
+      ),
+    );
+    return;
+  }
   event.respondWith(
     caches.open(CACHE).then(cache =>
       cache.match(event.request, { ignoreSearch: true }).then(cached => {

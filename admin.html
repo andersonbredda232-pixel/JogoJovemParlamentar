@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<!--
+========================================================================
+JOVEM PARLAMENTAR · ÁREA DE ADMINISTRAÇÃO DAS PERGUNTAS (ADR-019)
+========================================================================
+Página para cadastrar, alterar e excluir as perguntas do jogo sem mexer
+no código. As perguntas ficam no arquivo perguntas.json; o jogo
+(index.html) lê esse arquivo toda vez que abre.
+
+Como funciona:
+  1. A página lê o perguntas.json e mostra as perguntas por etapa e por
+     imprevisto.
+  2. O administrador edita em formulários. As mudanças ficam guardadas
+     só neste computador (rascunho) até ele clicar em Publicar.
+  3. Publicar grava o perguntas.json novo no repositório do GitHub, pela
+     API do GitHub, usando a CHAVE DE ACESSO cadastrada neste computador.
+     O GitHub Pages republica o site em 1 ou 2 minutos.
+  Sem a chave, a página abre e deixa editar e baixar o arquivo, mas não
+  publica. Cada publicação fica no histórico do repositório e pode ser
+  desfeita pelo botão Histórico.
+
+Para usar em outro repositório (outra Câmara), troque REPOSITORIO abaixo.
+Se o jogo for para um servidor próprio, só a função publicar() muda.
+Nada desta página é guardado em cache pelo sw.js.
+========================================================================
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#323380">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+    <title>Administração das perguntas · Jovem Parlamentar</title>
+    <style>
+@font-face { font-family: "Bebas Neue"; src: url("./fontes/bebas-neue.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Montserrat; src: url("./fontes/montserrat.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+
+/* Mesmas cores e fontes do jogo (bloco CORES do index.html) */
+:root {
+  --anil: #323380; --anil-escuro: #26276a; --tecla-anil: #1c1d55;
+  --titulo: #323380; --fundo: #f6f6fc; --painel: #fff; --claro: #ececf8; --claro2: #d9daf2;
+  --borda: #e1e2ef; --linha: #e9eaf3; --borda-botao: #cdcfe3; --tecla-clara: #b9bcd8;
+  --texto: #1d1f33; --texto2: #545773; --vermelho: #c4242a; --ouro: #c98a00; --verde: #1d7a46;
+  --veu: rgba(26, 27, 70, 0.62);
+  --fonte-titulo: "Bebas Neue", "Arial Narrow", Arial, sans-serif;
+  --fonte-texto: Montserrat, Arial, Helvetica, sans-serif;
+  --raio-cartao: 14px; --raio-botao: 10px; --tecla: 4px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--fundo); }
+body { margin: 0; color: var(--texto); font: 500 15px/1.45 var(--fonte-texto); min-height: 100dvh; border-top: 4px solid var(--anil); display: flex; flex-direction: column; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, .t { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: .5px; text-transform: uppercase; color: var(--titulo); }
+.ico { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; }
+:focus-visible { outline: 3px solid #f2c300; outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Cabeçalho */
+header { background: var(--painel); border-bottom: 1px solid var(--borda); }
+.cab { max-width: 1280px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cab img { height: 44px; width: auto; }
+.cab .tit { border-left: 1px solid var(--borda); padding-left: 16px; }
+.cab .tit h1 { font-size: 26px; line-height: 1; }
+.cab .tit span { font-size: 12.5px; color: var(--texto2); }
+.cab .dir { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Botões (mesmo desenho de tecla do jogo) */
+button, .bt { font: 700 14.5px var(--fonte-texto); color: var(--anil); background: var(--painel); border: 2px solid var(--borda-botao); border-bottom: var(--tecla) solid var(--tecla-clara); border-radius: 12px; padding: 9px 14px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; transition: transform .08s, border-bottom-width .08s, background-color .12s; }
+button:hover:not(:disabled), .bt:hover { background: var(--claro); border-color: var(--claro2); border-bottom-color: var(--tecla-clara); }
+button:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.go { background: var(--anil); color: #fff; border: 0; border-bottom: var(--tecla) solid var(--tecla-anil); }
+.go:hover:not(:disabled) { background: var(--anil-escuro); }
+.perigo { color: var(--vermelho); }
+.perigo:hover:not(:disabled) { background: #fbeaea; border-color: #efc4c6; }
+.lk { border: 0; background: none; min-height: 36px; padding: 6px 8px; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.lk:hover:not(:disabled) { background: none; }
+.lk:active:not(:disabled) { transform: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px var(--fonte-texto); padding: 5px 10px; border-radius: 999px; background: var(--claro); color: var(--anil); white-space: nowrap; }
+.chip.ok { background: #e6f4ec; color: var(--verde); }
+.chip.al { background: #fff4d9; color: #7a5300; }
+.chip.er { background: #fbeaea; color: var(--vermelho); }
+
+/* Barra de publicação */
+.barra { background: var(--anil); color: #fff; position: sticky; top: 0; z-index: 5; }
+.barra > div { max-width: 1280px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.barra .info { font-size: 13.5px; line-height: 1.35; }
+.barra .info b { font-weight: 700; }
+.barra .acoes { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.barra button { border-color: rgba(255,255,255,.35); border-bottom-color: rgba(0,0,0,.25); background: transparent; color: #fff; }
+.barra button:hover:not(:disabled) { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); border-bottom-color: rgba(0,0,0,.25); }
+.barra .pub { background: #fff; color: var(--anil); border-color: #fff; border-bottom-color: #b9bcd8; }
+.barra .pub:hover:not(:disabled) { background: var(--claro); border-color: var(--claro); border-bottom-color: #b9bcd8; }
+.barra .pend { display: inline-flex; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #f2c300; color: #1d1f33; font-size: 12.5px; font-weight: 800; align-items: center; justify-content: center; }
+
+/* Avisos */
+.avisos { max-width: 1280px; margin: 0 auto; width: 100%; padding: 0 20px; }
+.aviso { margin-top: 14px; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--raio-cartao); background: var(--painel); border: 1px solid var(--borda); border-left: 5px solid var(--anil); font-size: 14px; }
+.aviso .ico { width: 22px; height: 22px; color: var(--anil); margin-top: 1px; }
+.aviso.er { border-left-color: var(--vermelho); } .aviso.er .ico { color: var(--vermelho); }
+.aviso.ok { border-left-color: var(--verde); } .aviso.ok .ico { color: var(--verde); }
+.aviso.al { border-left-color: var(--ouro); } .aviso.al .ico { color: var(--ouro); }
+.aviso .tx { flex: 1; }
+.aviso .ac { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Corpo: grupos à esquerda, conteúdo à direita */
+main { flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 18px 20px 40px; display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: start; }
+nav.grupos { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio-cartao); padding: 10px; position: sticky; top: 92px; }
+nav.grupos h2 { font-size: 18px; padding: 8px 8px 4px; }
+nav.grupos h2 + ul { margin-bottom: 8px; }
+nav.grupos ul { list-style: none; margin: 0; padding: 0; }
+nav.grupos button { width: 100%; justify-content: space-between; border: 0; border-radius: 10px; min-height: 40px; padding: 8px 10px; color: var(--texto); font-weight: 600; font-size: 14px; text-align: left; }
+nav.grupos button:active:not(:disabled) { transform: none; }
+nav.grupos button[aria-current="true"] { background: var(--anil); color: #fff; }
+nav.grupos button .n { font-size: 12px; font-weight: 700; color: var(--texto2); background: var(--claro); border-radius: 999px; padding: 2px 8px; }
+nav.grupos button[aria-current="true"] .n { background: rgba(255,255,255,.18); color: #fff; }
+nav.grupos button .ponto { width: 8px; height: 8px; border-radius: 50%; background: #f2c300; display: inline-block; margin-left: 6px; }
+.sel-grupo { display: none; }
+
+.card { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio-cartao); }
+.topo-grupo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.topo-grupo h2 { font-size: 32px; line-height: 1; }
+.topo-grupo .sub { color: var(--texto2); font-size: 13.5px; }
+.topo-grupo .dir { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.busca { position: relative; margin-bottom: 12px; }
+.busca .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--texto2); }
+input[type=search], input[type=password], input[type=text], textarea { width: 100%; font: 500 15px/1.4 var(--fonte-texto); color: var(--texto); background: var(--painel); border: 2px solid var(--borda-botao); border-radius: 10px; padding: 10px 12px; }
+input[type=search] { padding-left: 42px; min-height: 46px; }
+textarea { resize: vertical; min-height: 46px; }
+input:focus, textarea:focus { outline: none; border-color: var(--anil); box-shadow: 0 0 0 3px var(--claro2); }
+
+.lista { display: grid; gap: 10px; }
+.item { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: start; padding: 14px; cursor: pointer; text-align: left; width: 100%; color: var(--texto); border: 1px solid var(--borda); border-bottom: 1px solid var(--borda); border-radius: var(--raio-cartao); font-weight: 500; min-height: 0; }
+.item:hover:not(:disabled) { border-color: var(--claro2); background: #fbfbff; border-bottom-color: var(--claro2); }
+.item:active:not(:disabled) { transform: none; }
+.item .num { font: 400 22px/1 var(--fonte-titulo); color: var(--anil); background: var(--claro); border-radius: 8px; text-align: center; padding: 6px 0 4px; }
+.item .enun { font-weight: 700; font-size: 15px; line-height: 1.35; }
+.item .det { font-size: 13px; color: var(--texto2); margin-top: 4px; display: flex; gap: 6px 14px; flex-wrap: wrap; }
+.item .det .ico { color: var(--verde); }
+.item .tags { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.item.excl { opacity: .55; }
+.vazio { padding: 28px; text-align: center; color: var(--texto2); }
+
+/* Editor */
+.ed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 20px; align-items: start; }
+.voltar { margin: -4px 0 8px -8px; }
+.form { padding: 18px; display: grid; gap: 16px; }
+.campo label, .campo .rot { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--texto); }
+.campo .ajuda { font-weight: 500; font-size: 12.5px; color: var(--texto2); }
+.campo .cont { font-weight: 600; font-size: 12px; color: var(--texto2); white-space: nowrap; }
+.campo .cont.longo { color: #7a5300; }
+.campo.erro textarea, .campo.erro input { border-color: var(--vermelho); }
+.campo .msg { color: var(--vermelho); font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+.bloco { border: 1px solid var(--borda); border-radius: 12px; padding: 14px; display: grid; gap: 12px; }
+.bloco.certa { border-left: 5px solid var(--verde); }
+.bloco.errada { border-left: 5px solid var(--vermelho); }
+.bloco h3 { font: 700 13px var(--fonte-texto); text-transform: uppercase; letter-spacing: .6px; display: flex; align-items: center; gap: 6px; }
+.bloco.certa h3 { color: var(--verde); }
+.bloco.errada h3 { color: var(--vermelho); }
+.erradas { display: grid; gap: 12px; }
+.acoes-ed { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--linha); padding-top: 16px; }
+.acoes-ed .esq { margin-right: auto; }
+.lembra { font-size: 12.5px; color: var(--texto2); }
+
+/* Prévia */
+.previa { position: sticky; top: 92px; padding: 14px; }
+.previa h3 { font: 700 13px var(--fonte-texto); text-transform: uppercase; letter-spacing: .6px; color: var(--texto2); display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.abas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.abas button { min-height: 34px; padding: 5px 10px; font-size: 13px; border-width: 1px; border-bottom-width: 2px; }
+.abas button[aria-pressed="true"] { background: var(--anil); color: #fff; border-color: var(--anil); border-bottom-color: var(--tecla-anil); }
+.tela-previa { background: var(--fundo); border-radius: 12px; padding: 12px; border: 1px solid var(--borda); }
+.previa .nota { font-size: 12px; color: var(--texto2); margin-top: 8px; }
+
+/* Janelas (chave, histórico, confirmação) */
+dialog { border: 0; border-radius: 16px; padding: 0; width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); color: var(--texto); box-shadow: 0 20px 60px rgba(26,27,70,.3); }
+dialog::backdrop { background: var(--veu); }
+.jan { padding: 20px; display: grid; gap: 14px; }
+.jan h2 { font-size: 28px; line-height: 1; }
+.jan ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
+.jan .acoes { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.jan .acoes .esq { margin-right: auto; }
+.jan code { background: var(--claro); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+.hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 50vh; overflow: auto; }
+.hist li { display: flex; gap: 12px; align-items: center; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; }
+.hist li div { flex: 1; font-size: 13.5px; }
+.hist li small { display: block; color: var(--texto2); }
+
+footer { border-top: 1px solid var(--borda); background: var(--painel); font-size: 12.5px; color: var(--texto2); }
+footer div { max-width: 1280px; margin: 0 auto; padding: 12px 20px; }
+
+/* Celular */
+@media (max-width: 960px) {
+  .barra { position: static; }
+  main { grid-template-columns: 1fr; padding: 14px 14px 32px; }
+  nav.grupos { display: none; }
+  .sel-grupo { display: block; margin-bottom: 12px; }
+  .sel-grupo select { width: 100%; font: 700 15px var(--fonte-texto); color: var(--anil); padding: 10px 12px; min-height: 46px; border: 2px solid var(--borda-botao); border-radius: 10px; background: var(--painel); }
+  .ed { grid-template-columns: 1fr; }
+  .previa { position: static; }
+  .cab { padding: 10px 14px; }
+  .cab img { height: 34px; }
+  .cab .tit { border: 0; padding: 0; width: 100%; order: 3; }
+  .barra > div, .avisos { padding-left: 14px; padding-right: 14px; }
+  .barra .acoes { margin-left: 0; width: 100%; }
+  .barra .acoes button { flex: 1; }
+  .topo-grupo h2 { font-size: 28px; }
+  .item { grid-template-columns: 30px 1fr; }
+  .item .tags { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="cab">
+        <img src="./logo-camara.webp" alt="Câmara Municipal de Campinas">
+        <div class="tit"><h1>Administração das perguntas</h1><span>Jogo Jovem Parlamentar</span></div>
+        <div class="dir">
+          <span id="estadoChave"></span>
+          <button type="button" data-a="chave"></button>
+          <a class="bt" href="./index.html" target="_blank" rel="noopener" data-ico="arrow-square-out">Abrir o jogo</a>
+        </div>
+      </div>
+    </header>
+    <div class="barra" role="region" aria-label="Publicação">
+      <div>
+        <div class="info" id="info" aria-live="polite">Carregando as perguntas…</div>
+        <div class="acoes">
+          <button type="button" data-a="historico" data-ico="clock-counter-clockwise">Histórico</button>
+          <button type="button" data-a="baixar" data-ico="download-simple">Baixar arquivo</button>
+          <button type="button" data-a="descartar" data-ico="arrow-counter-clockwise">Descartar alterações</button>
+          <button type="button" class="pub" data-a="publicar" data-ico="cloud-arrow-up">Publicar no jogo</button>
+        </div>
+      </div>
+    </div>
+    <div class="avisos" id="avisos" aria-live="polite"></div>
+    <main id="app"></main>
+    <footer><div>Câmara Municipal de Campinas · Jogo Jovem Parlamentar · Área de administração. As alterações só chegam aos jogadores depois de <b>Publicar no jogo</b>.</div></footer>
+
+    <dialog id="dlg"></dialog>
+
+    <script>
+/* ======================================================================
+   CONFIGURAÇÃO
+   REPOSITORIO: onde o perguntas.json é publicado (GitHub).
+   LIMITES: tamanho recomendado de cada texto, para caber bem na tela do
+   celular. Passar do limite só gera um aviso; não impede publicar.
+   ====================================================================== */
+const REPOSITORIO = { dono: 'andersonbredda232-pixel', nome: 'JogoJovemParlamentar', ramo: 'main', arquivo: 'perguntas.json' };
+const LIMITES = { pergunta: 160, certa: 80, texto: 80, comentario: 220, explicacao: 220, fonte: 60 };
+const MINIMO_POR_ETAPA = 6; // abaixo disso, a mesma pergunta se repete muito numa partida
+const GUARDA = { chave: 'jp-admin-chave', rascunho: 'jp-admin-rascunho' };
+const API = `https://api.github.com/repos/${REPOSITORIO.dono}/${REPOSITORIO.nome}`;
+
+const ICONES = {"fonte": "<path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/>", "fechar": "<path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"/>", "certo": "<path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/>", "pencil-simple": "<path d=\"M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z\"/>", "plus": "<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>", "trash": "<path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/>", "magnifying-glass": "<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>", "cloud-arrow-up": "<path d=\"M178.34,165.66,160,147.31V208a8,8,0,0,1-16,0V147.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.32ZM160,40A88.08,88.08,0,0,0,81.29,88.68,64,64,0,1,0,72,216h40a8,8,0,0,0,0-16H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.12A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,100.8,66,8,8,0,0,0,3.2,15.34,7.9,7.9,0,0,0,3.2-.68A88,88,0,0,0,160,40Z\"/>", "download-simple": "<path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z\"/>", "key": "<path d=\"M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z\"/>", "arrow-left": "<path d=\"M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z\"/>", "eye": "<path d=\"M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z\"/>", "warning": "<path d=\"M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z\"/>", "check-circle": "<path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>", "arrow-counter-clockwise": "<path d=\"M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z\"/>", "x": "<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>", "copy": "<path d=\"M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z\"/>", "question": "<path d=\"M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>", "list": "<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z\"/>", "arrow-square-out": "<path d=\"M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z\"/>", "clock-counter-clockwise": "<path d=\"M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z\"/>"};
+const ico = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICONES[n] || ''}</svg>`;
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = s => document.querySelector(s);
+const guardado = {
+  ler(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  gravar(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
+
+/* ======================================================================
+   ESTADO
+     publicado  o perguntas.json como está no ar (com o sha do GitHub)
+     trabalho   a cópia que o administrador edita
+     grupo      etapa ou imprevisto aberto · editando: pergunta aberta
+   Cada pergunta recebe, só aqui, um _id e o texto original (_orig), para
+   a página saber o que é novo, alterado ou excluído. Esses campos não
+   vão para o arquivo.
+   ====================================================================== */
+let E = { publicado: null, sha: null, trabalho: null, grupo: 'etapas:0', editando: null, busca: '', aba: 'pergunta', avisos: [], somenteLeitura: true, ocupado: false };
+let proximoId = 1;
+
+const limpa = p => ({ pergunta: p.pergunta, certa: p.certa, erradas: p.erradas.map(e => ({ texto: e.texto, comentario: e.comentario })), explicacao: p.explicacao, fonte: p.fonte });
+const marca = dados => {
+  for (const tipo of ['etapas', 'imprevistos'])
+    for (const g of dados[tipo]) for (const p of g.perguntas) { p._id = proximoId++; p._orig = JSON.stringify(limpa(p)); }
+  return dados;
+};
+const copia = d => JSON.parse(JSON.stringify(d));
+const paraArquivo = d => ({
+  formato: d.formato || 1, versao: d.versao, atualizado: d.atualizado,
+  etapas: d.etapas.map(g => ({ id: g.id, nome: g.nome, perguntas: g.perguntas.map(limpa) })),
+  imprevistos: d.imprevistos.map(g => ({ id: g.id, nome: g.nome, perguntas: g.perguntas.map(limpa) })),
+});
+const grupoAtual = () => { const [tipo, i] = E.grupo.split(':'); return E.trabalho[tipo][+i]; };
+const situacao = p => (!p._orig ? 'nova' : p._orig != JSON.stringify(limpa(p)) ? 'alterada' : '');
+
+// Alterações em relação ao que está publicado
+function pendencias() {
+  if (!E.trabalho) return { novas: 0, alteradas: 0, excluidas: 0, total: 0 };
+  let novas = 0, alteradas = 0, restantes = 0;
+  const orig = new Set();
+  for (const tipo of ['etapas', 'imprevistos']) for (const g of E.publicado[tipo]) for (const p of g.perguntas) orig.add(p._orig + '|' + tipo + g.id);
+  const vistos = new Set();
+  for (const tipo of ['etapas', 'imprevistos'])
+    for (const g of E.trabalho[tipo])
+      for (const p of g.perguntas) {
+        const s = situacao(p);
+        if (s == 'nova') novas++;
+        else { if (s == 'alterada') alteradas++; vistos.add(p._orig + '|' + tipo + g.id); }
+      }
+  restantes = [...orig].filter(o => !vistos.has(o)).length;
+  return { novas, alteradas, excluidas: restantes, total: novas + alteradas + restantes };
+}
+function pendenciasGrupo(g, tipo) {
+  const pub = E.publicado[tipo].find(x => x.id == g.id);
+  return g.perguntas.some(p => situacao(p)) || (pub && pub.perguntas.length != g.perguntas.length);
+}
+
+/* ======================================================================
+   CONFERÊNCIA DAS PERGUNTAS
+   problemas(p) devolve { campo: mensagem } do que impede publicar.
+   avisosGrupo() devolve avisos que não impedem publicar.
+   ====================================================================== */
+function problemas(p) {
+  const r = {};
+  const vazio = t => !String(t || '').trim();
+  if (vazio(p.pergunta)) r.pergunta = 'Escreva o enunciado.';
+  if (vazio(p.certa)) r.certa = 'Escreva a resposta certa.';
+  p.erradas.forEach((e, i) => {
+    if (vazio(e.texto)) r['texto' + i] = 'Escreva a alternativa errada.';
+    if (vazio(e.comentario)) r['comentario' + i] = 'Explique por que esta alternativa está errada.';
+  });
+  if (vazio(p.explicacao)) r.explicacao = 'Escreva a explicação mostrada depois do acerto.';
+  if (vazio(p.fonte)) r.fonte = 'Indique a fonte (ex.: RI, art. 128, VI).';
+  const alts = [p.certa, ...p.erradas.map(e => e.texto)].map(t => String(t || '').trim().toLowerCase());
+  alts.forEach((t, i) => {
+    if (t && alts.indexOf(t) != i) r[i ? 'texto' + (i - 1) : 'certa'] = 'Esta alternativa repete outra. As quatro precisam ser diferentes.';
+  });
+  return r;
+}
+function avisosGrupo(g, tipo) {
+  const a = [];
+  if (tipo == 'etapas' && g.perguntas.length < MINIMO_POR_ETAPA)
+    a.push(`Esta etapa tem ${g.perguntas.length} ${g.perguntas.length == 1 ? 'pergunta' : 'perguntas'}. Recomendamos pelo menos ${MINIMO_POR_ETAPA}, para não repetir pergunta na mesma partida.`);
+  if (tipo == 'etapas' && g.id == 'prefeitura' && !g.perguntas.some(p => /vet/i.test(p.pergunta)))
+    a.push('Nenhuma pergunta desta etapa fala de veto no enunciado. Quando o Prefeito vetar, o jogo vai usar qualquer pergunta da Prefeitura.');
+  const enunciados = g.perguntas.map(p => p.pergunta.trim().toLowerCase());
+  if (enunciados.some((t, i) => t && enunciados.indexOf(t) != i)) a.push('Há perguntas com o mesmo enunciado neste grupo.');
+  return a;
+}
+function todasComProblema() {
+  const r = [];
+  for (const tipo of ['etapas', 'imprevistos'])
+    E.trabalho[tipo].forEach((g, gi) => g.perguntas.forEach((p, i) => { if (Object.keys(problemas(p)).length) r.push({ g, tipo, gi, i, p }); }));
+  return r;
+}
+
+/* ======================================================================
+   GITHUB: leitura e publicação do perguntas.json
+   ====================================================================== */
+const chave = () => guardado.ler(GUARDA.chave);
+const cabecalhos = (k = chave()) => ({ Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(k ? { Authorization: `Bearer ${k}` } : {}) });
+const deBase64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const paraBase64 = t => {
+  const bytes = new TextEncoder().encode(t);
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+function erroGitHub(status) {
+  if (status == 401) return 'A chave de acesso é inválida ou venceu. Cadastre uma chave nova.';
+  if (status == 403) return 'A chave de acesso não tem permissão para alterar arquivos neste repositório.';
+  if (status == 404) return 'Não encontrei o repositório ou o arquivo. Confira se a chave dá acesso ao repositório ' + REPOSITORIO.nome + '.';
+  if (status == 409 || status == 422) return 'CONFLITO';
+  return 'O GitHub não respondeu como esperado (código ' + status + '). Tente de novo em alguns minutos.';
+}
+async function lerDoGitHub(ref = REPOSITORIO.ramo) {
+  const r = await fetch(`${API}/contents/${REPOSITORIO.arquivo}?ref=${encodeURIComponent(ref)}`, { headers: cabecalhos(), cache: 'no-store' });
+  if (!r.ok) throw new Error(erroGitHub(r.status));
+  const j = await r.json();
+  return { dados: JSON.parse(deBase64(j.content)), sha: j.sha };
+}
+async function lerDoSite() {
+  const r = await fetch(`./${REPOSITORIO.arquivo}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error('Não consegui abrir o arquivo perguntas.json deste site.');
+  return { dados: await r.json(), sha: null };
+}
+async function publicar(dados, mensagem) {
+  const corpo = { message: mensagem, content: paraBase64(JSON.stringify(dados, null, 2) + '\n'), branch: REPOSITORIO.ramo, ...(E.sha ? { sha: E.sha } : {}) };
+  const r = await fetch(`${API}/contents/${REPOSITORIO.arquivo}`, { method: 'PUT', headers: { ...cabecalhos(), 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+  if (!r.ok) throw new Error(erroGitHub(r.status));
+  return (await r.json()).content.sha;
+}
+
+/* ======================================================================
+   CARREGAR
+   ====================================================================== */
+async function carregar() {
+  E.ocupado = true; desenhar();
+  try {
+    let lido;
+    if (chave()) {
+      try { lido = await lerDoGitHub(); E.somenteLeitura = false; }
+      catch (e) { aviso('er', e.message + ' Abri as perguntas em modo de leitura.'); lido = await lerDoSite(); E.somenteLeitura = true; }
+    } else { lido = await lerDoSite(); E.somenteLeitura = true; }
+    E.publicado = marca(lido.dados);
+    E.sha = lido.sha;
+    E.trabalho = copia(E.publicado);
+    oferecerRascunho();
+  } catch (e) {
+    aviso('er', e.message);
+  }
+  E.ocupado = false;
+  desenhar();
+}
+
+// Rascunho: a cópia de trabalho fica guardada neste computador a cada mudança.
+function guardarRascunho() {
+  if (!E.trabalho) return;
+  const p = pendencias();
+  if (!p.total) return guardado.gravar(GUARDA.rascunho, null);
+  guardado.gravar(GUARDA.rascunho, JSON.stringify({ quando: Date.now(), versao: E.publicado.versao, trabalho: E.trabalho }));
+}
+function oferecerRascunho() {
+  let r;
+  try { r = JSON.parse(guardado.ler(GUARDA.rascunho) || 'null'); } catch { r = null; }
+  if (!r || !r.trabalho) return;
+  const quando = new Date(r.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  const outra = r.versao != E.publicado.versao;
+  aviso(outra ? 'al' : '', `Há alterações não publicadas feitas neste computador em ${quando}.` +
+    (outra ? ' Atenção: depois delas, outra versão das perguntas foi publicada. Ao recuperar, você pode desfazer o que foi publicado depois.' : ''),
+    [['Recuperar alterações', () => { E.trabalho = r.trabalho; for (const t of ['etapas', 'imprevistos']) for (const g of E.trabalho[t]) for (const p of g.perguntas) proximoId = Math.max(proximoId, (p._id || 0) + 1); E.editando = null; desenhar(); }],
+     ['Descartar', () => guardado.gravar(GUARDA.rascunho, null)]], 'rascunho');
+}
+
+/* ======================================================================
+   AVISOS
+   ====================================================================== */
+function aviso(tipo, texto, botoes = [], id = '') {
+  E.avisos = E.avisos.filter(a => !id || a.id != id);
+  E.avisos.push({ tipo, texto, botoes, id: id || String(Math.random()) });
+  desenharAvisos();
+}
+function desenharAvisos() {
+  const icone = { er: 'warning', al: 'warning', ok: 'check-circle', '': 'question' };
+  $('#avisos').innerHTML = E.avisos.map((a, k) => `<div class="aviso ${a.tipo}">${ico(icone[a.tipo] ?? 'question')}<div class="tx">${a.texto}${a.botoes.length ? `<div class="ac">${a.botoes.map((b, j) => `<button type="button" data-aviso="${k}:${j}">${esc(b[0])}</button>`).join('')}</div>` : ''}</div><button type="button" class="lk" data-fecha="${k}" aria-label="Fechar aviso">${ico('x')}</button></div>`).join('');
+}
+$('#avisos').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-aviso],[data-fecha]');
+  if (!b) return;
+  if (b.dataset.fecha != null) { E.avisos.splice(+b.dataset.fecha, 1); return desenharAvisos(); }
+  const [k, j] = b.dataset.aviso.split(':').map(Number);
+  const a = E.avisos[k];
+  E.avisos.splice(k, 1);
+  a.botoes[j][1]();
+  desenharAvisos();
+});
+
+/* ======================================================================
+   TELAS
+   ====================================================================== */
+function desenhar() {
+  desenharCabecalho();
+  desenharBarra();
+  desenharAvisos();
+  const app = $('#app');
+  if (!E.trabalho) { app.innerHTML = `<div class="card vazio" style="grid-column:1/-1">${E.ocupado ? 'Carregando as perguntas…' : 'Não foi possível carregar as perguntas.'}</div>`; return; }
+  app.innerHTML = vGrupos() + `<section>${E.editando ? vEditor() : vLista()}</section>`;
+  if (E.editando) { atualizarPrevia(); }
+  guardarRascunho();
+}
+function desenharCabecalho() {
+  const tem = !!chave();
+  $('#estadoChave').innerHTML = tem
+    ? (E.somenteLeitura && E.trabalho ? `<span class="chip er">${ico('warning')}Chave com problema</span>` : `<span class="chip ok">${ico('check-circle')}Chave cadastrada</span>`)
+    : `<span class="chip al">${ico('key')}Sem chave: só leitura</span>`;
+  $('[data-a=chave]').innerHTML = ico('key') + (tem ? 'Chave de acesso' : 'Cadastrar chave');
+}
+function desenharBarra() {
+  const p = pendencias();
+  const d = E.publicado;
+  const quando = d && d.atualizado ? new Date(d.atualizado).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+  $('#info').innerHTML = !d ? (E.ocupado ? 'Carregando as perguntas…' : 'Perguntas não carregadas')
+    : `Versão publicada: <b>${d.versao}</b>${quando ? ` · ${quando}` : ''}<br>` +
+      (p.total ? `<span class="pend">${p.total}</span> ${p.total == 1 ? 'alteração' : 'alterações'} ainda não ${p.total == 1 ? 'publicada' : 'publicadas'} (${[p.novas && `${p.novas} ${p.novas == 1 ? 'nova' : 'novas'}`, p.alteradas && `${p.alteradas} ${p.alteradas == 1 ? 'alterada' : 'alteradas'}`, p.excluidas && `${p.excluidas} ${p.excluidas == 1 ? 'excluída' : 'excluídas'}`].filter(Boolean).join(', ')})` : 'Nenhuma alteração pendente.');
+  $('[data-a=publicar]').disabled = !p.total || E.ocupado;
+  $('[data-a=descartar]').disabled = !p.total || E.ocupado;
+  $('[data-a=baixar]').disabled = !E.trabalho;
+  $('[data-a=historico]').disabled = !chave() || E.somenteLeitura;
+}
+function vGrupos() {
+  const item = (tipo, g, i) => `<li><button type="button" data-a="grupo" data-v="${tipo}:${i}" aria-current="${E.grupo == tipo + ':' + i}"><span>${esc(g.nome)}${pendenciasGrupo(g, tipo) ? '<span class="ponto" title="Tem alterações não publicadas"></span>' : ''}</span><span class="n">${g.perguntas.length}</span></button></li>`;
+  const opc = (tipo, g, i) => `<option value="${tipo}:${i}" ${E.grupo == tipo + ':' + i ? 'selected' : ''}>${esc(g.nome)} (${g.perguntas.length})</option>`;
+  return `<nav class="grupos" aria-label="Grupos de perguntas"><h2>Etapas</h2><ul>${E.trabalho.etapas.map((g, i) => item('etapas', g, i)).join('')}</ul><h2>Imprevistos</h2><ul>${E.trabalho.imprevistos.map((g, i) => item('imprevistos', g, i)).join('')}</ul></nav>
+<div class="sel-grupo"><label class="sr" for="selGrupo">Grupo de perguntas</label><select id="selGrupo" data-a="grupoSel"><optgroup label="Etapas">${E.trabalho.etapas.map((g, i) => opc('etapas', g, i)).join('')}</optgroup><optgroup label="Imprevistos">${E.trabalho.imprevistos.map((g, i) => opc('imprevistos', g, i)).join('')}</optgroup></select></div>`;
+}
+function vLista() {
+  const g = grupoAtual();
+  const tipo = E.grupo.split(':')[0];
+  const termo = E.busca.trim().toLowerCase();
+  const itens = g.perguntas.map((p, i) => ({ p, i })).filter(({ p }) => !termo || JSON.stringify(limpa(p)).toLowerCase().includes(termo));
+  const avisos = avisosGrupo(g, tipo);
+  return `<div class="topo-grupo"><div><h2>${esc(g.nome)}</h2><p class="sub">${tipo == 'etapas' ? 'Etapa do tabuleiro' : 'Casa de imprevisto'} · ${g.perguntas.length} ${g.perguntas.length == 1 ? 'pergunta' : 'perguntas'}</p></div>
+<div class="dir"><button type="button" class="go" data-a="nova">${ico('plus')}Nova pergunta</button></div></div>
+${avisos.map(t => `<div class="aviso al" style="margin:0 0 12px">${ico('warning')}<div class="tx">${t}</div></div>`).join('')}
+<div class="busca">${ico('magnifying-glass')}<label class="sr" for="busca">Buscar nas perguntas deste grupo</label><input type="search" id="busca" placeholder="Buscar nas perguntas deste grupo" value="${esc(E.busca)}"></div>
+<div class="lista">${itens.length ? itens.map(({ p, i }) => {
+    const s = situacao(p), prob = Object.keys(problemas(p)).length;
+    return `<button type="button" class="item card" data-a="editar" data-v="${i}"><span class="num">${i + 1}</span><span><span class="enun">${esc(p.pergunta) || '<i>(sem enunciado)</i>'}</span><span class="det"><span>${ico('certo')} ${esc(p.certa)}</span><span>${ico('fonte')} ${esc(p.fonte)}</span></span></span><span class="tags">${prob ? `<span class="chip er">${ico('warning')}Incompleta</span>` : ''}${s == 'nova' ? '<span class="chip">Nova</span>' : s == 'alterada' ? '<span class="chip al">Alterada</span>' : ''}</span></button>`;
+  }).join('') : `<div class="card vazio">${termo ? 'Nenhuma pergunta encontrada com esse texto.' : 'Este grupo ainda não tem perguntas.'}</div>`}</div>`;
+}
+function vEditor() {
+  const g = grupoAtual();
+  const { i, p, nova } = E.editando;
+  const prob = E.editando.conferir ? problemas(p) : {};
+  const campo = (chaveCampo, rotulo, valor, limite, ajuda = '', linhas = 2) => {
+    const n = String(valor || '').length;
+    return `<div class="campo ${prob[chaveCampo] ? 'erro' : ''}"><label for="c-${chaveCampo}"><span>${rotulo}${ajuda ? ` <span class="ajuda">${ajuda}</span>` : ''}</span><span class="cont ${n > limite ? 'longo' : ''}" data-cont="${chaveCampo}">${n}/${limite}</span></label>
+<textarea id="c-${chaveCampo}" data-campo="${chaveCampo}" data-limite="${limite}" rows="${linhas}">${esc(valor)}</textarea>${prob[chaveCampo] ? `<p class="msg">${prob[chaveCampo]}</p>` : ''}</div>`;
+  };
+  return `<button type="button" class="lk voltar" data-a="voltar">${ico('arrow-left')}Voltar para ${esc(g.nome)}</button>
+<div class="topo-grupo"><div><h2>${nova ? 'Nova pergunta' : 'Pergunta ' + (i + 1)}</h2><p class="sub">${esc(g.nome)}</p></div></div>
+<div class="ed"><form class="card form" id="form" novalidate>
+${campo('pergunta', 'Enunciado', p.pergunta, LIMITES.pergunta, '', 3)}
+<div class="bloco certa"><h3>${ico('check-circle')}Resposta certa</h3>
+${campo('certa', 'Alternativa certa', p.certa, LIMITES.certa)}
+${campo('explicacao', 'Explicação', p.explicacao, LIMITES.explicacao, '(aparece depois do acerto)', 3)}
+${campo('fonte', 'Fonte', p.fonte, LIMITES.fonte, '(ex.: RI, art. 128, VI)', 1)}</div>
+<div class="erradas">${p.erradas.map((e, k) => `<div class="bloco errada"><h3>${ico('x')}Errada ${'ABC'[k]}</h3>
+${campo('texto' + k, 'Alternativa errada ' + 'ABC'[k], e.texto, LIMITES.texto)}
+${campo('comentario' + k, 'Por que está errada?', e.comentario, LIMITES.comentario, '(aparece no pop-up quando o jogador escolhe esta)', 3)}</div>`).join('')}</div>
+<div class="acoes-ed">${nova ? '' : `<button type="button" class="perigo esq" data-a="excluir">${ico('trash')}Excluir pergunta</button>`}
+<button type="button" data-a="voltar">Cancelar</button>
+<button type="submit" class="go">${ico('check-circle')}Salvar pergunta</button></div>
+<p class="lembra">Salvar guarda a pergunta neste computador. Para ela chegar ao jogo, clique depois em <b>Publicar no jogo</b>.</p>
+</form>
+<aside class="card previa" aria-label="Prévia"><h3>${ico('eye')}Prévia no jogo (celular)</h3>
+<div class="abas" role="group" aria-label="O que mostrar">${[['pergunta', 'Pergunta'], ['certa', 'Ao acertar'], ['e0', 'Errada A'], ['e1', 'Errada B'], ['e2', 'Errada C']].map(([v, t]) => `<button type="button" data-a="aba" data-v="${v}" aria-pressed="${E.aba == v}">${t}</button>`).join('')}</div>
+<div class="tela-previa" id="previa"></div>
+<p class="nota">No jogo, a ordem das alternativas é sorteada a cada vez.</p></aside></div>`;
+}
+
+/* ======================================================================
+   PRÉVIA: usa o próprio estilo do jogo (lido do index.html), dentro de
+   uma área isolada, para a pergunta aparecer como o jogador vai ver.
+   ====================================================================== */
+let estiloJogo = null;
+fetch('./index.html', { cache: 'no-store' }).then(r => r.text()).then(html => {
+  const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  // a prévia usa sempre o desenho do celular, que cabe na coluna da prévia
+  estiloJogo = css.replace(/:root\b/g, ':host').replace(/@font-face\s*{[^}]*}/g, '')
+    .replace(/@media \(min-width: 860px\)/g, '@media (min-width: 99999px)').replace(/@media \(max-width: 859px\)/g, '@media all') +
+    `:host{display:block;font:500 15px/1.45 var(--fonte-texto);color:var(--texto)}
+     .pv{display:grid;gap:12px;pointer-events:none}.ov{position:relative;inset:auto;padding:12px;border-radius:12px;min-height:0;z-index:0}
+     .ms.so-texto{margin:0}#o button:disabled{cursor:default}`;
+  if (E.editando) atualizarPrevia();
+}).catch(() => {});
+const ICO_JOGO = n => `<svg class="ico" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor">${ICONES[n] || ''}</svg>`;
+function atualizarPrevia() {
+  const alvo = $('#previa');
+  if (!alvo || !E.editando) return;
+  const p = E.editando.p;
+  const ops = [p.certa, ...p.erradas.map(e => e.texto)];
+  const botoes = cls => `<div id="o">${ops.map((t, i) => `<button tabindex="-1" class="${cls(i)}">${esc(t) || '&nbsp;'}</button>`).join('')}</div>`;
+  let html;
+  if (E.aba == 'pergunta') html = `<div class="card qc">${esc(p.pergunta)}</div>${botoes(() => '')}`;
+  else if (E.aba == 'certa') html = `<div class="ms so-texto"><div class="bb"><b>Isso mesmo!</b> ${esc(p.explicacao)}<br><span class="rf">${esc(p.fonte)}</span></div></div><div class="card qc">${esc(p.pergunta)}</div>${botoes(i => (i == 0 ? 'okb' : ''))}`;
+  else {
+    const k = +E.aba[1], e = p.erradas[k];
+    html = `<div class="ov"><div class="corr"><div class="tt"><span class="xx" aria-hidden="true">${ICO_JOGO('fechar')}</span><div><small>Resposta errada</small><b>Não foi desta vez</b></div></div>
+<div class="cp"><div class="esc"><small>Você escolheu</small><s>${esc(e.texto)}</s></div><div class="por"><small>Por que não?</small><p id="pd">${esc(e.comentario)}</p><span class="rf">${ICO_JOGO('fonte')}Fonte da pergunta: ${esc(p.fonte)}</span></div>
+<button class="go" tabindex="-1">OK</button></div></div></div>`;
+  }
+  if (!alvo.shadowRoot) alvo.attachShadow({ mode: 'open' });
+  alvo.shadowRoot.innerHTML = estiloJogo ? `<style>${estiloJogo}</style><div class="pv">${html}</div>` : `<div style="font-size:13px;color:#545773">Carregando a prévia…</div>`;
+}
+
+/* ======================================================================
+   AÇÕES
+   ====================================================================== */
+const ACT = {
+  grupo(v) { E.grupo = v; E.editando = null; E.busca = ''; desenhar(); scrollTo(0, 0); },
+  nova() {
+    E.editando = { i: grupoAtual().perguntas.length, nova: true, p: { _id: proximoId++, pergunta: '', certa: '', erradas: [0, 1, 2].map(() => ({ texto: '', comentario: '' })), explicacao: '', fonte: '' } };
+    E.aba = 'pergunta'; desenhar(); scrollTo(0, 0); $('#c-pergunta').focus();
+  },
+  editar(v) { const p = grupoAtual().perguntas[+v]; E.editando = { i: +v, nova: false, p: copia(p) }; E.aba = 'pergunta'; desenhar(); scrollTo(0, 0); },
+  voltar() { E.editando = null; desenhar(); },
+  aba(v) { E.aba = v; document.querySelectorAll('[data-a=aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v == v)); atualizarPrevia(); },
+  salvar() {
+    const ed = E.editando, prob = problemas(ed.p);
+    if (Object.keys(prob).length) { ed.conferir = true; desenhar(); const c = document.querySelector('.campo.erro textarea'); c && c.focus(); return; }
+    const g = grupoAtual();
+    for (const k of ['pergunta', 'certa', 'explicacao', 'fonte']) ed.p[k] = ed.p[k].trim();
+    ed.p.erradas.forEach(e => { e.texto = e.texto.trim(); e.comentario = e.comentario.trim(); });
+    if (ed.nova) g.perguntas.push(ed.p); else g.perguntas[ed.i] = ed.p;
+    E.editando = null;
+    scrollTo(0, 0);
+    aviso('ok', ed.nova ? 'Pergunta cadastrada. Para ela chegar ao jogo, clique em <b>Publicar no jogo</b>.' : 'Pergunta alterada. Para a mudança chegar ao jogo, clique em <b>Publicar no jogo</b>.', [], 'salvo');
+    desenhar();
+  },
+  excluir() {
+    const g = grupoAtual(), { i } = E.editando;
+    if (g.perguntas.length <= 1) return confirmar('Não é possível excluir', 'Cada grupo precisa de pelo menos uma pergunta. Cadastre outra antes de excluir esta.', null);
+    confirmar('Excluir esta pergunta?', `“${esc(g.perguntas[i].pergunta)}”<br><br>Ela sai do jogo na próxima publicação. Até lá, dá para desfazer em <b>Descartar alterações</b>.`, () => {
+      g.perguntas.splice(i, 1);
+      E.editando = null;
+      aviso('ok', 'Pergunta excluída. Para a exclusão chegar ao jogo, clique em <b>Publicar no jogo</b>.', [], 'salvo');
+      desenhar();
+    }, 'Excluir');
+  },
+  descartar() {
+    confirmar('Descartar as alterações?', 'Todas as alterações ainda não publicadas serão perdidas, e as perguntas voltam a ficar como estão no jogo.', () => {
+      E.trabalho = copia(E.publicado); E.editando = null;
+      guardado.gravar(GUARDA.rascunho, null);
+      aviso('ok', 'Alterações descartadas.', [], 'salvo');
+      desenhar();
+    }, 'Descartar');
+  },
+  baixar() {
+    const dados = paraArquivo(E.trabalho);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2) + '\n'], { type: 'application/json' }));
+    a.download = 'perguntas.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  },
+  async publicar() {
+    const ruins = todasComProblema();
+    if (ruins.length) {
+      const r = ruins[0];
+      E.grupo = `${r.tipo}:${r.gi}`; E.editando = { i: r.i, nova: false, p: copia(r.p), conferir: true }; desenhar();
+      return aviso('er', `Há ${ruins.length} ${ruins.length == 1 ? 'pergunta incompleta' : 'perguntas incompletas'}. Abri a primeira (${esc(r.g.nome)}, pergunta ${r.i + 1}): corrija e publique de novo.`, [], 'publicar');
+    }
+    if (!chave() || E.somenteLeitura) return ACT.chave('Para publicar, cadastre a chave de acesso deste computador.');
+    const p = pendencias();
+    const resumo = [p.novas && `${p.novas} ${p.novas == 1 ? 'nova' : 'novas'}`, p.alteradas && `${p.alteradas} ${p.alteradas == 1 ? 'alterada' : 'alteradas'}`, p.excluidas && `${p.excluidas} ${p.excluidas == 1 ? 'excluída' : 'excluídas'}`].filter(Boolean).join(', ');
+    confirmar('Publicar no jogo?', `Serão publicadas ${p.total} ${p.total == 1 ? 'alteração' : 'alterações'} (${resumo}). O jogo é atualizado para todos em 1 ou 2 minutos.`, async () => {
+      E.ocupado = true; desenharBarra();
+      const dados = paraArquivo(E.trabalho);
+      dados.versao = (E.publicado.versao || 0) + 1;
+      dados.atualizado = new Date().toISOString();
+      try {
+        E.sha = await publicar(dados, `Perguntas: versão ${dados.versao} (${resumo})`);
+        E.publicado = marca(copia(dados)); E.trabalho = copia(E.publicado); E.editando = null;
+        guardado.gravar(GUARDA.rascunho, null);
+        E.avisos = E.avisos.filter(a => a.id != 'salvo' && a.id != 'publicar');
+        aviso('ok', `Publicado! Versão ${dados.versao} das perguntas. Em 1 ou 2 minutos o jogo já mostra as mudanças para quem abrir.`, [], 'publicar');
+      } catch (e) {
+        if (e.message == 'CONFLITO')
+          aviso('er', 'Outra pessoa publicou as perguntas depois que você abriu esta página. Para não apagar o trabalho dela, baixe o arquivo com as suas alterações (Baixar arquivo), recarregue a página e refaça as mudanças.', [['Baixar arquivo', ACT.baixar], ['Recarregar', () => location.reload()]], 'publicar');
+        else aviso('er', esc(e.message), [], 'publicar');
+      }
+      E.ocupado = false; desenhar();
+    }, 'Publicar');
+  },
+  chave(motivo = '') {
+    const tem = !!chave();
+    abrir(`<form class="jan" method="dialog" id="fChave"><h2>Chave de acesso</h2>
+${motivo ? `<div class="aviso al" style="margin:0">${ico('warning')}<div class="tx">${motivo}</div></div>` : ''}
+<p>A chave é a senha que permite a este computador <b>publicar</b> as perguntas. Ela fica guardada só neste navegador. Para criar uma (uma vez só, com a conta do GitHub dona do jogo):</p>
+<ol><li>Entre no GitHub e abra <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>.</li>
+<li>Clique em <b>Generate new token</b>, dê um nome (ex.: <code>Administração das perguntas</code>) e escolha a validade.</li>
+<li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <code>${esc(REPOSITORIO.nome)}</code>.</li>
+<li>Em <b>Permissions → Repository permissions → Contents</b>, escolha <b>Read and write</b>.</li>
+<li>Clique em <b>Generate token</b>, copie a chave e cole abaixo.</li></ol>
+<div class="campo"><label for="inChave">Chave</label><input type="password" id="inChave" autocomplete="off" placeholder="github_pat_…"></div>
+<p id="msgChave" class="lembra" aria-live="polite">Não use esta página em computador compartilhado sem remover a chave depois.</p>
+<div class="acoes">${tem ? `<button type="button" class="perigo esq" id="remChave">${ico('trash')}Remover chave deste computador</button>` : ''}<button type="button" value="" id="cancChave">Cancelar</button><button type="submit" class="go">${ico('check-circle')}Testar e guardar</button></div></form>`);
+    $('#cancChave').onclick = () => $('#dlg').close();
+    if (tem) $('#remChave').onclick = () => { guardado.gravar(GUARDA.chave, null); $('#dlg').close(); E.somenteLeitura = true; desenhar(); aviso('ok', 'Chave removida deste computador. A página continua em modo de leitura.', [], 'chave'); };
+    $('#fChave').onsubmit = async ev => {
+      ev.preventDefault();
+      const k = $('#inChave').value.trim();
+      const msg = $('#msgChave');
+      if (!k) { msg.textContent = 'Cole a chave no campo acima.'; return; }
+      msg.textContent = 'Testando a chave…';
+      try {
+        const r = await fetch(API, { headers: cabecalhos(k) });
+        if (!r.ok) throw new Error(erroGitHub(r.status));
+        const repo = await r.json();
+        if (!repo.permissions || !repo.permissions.push) throw new Error('A chave abre o repositório, mas não tem permissão para alterar arquivos (Contents: Read and write).');
+        guardado.gravar(GUARDA.chave, k);
+        $('#dlg').close();
+        aviso('ok', 'Chave guardada. Este computador já pode publicar as perguntas.', [], 'chave');
+        const pend = pendencias().total ? E.trabalho : null;
+        await carregar();
+        if (pend) { E.trabalho = pend; desenhar(); }
+      } catch (e) { msg.innerHTML = `<b style="color:var(--vermelho)">${esc(e.message)}</b>`; }
+    };
+  },
+  async historico() {
+    abrir(`<div class="jan"><h2>Histórico de publicações</h2><p>As últimas publicações das perguntas. Para desfazer uma mudança, carregue uma versão anterior e publique de novo.</p><ul class="hist" id="hist"><li><div>Carregando…</div></li></ul><div class="acoes"><button type="button" id="fecharH">Fechar</button></div></div>`);
+    $('#fecharH').onclick = () => $('#dlg').close();
+    try {
+      const r = await fetch(`${API}/commits?path=${REPOSITORIO.arquivo}&sha=${REPOSITORIO.ramo}&per_page=15`, { headers: cabecalhos() });
+      if (!r.ok) throw new Error(erroGitHub(r.status));
+      const lista = await r.json();
+      $('#hist').innerHTML = lista.map((c, i) => `<li><div><b>${esc(c.commit.message.split('\n')[0])}</b><small>${new Date(c.commit.author.date).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} · ${esc(c.commit.author.name)}${i == 0 ? ' · <b>versão atual</b>' : ''}</small></div>${i ? `<button type="button" data-sha="${c.sha}">Carregar esta versão</button>` : ''}</li>`).join('') || '<li><div>Nenhuma publicação encontrada.</div></li>';
+      $('#hist').onclick = async ev => {
+        const b = ev.target.closest('[data-sha]');
+        if (!b) return;
+        b.disabled = true; b.textContent = 'Carregando…';
+        try {
+          const { dados } = await lerDoGitHub(b.dataset.sha);
+          marca(dados);
+          // volta o texto original de cada pergunta para o que está publicado hoje, para a página mostrar as diferenças
+          const atuais = new Map();
+          for (const t of ['etapas', 'imprevistos']) for (const g of E.publicado[t]) for (const p of g.perguntas) atuais.set(t + g.id + p._orig, p._orig);
+          for (const t of ['etapas', 'imprevistos']) for (const g of dados[t]) for (const p of g.perguntas) { const o = JSON.stringify(limpa(p)); p._orig = atuais.has(t + g.id + o) ? o : null; }
+          E.trabalho = { ...copia(E.publicado), etapas: dados.etapas, imprevistos: dados.imprevistos };
+          E.editando = null;
+          $('#dlg').close();
+          aviso('al', 'Versão anterior carregada como alteração. Confira as perguntas e clique em <b>Publicar no jogo</b> para ela voltar a valer, ou em <b>Descartar alterações</b> para desistir.', [], 'salvo');
+          desenhar();
+        } catch (e) { b.textContent = 'Erro: ' + e.message; }
+      };
+    } catch (e) { $('#hist').innerHTML = `<li><div>${esc(e.message)}</div></li>`; }
+  },
+};
+
+// Janela de confirmação
+function abrir(html) { const d = $('#dlg'); d.innerHTML = html; if (!d.open) d.showModal(); }
+function confirmar(titulo, texto, sim, rotulo = 'Confirmar') {
+  abrir(`<div class="jan"><h2>${titulo}</h2><p>${texto}</p><div class="acoes">${sim ? `<button type="button" id="naoC">Cancelar</button><button type="button" class="go" id="simC">${rotulo}</button>` : `<button type="button" class="go" id="naoC">Entendi</button>`}</div></div>`);
+  $('#naoC').onclick = () => $('#dlg').close();
+  if (sim) $('#simC').onclick = () => { $('#dlg').close(); sim(); };
+}
+
+/* ======================================================================
+   EVENTOS DA PÁGINA
+   ====================================================================== */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-a]');
+  if (!b || b.tagName == 'SELECT' || !ACT[b.dataset.a] || b.disabled) return;
+  ACT[b.dataset.a](b.dataset.v);
+});
+document.addEventListener('change', ev => { if (ev.target.id == 'selGrupo') ACT.grupo(ev.target.value); });
+document.addEventListener('submit', ev => { if (ev.target.id == 'form') { ev.preventDefault(); ACT.salvar(); } });
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id == 'busca') {
+    E.busca = t.value;
+    const pos = t.selectionStart;
+    desenhar();
+    const n = $('#busca'); n.focus(); n.setSelectionRange(pos, pos);
+    return;
+  }
+  if (!t.dataset.campo || !E.editando) return;
+  const c = t.dataset.campo, p = E.editando.p;
+  if (/^texto\d$/.test(c)) p.erradas[+c[5]].texto = t.value;
+  else if (/^comentario\d$/.test(c)) p.erradas[+c[10]].comentario = t.value;
+  else p[c] = t.value;
+  const cont = document.querySelector(`[data-cont="${c}"]`);
+  cont.textContent = `${t.value.length}/${t.dataset.limite}`;
+  cont.classList.toggle('longo', t.value.length > +t.dataset.limite);
+  // a prévia mostra a parte que está sendo escrita
+  const aba = /\d$/.test(c) ? 'e' + c.slice(-1) : c == 'explicacao' || c == 'fonte' ? 'certa' : 'pergunta';
+  if (E.aba != aba) ACT.aba(aba);
+  else atualizarPrevia();
+});
+addEventListener('beforeunload', ev => { if (pendencias().total) { guardarRascunho(); ev.preventDefault(); ev.returnValue = ''; } });
+document.querySelectorAll('[data-ico]').forEach(b => (b.innerHTML = ico(b.dataset.ico) + b.innerHTML));
+
+carregar();
+    </script>
+  </body>
+</html>

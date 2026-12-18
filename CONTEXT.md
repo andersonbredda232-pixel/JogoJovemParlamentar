@@ -43,7 +43,10 @@ Responsável: Anderson Bredda, Câmara Municipal de Campinas.
 
 - Um único `index.html` com tudo embutido, sem framework nem build (ADR-001).
 - PWA com service worker *stale-while-revalidate* e cache versionado (ADR-002).
-- Conteúdo em constantes JavaScript comentadas (ADR-003).
+- Conteúdo em constantes JavaScript comentadas (ADR-003), exceto as
+  perguntas: ficam no `perguntas.json`, editado pela área de administração
+  `admin.html`, que publica pela API do GitHub com chave de acesso; as
+  listas `Q` e `EVENTOS[].qs` do código são só reserva (ADR-019).
 - `localStorage` só para recorde, leis e nome, na chave `jv1`
   (ADR-009).
 
@@ -153,6 +156,11 @@ Responsável: Anderson Bredda, Câmara Municipal de Campinas.
   “Casa X de 21”, botão “Prosseguir” no lugar de “Entrar”.
 - Glossário de termos nas perguntas: pronto, mas fora do jogo até a troca
   das perguntas (cada explicação não pode entregar nenhuma resposta).
+- v33 (ADR-019), pedida por Anderson em 18/12/2026: perguntas no
+  `perguntas.json` e área de administração (`admin.html`) para cadastrar,
+  alterar, excluir e publicar perguntas sem programador, com prévia no
+  estilo do jogo, conferência do formato, rascunho, histórico e chave de
+  acesso do GitHub. O jogo continua PWA e igual para quem joga.
 
 ## 6. Pendências
 

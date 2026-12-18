@@ -21,6 +21,9 @@ jovem_parlamentar_pwa/
 ├── LICENSE                  licença do projeto
 ├── README.md                este arquivo
 ├── index.html               o jogo inteiro: estilos, conteúdo, motor e imagens
+├── perguntas.json           as perguntas do jogo (editadas pela administração)
+├── admin.html               área de administração das perguntas (ADR-019)
+├── logo-camara.webp         logo da Câmara usado na administração
 ├── sw.js                    service worker (funcionamento sem internet)
 ├── manifest.webmanifest     dados de instalação do PWA
 ├── icon-*.png, apple-touch-icon.png, favicon-32.png
@@ -79,7 +82,7 @@ Service Workers → Unregister**.
 ## Publicar no GitHub Pages
 
 1. Rode os testes (veja abaixo).
-2. Aumente a versão do cache em `sw.js` (`v32` → `v33`).
+2. Aumente a versão do cache em `sw.js` (`v33` → `v34`).
 3. Faça o commit em `main` e envie com `git push`.
 4. Em **Settings → Pages**, a origem deve ser a branch `main` e a pasta onde
    está `index.html`.
@@ -89,24 +92,53 @@ Service Workers → Unregister**.
 ### Versão do cache (obrigatório a cada publicação)
 
 ```js
-const CACHE = 'jovem-parlamentar-v32';
+const CACHE = 'jovem-parlamentar-v33';
 ```
 
 Sempre que qualquer arquivo publicado mudar, troque o número. Sem isso,
 aparelhos que já abriram o jogo continuam com a versão antiga. Se um arquivo
 novo precisar funcionar sem internet, inclua-o também na lista `FILES`.
 
-## Como editar o conteúdo
+Exceção: publicar perguntas pela administração **não** exige trocar o número.
+O `sw.js` busca o `perguntas.json` primeiro na internet.
 
-Todo o conteúdo fica na parte **3. CONTEÚDO** do `index.html`. Cada lista tem,
-acima dela, um comentário com os campos.
+## Como editar as perguntas (administração)
+
+As perguntas das etapas e dos imprevistos ficam no arquivo `perguntas.json` e
+são editadas pela **área de administração**, sem mexer no código
+([ADR-019](doc/ADR-019-perguntas-em-arquivo-e-administracao.md)):
+
+1. Abra `https://andersonbredda232-pixel.github.io/JogoJovemParlamentar/admin.html`.
+2. Na primeira vez, clique em **Cadastrar chave** e siga os passos da janela
+   para criar a chave de acesso no GitHub (*fine-grained token*, só para este
+   repositório, com **Contents: Read and write**).
+3. Escolha a etapa ou o imprevisto, clique numa pergunta para alterá-la ou em
+   **Nova pergunta**. A prévia mostra como ela aparece no jogo.
+4. Clique em **Salvar pergunta**. As mudanças ficam como rascunho neste
+   computador.
+5. Clique em **Publicar no jogo**. Em 1 ou 2 minutos o jogo já mostra as
+   perguntas novas.
+
+A página não deixa publicar pergunta incompleta. O botão **Histórico** carrega
+uma publicação anterior para desfazer uma mudança, e **Baixar arquivo** gera o
+`perguntas.json` para quem não tem a chave.
+
+O jogo lê o `perguntas.json` ao abrir. Se não conseguir (por exemplo, aberto
+com dois cliques, sem servidor), usa as perguntas de reserva das listas `Q` e
+`EVENTOS` do `index.html`. Essas listas não precisam acompanhar as mudanças
+feitas na administração.
+
+## Como editar o restante do conteúdo
+
+O restante do conteúdo fica na parte **3. CONTEÚDO** do `index.html`. Cada
+lista tem, acima dela, um comentário com os campos.
 
 | Lista | O que guarda |
 |---|---|
 | `ETAPAS` | as 7 etapas da tramitação, com nome, ícone, o que acontece nela (`local`), resumo ao terminar (`feito`) e fala do Legis |
 | `CASAS` | as 21 casas do tabuleiro (pergunta, imprevisto ou carta) |
-| `Q` | o banco de perguntas, uma lista por etapa |
-| `EVENTOS` | os imprevistos sorteados e suas perguntas |
+| `Q` | perguntas de reserva de cada etapa (as que valem estão no `perguntas.json`) |
+| `EVENTOS` | os imprevistos sorteados (as perguntas que valem estão no `perguntas.json`) |
 | `CARTAS` | as cartas de Sorte ou Azar |
 | `CARGOS` | os cargos alcançados conforme as estrelas |
 | `REGRAS` | vidas, meses de mandato, custos e estrelas por tentativa |
@@ -122,9 +154,10 @@ pacote `@phosphor-icons/core`, pasta `assets/regular`) só o conteúdo de
 dentro do `<svg>` e cole no lugar do desenho antigo. Use o nome da chave no
 campo `ic` das listas ou em `ico('nome')`.
 
-### Acrescentar uma pergunta
+### Formato das perguntas de reserva no código
 
-Cada pergunta é uma lista de 10 textos:
+Use a administração para acrescentar perguntas. Nas listas de reserva do
+código, cada pergunta é uma lista de 10 textos:
 
 | Posição | Conteúdo |
 |---|---|
@@ -162,11 +195,12 @@ antes de publicar.
 
 ## Testes
 
-A pasta [`testes/`](testes/README.md) tem dois roteiros:
+A pasta [`testes/`](testes/README.md) tem três roteiros:
 
 ```bash
 python3 testes/partidas.py   # 30 partidas automáticas: regras e erros de JavaScript
 python3 testes/telas.py      # capturas de tela, botões de 44 px e rolagem horizontal
+python3 testes/administracao.py  # leitura do perguntas.json e área de administração
 ```
 
 ## Regras do jogo (resumo)

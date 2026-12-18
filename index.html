@@ -16,7 +16,9 @@ MAPA DESTE ARQUIVO (procure pelos títulos em MAIÚSCULAS)
   2. PÁGINA           <body>   cabeçalho com o logo, área #app e rodapé
   3. CONTEÚDO         <script> perguntas, imprevistos, cartas e regras
                                ← é a única parte a editar para mudar
-                                 o conteúdo do jogo
+                                 o conteúdo do jogo. As PERGUNTAS ficam
+                                 no perguntas.json e são editadas na
+                                 área de administração (admin.html).
   4. MOTOR            <script> regras, telas e botões
   5. IMAGENS          <script> ícones, ilustrações e logo (não editar)
   6. APLICATIVO       <script> registra o sw.js (uso sem internet)
@@ -2285,9 +2287,12 @@ const CASAS = [
      7  comentário da errada A  ┐ aparecem no pop-up quando o jogador
      8  comentário da errada B  │ escolhe aquela errada (modelo de
      9  comentário da errada C  ┘ Crowder: explica por que está errada)
-   Para acrescentar: copie uma linha inteira, cole abaixo e troque os
-   textos. Cada texto fica entre aspas duplas; não use aspas duplas dentro
-   dele. Mantenha pelo menos 6 perguntas por etapa.
+   IMPORTANTE (ADR-019): as perguntas que valem no jogo ficam no arquivo
+   perguntas.json e são editadas na área de administração (admin.html),
+   sem mexer neste código. As listas abaixo são as perguntas DE RESERVA:
+   o jogo só as usa se não conseguir ler o perguntas.json (por exemplo,
+   aberto com dois cliques no arquivo, sem servidor). Elas não precisam
+   acompanhar cada mudança feita na administração.
    ---------------------------------------------------------------------- */
 const Q = {
 protocolo:[
@@ -2479,10 +2484,54 @@ const COMO_JOGAR = [
 /* ----------------------------------------------------------------------
    VETO: em 1 de cada 3 partidas o Prefeito veta o projeto, e a Câmara
    derruba o veto respondendo uma destas perguntas. Hoje reaproveita as
-   perguntas da Prefeitura que falam de veto; para usar perguntas próprias,
-   troque por uma lista no mesmo formato de Q.
+   perguntas da Prefeitura que falam de veto (com "vet" no enunciado). Se
+   nenhuma falar de veto, usa todas as da Prefeitura.
    ---------------------------------------------------------------------- */
-const VETO = Q.prefeitura.filter(q => /vet/i.test(q[0]));
+const perguntasDeVeto = () => {
+  const v = Q.prefeitura.filter(q => /vet/i.test(q[0]));
+  return v.length ? v : Q.prefeitura;
+};
+let VETO = perguntasDeVeto();
+
+/* ----------------------------------------------------------------------
+   PERGUNTAS ATUALIZADAS: leitura do perguntas.json (ADR-019)
+   Ao abrir, o jogo busca o perguntas.json, editado na área de
+   administração (admin.html), e troca as perguntas de reserva pelas do
+   arquivo: as das 7 etapas e as dos imprevistos. A troca nunca acontece
+   no meio de uma partida: se o arquivo chegar durante o jogo, as perguntas
+   novas entram na partida seguinte. Etapa ou imprevisto com pergunta
+   incompleta no arquivo fica com as perguntas de reserva.
+   Formato de cada pergunta no arquivo:
+     { "pergunta", "certa", "erradas": [{ "texto", "comentario" } × 3],
+       "explicacao", "fonte" }
+   ---------------------------------------------------------------------- */
+let PERGUNTAS_NOVAS = null; // lidas do arquivo, esperando a próxima partida
+function lerPerguntas(dados) {
+  const texto = t => typeof t == 'string' && t.trim() != '';
+  const completa = p => p && [p.pergunta, p.certa, p.explicacao, p.fonte].every(texto) &&
+    Array.isArray(p.erradas) && p.erradas.length == 3 && p.erradas.every(e => e && texto(e.texto) && texto(e.comentario));
+  // mesmo formato de Q: lista de 10 textos
+  const comoLista = p => [p.pergunta, p.certa, ...p.erradas.map(e => e.texto), p.explicacao, p.fonte, ...p.erradas.map(e => e.comentario)];
+  const lista = ps => (Array.isArray(ps) && ps.length && ps.every(completa) ? ps.map(comoLista) : null);
+  const novas = { etapas: {}, imprevistos: {} };
+  for (const e of dados.etapas || []) if (Q[e.id] && lista(e.perguntas)) novas.etapas[e.id] = lista(e.perguntas);
+  for (const e of dados.imprevistos || []) if (EVENTOS.some(v => v.id == e.id) && lista(e.perguntas)) novas.imprevistos[e.id] = lista(e.perguntas);
+  return novas;
+}
+function usarPerguntasNovas() {
+  if (!PERGUNTAS_NOVAS) return;
+  Object.assign(Q, PERGUNTAS_NOVAS.etapas);
+  for (const ev of EVENTOS) if (PERGUNTAS_NOVAS.imprevistos[ev.id]) ev.qs = PERGUNTAS_NOVAS.imprevistos[ev.id];
+  VETO = perguntasDeVeto();
+  PERGUNTAS_NOVAS = null;
+}
+fetch('./perguntas.json', { cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then(dados => {
+    PERGUNTAS_NOVAS = lerPerguntas(dados);
+    if (typeof G == 'undefined' || G.tela != 'jogo') usarPerguntasNovas(); // fora da partida, troca já
+  })
+  .catch(() => {}); // sem o arquivo, ficam as perguntas de reserva
 
 const EXEMPLOS = ['Institui a Semana Municipal da Leitura nas escolas','Cria o programa Praça Viva de cuidado com as praças','Institui o Dia Municipal do Skate'];
     </script>
@@ -2759,6 +2808,7 @@ function iniciar() {
   }
   P.nome = nome; // lembra o nome para a próxima visita
   save();
+  usarPerguntasNovas(); // perguntas que chegaram do perguntas.json durante a partida anterior
   G = {
     tela: 'jogo', trat: G.trat, nome, proj,
     num: 1 + rnd(300), ano: new Date().getFullYear(),

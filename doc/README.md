@@ -7,9 +7,9 @@ consequências e as alternativas descartadas.
 
 | ADR | Decisão | Status |
 |---|---|---|
-| [ADR-001](ADR-001-arquivo-html-unico-sem-framework.md) | Arquivo HTML único, sem framework nem build | Aceito |
+| [ADR-001](ADR-001-arquivo-html-unico-sem-framework.md) | Arquivo HTML único, sem framework nem build | Substituído em parte pelo ADR-019 |
 | [ADR-002](ADR-002-pwa-com-cache-versionado.md) | PWA com service worker e cache versionado | Aceito |
-| [ADR-003](ADR-003-conteudo-embutido-no-codigo.md) | Conteúdo pedagógico embutido no código | Aceito |
+| [ADR-003](ADR-003-conteudo-embutido-no-codigo.md) | Conteúdo pedagógico embutido no código | Substituído em parte pelo ADR-019 |
 | [ADR-004](ADR-004-instrucao-ramificada-de-crowder.md) | Instrução programada ramificada de Crowder | Aceito |
 | [ADR-005](ADR-005-pontuacao-por-estrelas.md) | Pontuação por estrelas e duas formas de perder | Substituído em parte pelos ADRs 016 e 017 |
 | [ADR-006](ADR-006-identidade-visual-da-camara.md) | Identidade visual da Câmara | Aceito |
@@ -25,11 +25,12 @@ consequências e as alternativas descartadas.
 | [ADR-016](ADR-016-ajustes-de-jogabilidade.md) | Ajustes de jogabilidade para o público leigo | Substituído em parte pelo ADR-017 |
 | [ADR-017](ADR-017-textos-consulta-e-icones-phosphor.md) | Textos mais simples, consulta menor e ícones Phosphor | Aceito |
 | [ADR-018](ADR-018-encerramento-de-etapa-e-faixa-limpa.md) | Encerramento de etapa, faixa sem contadores e nova tela inicial | Aceito |
+| [ADR-019](ADR-019-perguntas-em-arquivo-e-administracao.md) | Perguntas em arquivo próprio e área de administração | Aceito |
 
 ## Como criar um novo ADR
 
 1. Copie [`ADR-000-modelo.md`](ADR-000-modelo.md) com o próximo número livre e
-   um nome curto, sem acentos: `ADR-019-salvar-partida.md`.
+   um nome curto, sem acentos: `ADR-020-salvar-partida.md`.
 2. Preencha com status **Proposto**.
 3. Depois da aprovação, mude para **Aceito** e acrescente a linha nesta
    tabela.

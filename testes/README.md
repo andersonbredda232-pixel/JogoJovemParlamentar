@@ -1,6 +1,6 @@
 # Testes automáticos
 
-Dois roteiros em Python que abrem o jogo num navegador sem janela
+Três roteiros em Python que abrem o jogo num navegador sem janela
 (Playwright) e conferem se tudo continua funcionando. Use-os antes de
 publicar uma versão nova.
 
@@ -32,8 +32,9 @@ python3 testes/telas.py         # capturas de tela e medida dos botões
 |---|---|
 | `partidas.py` | regras do jogo: o peão nunca volta, só anda com acerto, o pop-up só fecha no OK, toda partida termina, nenhum erro de JavaScript |
 | `telas.py` | botões e campos com pelo menos 44 × 44 px, nenhuma rolagem horizontal, nenhum erro de JavaScript; salva capturas em `testes/capturas/` para olhar |
+| `administracao.py` | o jogo usa as perguntas do `perguntas.json`, fica com as de reserva se o arquivo faltar ou tiver pergunta incompleta e não troca perguntas no meio da partida; a área de administração edita, recusa pergunta incompleta e publica (com a API do GitHub simulada, sem chave real) |
 
-Os dois terminam com código 1 quando encontram problema.
+Os três terminam com código 1 quando encontram problema.
 
 ## Comparar duas versões
 

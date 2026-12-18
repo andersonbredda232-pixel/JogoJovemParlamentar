@@ -1,6 +1,8 @@
 # ADR-003 — Conteúdo pedagógico embutido no código
 
-- **Status:** Aceito
+- **Status:** Aceito; substituído em parte pelo ADR-019 (as perguntas
+  ficam no `perguntas.json` e são editadas na área de administração; as
+  listas do código viraram reserva)
 - **Data:** 29/10/2026
 
 ## Contexto

@@ -1,6 +1,7 @@
 # ADR-001 — Arquivo HTML único, sem framework nem build
 
-- **Status:** Aceito
+- **Status:** Aceito; substituído em parte pelo ADR-019 (as perguntas
+  ficam no `perguntas.json`, fora do `index.html`)
 - **Data:** 29/10/2026
 - **Complementado por:** ADR-015 (organização interna e verificação)
 

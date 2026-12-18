@@ -1,0 +1,2019 @@
+{
+  "formato": 1,
+  "versao": 1,
+  "atualizado": "2026-12-18T14:43:58.931Z",
+  "etapas": [
+    {
+      "id": "protocolo",
+      "nome": "Protocolo",
+      "perguntas": [
+        {
+          "pergunta": "Você vai protocolar o projeto. O que não pode faltar junto com ele, sob pena de não ser admitido?",
+          "certa": "A justificativa",
+          "erradas": [
+            {
+              "texto": "A assinatura do Prefeito",
+              "comentario": "O Prefeito não assina projetos de vereador. Ele só participa no fim da tramitação, quando sanciona ou veta (LOM, art. 50)."
+            },
+            {
+              "texto": "O parecer da Comissão de Finanças",
+              "comentario": "Os pareceres das comissões vêm depois, durante a tramitação. No protocolo, nenhuma comissão analisou o projeto ainda."
+            },
+            {
+              "texto": "Um plebiscito aprovado",
+              "comentario": "Plebiscito não é requisito para apresentar projeto. A admissão depende dos requisitos formais do Regimento, como a justificativa."
+            }
+          ],
+          "explicacao": "Proposição sem justificativa não é admitida e volta ao autor.",
+          "fonte": "RI, art. 128, VI"
+        },
+        {
+          "pergunta": "Em regra, quem é considerado o autor de uma proposição?",
+          "certa": "O primeiro signatário",
+          "erradas": [
+            {
+              "texto": "O Presidente da Câmara",
+              "comentario": "O Presidente despacha o projeto, mas não se torna autor dele. Autor é quem assina primeiro."
+            },
+            {
+              "texto": "O líder do partido",
+              "comentario": "O líder fala pela bancada, mas não assume a autoria dos projetos dos colegas."
+            },
+            {
+              "texto": "Quem a lê em Plenário",
+              "comentario": "A leitura em Plenário é só uma etapa da tramitação e não define quem é o autor."
+            }
+          ],
+          "explicacao": "Autor é o primeiro signatário. As assinaturas seguintes são de apoiamento.",
+          "fonte": "RI, art. 126"
+        },
+        {
+          "pergunta": "Colegas assinaram seu projeto em apoio. Depois do protocolo, eles podem retirar a assinatura?",
+          "certa": "Não, o apoiamento não pode ser retirado",
+          "erradas": [
+            {
+              "texto": "Sim, a qualquer momento da tramitação",
+              "comentario": "O Regimento proíbe a retirada depois do protocolo, para dar segurança ao apoiamento já declarado."
+            },
+            {
+              "texto": "Sim, até a primeira votação em Plenário",
+              "comentario": "Não existe essa janela até a votação: a proibição vale desde a protocolização."
+            },
+            {
+              "texto": "Só com autorização do Prefeito",
+              "comentario": "O Prefeito não interfere nas assinaturas de proposições da Câmara. A regra é do Regimento: o apoiamento não pode ser retirado."
+            }
+          ],
+          "explicacao": "As assinaturas de apoiamento não podem ser retiradas após a protocolização.",
+          "fonte": "RI, art. 127"
+        },
+        {
+          "pergunta": "Seu projeto repete o que uma lei municipal já diz, sem alterá-la. O que acontece?",
+          "certa": "Não é admitido e volta ao autor",
+          "erradas": [
+            {
+              "texto": "Vai direto à sanção do Prefeito",
+              "comentario": "Nenhum projeto vai direto à sanção: antes, precisa ser admitido, analisado e votado. E este nem chega a ser admitido."
+            },
+            {
+              "texto": "É votado em regime de urgência",
+              "comentario": "A urgência acelera projetos válidos. Repetir uma lei que já existe impede a própria admissão."
+            },
+            {
+              "texto": "Vira lei complementar",
+              "comentario": "O tipo de lei depende da matéria, não da repetição. Proposição que só repete lei vigente não é admitida."
+            }
+          ],
+          "explicacao": "Não se admite proposição com o mesmo teor de lei municipal existente, sem alterá-la.",
+          "fonte": "RI, art. 128, II e § 1º"
+        },
+        {
+          "pergunta": "Depois de lido na reunião ordinária, quem despacha o projeto e o distribui às comissões?",
+          "certa": "O Presidente da Câmara",
+          "erradas": [
+            {
+              "texto": "O Prefeito",
+              "comentario": "O Prefeito não comanda a tramitação dentro da Câmara. Despacho e distribuição são atos do Presidente da Câmara."
+            },
+            {
+              "texto": "O autor do projeto",
+              "comentario": "O autor não escolhe as comissões que vão analisar o próprio projeto. Quem distribui é o Presidente."
+            },
+            {
+              "texto": "O líder do governo",
+              "comentario": "O líder do governo representa o Prefeito no Plenário, mas não despacha proposições."
+            }
+          ],
+          "explicacao": "O Presidente despacha quanto à admissibilidade e faz a distribuição às comissões.",
+          "fonte": "RI, art. 125, § 6º, e art. 76"
+        },
+        {
+          "pergunta": "Quem pode apresentar um projeto de lei na Câmara de Campinas?",
+          "certa": "Vereadores, comissões, Mesa, Prefeito e população",
+          "erradas": [
+            {
+              "texto": "Somente o Prefeito e os secretários municipais",
+              "comentario": "O Prefeito tem iniciativa, mas não para tudo. E secretários municipais não apresentam projetos à Câmara."
+            },
+            {
+              "texto": "Somente os vereadores e os líderes de bancada",
+              "comentario": "Vereadores podem propor, mas não são os únicos: comissões, Mesa, Prefeito e a própria população também podem."
+            },
+            {
+              "texto": "Somente a Mesa da Câmara e as comissões",
+              "comentario": "Mesa e comissões têm iniciativa, mas os vereadores, o Prefeito e a população também têm."
+            }
+          ],
+          "explicacao": "A iniciativa é dos vereadores, das comissões, da Mesa, do Prefeito e da população.",
+          "fonte": "RI, art. 143, parágrafo único"
+        },
+        {
+          "pergunta": "O Presidente devolveu seu projeto por não cumprir o Regimento. O que você pode fazer?",
+          "certa": "Adequar o projeto ou recorrer ao Presidente",
+          "erradas": [
+            {
+              "texto": "Nada: ele fica arquivado para sempre",
+              "comentario": "A devolução não é definitiva: o autor pode corrigir o projeto, mantendo número e data, ou recorrer."
+            },
+            {
+              "texto": "Enviar o projeto direto ao Prefeito",
+              "comentario": "O Prefeito só recebe projetos aprovados pela Câmara. Um projeto devolvido nem começou a tramitar."
+            },
+            {
+              "texto": "Exigir votação imediata no Plenário",
+              "comentario": "Sem admissão não há votação. O caminho é adequar o texto ou recorrer ao Presidente."
+            }
+          ],
+          "explicacao": "O autor pode adequar a proposição, mantendo número e data do protocolo, ou recorrer ao Presidente.",
+          "fonte": "RI, art. 128, § 2º"
+        },
+        {
+          "pergunta": "O que é um projeto de lei, segundo o Regimento Interno?",
+          "certa": "Proposição sujeita à sanção do Prefeito",
+          "erradas": [
+            {
+              "texto": "Uma sugestão ao Prefeito, sem votação",
+              "comentario": "Sugestão ao Prefeito é a indicação, outro tipo de proposição (RI, art. 129). O projeto de lei é votado e vai à sanção."
+            },
+            {
+              "texto": "Um pedido de informação",
+              "comentario": "Pedido de informação serve para obter dados da administração. Não cria lei e não vai à sanção."
+            },
+            {
+              "texto": "Uma homenagem aprovada pela Mesa",
+              "comentario": "Projeto de lei não é homenagem nem é aprovado só pela Mesa: passa pelas comissões e pelo Plenário e vai à sanção."
+            }
+          ],
+          "explicacao": "Projeto de lei regula matéria de competência da Câmara e é sujeito à sanção do Prefeito.",
+          "fonte": "RI, art. 143"
+        },
+        {
+          "pergunta": "Você quer sugerir ao Prefeito uma providência que só ele pode tomar. Qual é a proposição certa?",
+          "certa": "Indicação",
+          "erradas": [
+            {
+              "texto": "Projeto de lei",
+              "comentario": "Projeto de lei sobre matéria exclusiva do Executivo teria vício de iniciativa. Para sugerir a medida ao Prefeito, usa-se a indicação."
+            },
+            {
+              "texto": "Decreto legislativo",
+              "comentario": "Decreto legislativo regula matérias da Câmara e é promulgado pelo Presidente dela (LOM, art. 57). Não serve para sugerir providências ao Prefeito."
+            },
+            {
+              "texto": "Substitutivo",
+              "comentario": "Substitutivo troca o texto inteiro de outra proposição (RI, art. 149). Não é um pedido ao Prefeito."
+            }
+          ],
+          "explicacao": "A indicação sugere ao Prefeito medidas de competência exclusiva do Executivo.",
+          "fonte": "RI, art. 129"
+        },
+        {
+          "pergunta": "Projetos de vereadores passam por revisão de técnica legislativa e de português. Em quanto tempo?",
+          "certa": "Até 5 dias úteis",
+          "erradas": [
+            {
+              "texto": "Até 24 horas",
+              "comentario": "24 horas é o prazo de parecer em regime de urgência (RI, art. 79, I), não o da revisão de texto."
+            },
+            {
+              "texto": "Até 45 dias",
+              "comentario": "45 dias é tempo demais para uma revisão de redação. O Regimento fixa até 5 dias úteis."
+            },
+            {
+              "texto": "Até 6 meses",
+              "comentario": "Seis meses travariam a tramitação. A revisão é rápida: até 5 dias úteis."
+            }
+          ],
+          "explicacao": "A revisão leva até 5 dias úteis, contados do dia seguinte ao despacho de admissibilidade.",
+          "fonte": "RI, art. 125, § 8º"
+        }
+      ]
+    },
+    {
+      "id": "procuradoria",
+      "nome": "Procuradoria",
+      "perguntas": [
+        {
+          "pergunta": "Qual é o papel da Procuradoria e Consultoria da Câmara?",
+          "certa": "Representação judicial e assessoramento jurídico",
+          "erradas": [
+            {
+              "texto": "Votar os projetos no lugar dos vereadores",
+              "comentario": "Só os vereadores votam. A Procuradoria orienta juridicamente, mas não decide no lugar deles."
+            },
+            {
+              "texto": "Sancionar as leis aprovadas pela Câmara",
+              "comentario": "Sancionar é ato do Prefeito (LOM, art. 50). A Procuradoria assessora a Câmara, não sanciona leis."
+            },
+            {
+              "texto": "Organizar as eleições municipais",
+              "comentario": "Eleições são organizadas pela Justiça Eleitoral, não por órgãos da Câmara."
+            }
+          ],
+          "explicacao": "Ela exerce a representação judicial, a consultoria e o assessoramento técnico-jurídico do Legislativo.",
+          "fonte": "LOM, art. 59"
+        },
+        {
+          "pergunta": "Seu projeto cria cargos na Prefeitura e fixa os salários. De quem é a iniciativa dessa matéria?",
+          "certa": "Exclusiva do Prefeito",
+          "erradas": [
+            {
+              "texto": "De qualquer vereador",
+              "comentario": "Vereadores propõem muitas leis, mas criar cargos na Prefeitura é reservado ao Prefeito. Projeto de vereador sobre isso teria vício de iniciativa."
+            },
+            {
+              "texto": "Da Mesa da Câmara",
+              "comentario": "A iniciativa da Mesa diz respeito à organização da própria Câmara. Os cargos da Prefeitura pertencem ao Executivo."
+            },
+            {
+              "texto": "De qualquer cidadão",
+              "comentario": "A iniciativa popular existe, mas exige 5% do eleitorado (LOM, art. 46). E as matérias reservadas ao Prefeito continuam sendo dele."
+            }
+          ],
+          "explicacao": "Criar e extinguir cargos na administração e fixar a remuneração é iniciativa exclusiva do Prefeito.",
+          "fonte": "LOM, art. 45, I"
+        },
+        {
+          "pergunta": "Um projeto cria uma Secretaria Municipal e define suas atribuições. Um vereador pode ser o autor?",
+          "certa": "Não: a iniciativa é exclusiva do Prefeito",
+          "erradas": [
+            {
+              "texto": "Sim: qualquer vereador pode ser o autor",
+              "comentario": "A estrutura das Secretarias é assunto do Executivo. Projeto de vereador sobre isso teria vício de iniciativa."
+            },
+            {
+              "texto": "Sim, com apoio de 1/3 da Câmara",
+              "comentario": "Apoio de colegas não corrige o vício de iniciativa. Mesmo com muitas assinaturas, a matéria continua sendo do Prefeito."
+            },
+            {
+              "texto": "Sim, desde que seja líder de bancada",
+              "comentario": "Ser líder de bancada não dá iniciativa sobre matérias reservadas ao Prefeito."
+            }
+          ],
+          "explicacao": "Criação, estruturação e atribuições das Secretarias são de iniciativa exclusiva do Prefeito.",
+          "fonte": "LOM, art. 45, II"
+        },
+        {
+          "pergunta": "Sobre o que o Município pode legislar?",
+          "certa": "Assuntos de interesse local",
+          "erradas": [
+            {
+              "texto": "Qualquer assunto, até direito penal",
+              "comentario": "Direito penal é competência da União. O Município legisla sobre assuntos de interesse local."
+            },
+            {
+              "texto": "Só o que o Estado autorizar",
+              "comentario": "O Município tem autonomia: não precisa de autorização do Estado para legislar sobre interesse local."
+            },
+            {
+              "texto": "Somente impostos",
+              "comentario": "Impostos são só uma parte. O Município legisla sobre todos os assuntos de interesse local."
+            }
+          ],
+          "explicacao": "O Município legisla sobre o interesse local e pode suplementar a legislação federal e estadual.",
+          "fonte": "LOM, art. 4º"
+        },
+        {
+          "pergunta": "Seu projeto copia o teor de uma lei federal que já existe. O que diz o Regimento?",
+          "certa": "A proposição não é admitida",
+          "erradas": [
+            {
+              "texto": "É aprovada automaticamente",
+              "comentario": "Nenhuma proposição é aprovada automaticamente. E esta nem chega a ser admitida."
+            },
+            {
+              "texto": "Vai direto ao Plenário",
+              "comentario": "Proposição não admitida não tramita, portanto não chega ao Plenário."
+            },
+            {
+              "texto": "Basta a assinatura do Prefeito",
+              "comentario": "A assinatura do Prefeito não resolve o problema: a proposição repete lei existente e não é admitida."
+            }
+          ],
+          "explicacao": "Não se admite proposição com o mesmo teor de lei estadual ou federal existente.",
+          "fonte": "RI, art. 128, VII"
+        },
+        {
+          "pergunta": "Zoneamento urbano e Código de Obras são matérias de qual tipo de lei?",
+          "certa": "Lei complementar",
+          "erradas": [
+            {
+              "texto": "Lei ordinária",
+              "comentario": "A LOM reserva esses temas à lei complementar, que exige maioria absoluta. As regras da lei ordinária não bastam."
+            },
+            {
+              "texto": "Decreto legislativo",
+              "comentario": "Decreto legislativo não trata de zoneamento nem de Código de Obras. Essas matérias exigem lei complementar."
+            },
+            {
+              "texto": "Resolução",
+              "comentario": "Resolução cuida de assuntos internos da Câmara. Zoneamento e Código de Obras pedem lei complementar."
+            }
+          ],
+          "explicacao": "São matérias de lei complementar, aprovada por maioria absoluta dos membros da Câmara.",
+          "fonte": "LOM, art. 41"
+        },
+        {
+          "pergunta": "Quantos eleitores precisam assinar um projeto de lei de iniciativa popular?",
+          "certa": "No mínimo 5% do eleitorado",
+          "erradas": [
+            {
+              "texto": "No mínimo 1% do eleitorado",
+              "comentario": "1% do eleitorado é o número para requerer audiência pública (RI, art. 85, § 2º), não para propor lei."
+            },
+            {
+              "texto": "No mínimo 100 moradores",
+              "comentario": "O critério é proporcional ao eleitorado, não um número fixo de moradores."
+            },
+            {
+              "texto": "Metade da população da cidade",
+              "comentario": "Metade da população inviabilizaria a iniciativa popular. A LOM exige 5% do eleitorado."
+            }
+          ],
+          "explicacao": "A iniciativa popular exige a assinatura de pelo menos 5% do eleitorado do Município.",
+          "fonte": "LOM, art. 46"
+        },
+        {
+          "pergunta": "A proposição é manifestamente inconstitucional. O que o Regimento prevê?",
+          "certa": "Não é admitida e volta ao autor",
+          "erradas": [
+            {
+              "texto": "Tramita normalmente",
+              "comentario": "Proposição manifestamente inconstitucional não deve tramitar. O Presidente a devolve ao autor."
+            },
+            {
+              "texto": "É votada em regime de urgência",
+              "comentario": "A urgência não corrige inconstitucionalidade. A proposição nem é admitida."
+            },
+            {
+              "texto": "Vai direto ao Prefeito",
+              "comentario": "O Prefeito só recebe projetos aprovados. Esta proposição é barrada antes de tramitar."
+            }
+          ],
+          "explicacao": "O Presidente restitui a proposição ao autor com justificativa fundamentada por escrito.",
+          "fonte": "RI, art. 128, I e § 1º"
+        },
+        {
+          "pergunta": "Depois do despacho do Presidente, a classificação do projeto ainda pode mudar?",
+          "certa": "Só com parecer da Procuradoria Legislativa",
+          "erradas": [
+            {
+              "texto": "Sim, sempre que o autor do projeto quiser",
+              "comentario": "O autor não altera sozinho a classificação. É preciso parecer justificado da Procuradoria Legislativa."
+            },
+            {
+              "texto": "Não: a classificação nunca pode mudar",
+              "comentario": "A classificação pode mudar, sim, desde que haja parecer justificado acatado pela Presidência."
+            },
+            {
+              "texto": "Só por decisão do Prefeito, por decreto",
+              "comentario": "Decreto do Prefeito não interfere na tramitação interna da Câmara."
+            }
+          ],
+          "explicacao": "A mudança depende de parecer justificado da Procuradoria Legislativa, acatado pela Presidência.",
+          "fonte": "RI, art. 125, § 7º"
+        },
+        {
+          "pergunta": "Regime jurídico e aposentadoria dos servidores: quem pode propor lei sobre isso?",
+          "certa": "Somente o Prefeito",
+          "erradas": [
+            {
+              "texto": "Qualquer vereador",
+              "comentario": "Regime jurídico dos servidores é matéria reservada ao Prefeito. Projeto de vereador teria vício de iniciativa."
+            },
+            {
+              "texto": "Qualquer comissão",
+              "comentario": "Comissões têm iniciativa, mas não sobre matérias reservadas ao Prefeito."
+            },
+            {
+              "texto": "Somente a Mesa da Câmara",
+              "comentario": "A Mesa cuida da organização da própria Câmara. O regime dos servidores municipais é iniciativa do Prefeito."
+            }
+          ],
+          "explicacao": "É matéria de iniciativa exclusiva do Prefeito.",
+          "fonte": "LOM, art. 45, III"
+        }
+      ]
+    },
+    {
+      "id": "ccl",
+      "nome": "Constituição e Legalidade",
+      "perguntas": [
+        {
+          "pergunta": "Quantos membros tem a Comissão de Constituição e Legalidade?",
+          "certa": "7",
+          "erradas": [
+            {
+              "texto": "5",
+              "comentario": "5 é o número das demais comissões permanentes. A de Constituição e Legalidade é a exceção, com 7."
+            },
+            {
+              "texto": "3",
+              "comentario": "Nenhuma comissão permanente tem 3 membros. A CCL tem 7."
+            },
+            {
+              "texto": "11",
+              "comentario": "11 é mais do que o Regimento prevê. A CCL tem 7 membros."
+            }
+          ],
+          "explicacao": "Todas as comissões permanentes têm 5 membros, exceto a de Constituição e Legalidade, que tem 7.",
+          "fonte": "RI, art. 39"
+        },
+        {
+          "pergunta": "O que a Comissão de Constituição e Legalidade examina nas proposições?",
+          "certa": "Aspectos constitucional, legal, regimental e formal",
+          "erradas": [
+            {
+              "texto": "Apenas o custo do projeto para o Município",
+              "comentario": "O custo é tema da Comissão de Finanças e Orçamento (RI, art. 41). A CCL examina a constitucionalidade e a legalidade."
+            },
+            {
+              "texto": "A popularidade do autor entre os eleitores",
+              "comentario": "Comissões não avaliam pessoas: a CCL analisa o texto da proposição à luz da Constituição, das leis e do Regimento."
+            },
+            {
+              "texto": "Somente a ortografia e a gramática do texto",
+              "comentario": "A revisão de português é feita logo após o despacho (RI, art. 125, § 8º). A CCL examina aspectos jurídicos e formais."
+            }
+          ],
+          "explicacao": "Ela opina sobre os aspectos constitucional, legal, regimental e formal das proposições.",
+          "fonte": "RI, art. 40, I, a"
+        },
+        {
+          "pergunta": "O projeto precisa de parecer da CCL e da Comissão de Finanças. Em que ordem elas são ouvidas?",
+          "certa": "CCL primeiro, Finanças por último",
+          "erradas": [
+            {
+              "texto": "Finanças primeiro, CCL por último",
+              "comentario": "É o contrário: primeiro se verifica se o projeto é jurídico, e só no fim se olha o orçamento."
+            },
+            {
+              "texto": "As duas ao mesmo tempo, sempre",
+              "comentario": "As comissões são ouvidas em ordem, não ao mesmo tempo."
+            },
+            {
+              "texto": "A ordem é decidida por sorteio",
+              "comentario": "A ordem é fixada pelo Regimento, não sorteada."
+            }
+          ],
+          "explicacao": "Constituição e Legalidade é ouvida em primeiro lugar e Finanças e Orçamento em último.",
+          "fonte": "RI, art. 76, § 2º"
+        },
+        {
+          "pergunta": "Em tramitação ordinária, qual é o prazo da comissão para emitir parecer?",
+          "certa": "10 dias",
+          "erradas": [
+            {
+              "texto": "24 horas",
+              "comentario": "24 horas é o prazo para matérias em regime de urgência (RI, art. 79, I)."
+            },
+            {
+              "texto": "45 dias",
+              "comentario": "45 dias não é o prazo regimental de parecer. Na tramitação ordinária, são 10 dias."
+            },
+            {
+              "texto": "6 meses",
+              "comentario": "Seis meses travariam a tramitação. O prazo ordinário é de 10 dias."
+            }
+          ],
+          "explicacao": "São 10 dias na tramitação ordinária, contados da entrada do processo na comissão.",
+          "fonte": "RI, art. 79, II e § 1º"
+        },
+        {
+          "pergunta": "A CCL concluiu que o projeto é inconstitucional. O que acontece?",
+          "certa": "Vai ao arquivo, salvo recurso de 1/3 dos vereadores",
+          "erradas": [
+            {
+              "texto": "Segue normalmente para a votação em Plenário",
+              "comentario": "O parecer pela inconstitucionalidade interrompe a tramitação. O projeto só chega ao Plenário se 1/3 dos vereadores recorrer."
+            },
+            {
+              "texto": "O Prefeito decide se o projeto continua",
+              "comentario": "A tramitação dentro da Câmara é decidida pela própria Câmara. O Prefeito só se manifesta depois da aprovação."
+            },
+            {
+              "texto": "Volta ao protocolo para receber novo número",
+              "comentario": "O projeto não é renumerado nem recomeça. Sem recurso, ele vai ao arquivo."
+            }
+          ],
+          "explicacao": "A proposição vai ao arquivo, salvo recurso de 1/3 dos vereadores em até 10 dias.",
+          "fonte": "RI, art. 170, § 1º"
+        },
+        {
+          "pergunta": "Para o Plenário rejeitar um parecer contrário da CCL, quantos votos são necessários?",
+          "certa": "2/3 dos membros da Câmara",
+          "erradas": [
+            {
+              "texto": "Maioria dos presentes",
+              "comentario": "Maioria dos presentes não basta: rejeitar o parecer da CCL exige quórum mais alto, 2/3 dos membros."
+            },
+            {
+              "texto": "Apenas o voto do Presidente",
+              "comentario": "Um voto só não derruba o parecer de uma comissão. É preciso 2/3 dos membros da Câmara."
+            },
+            {
+              "texto": "Unanimidade",
+              "comentario": "Não é preciso unanimidade: 2/3 dos membros bastam."
+            }
+          ],
+          "explicacao": "O parecer só é rejeitado com o voto contrário de 2/3 dos membros da Câmara.",
+          "fonte": "RI, art. 170, § 3º"
+        },
+        {
+          "pergunta": "Quais são as três partes de um parecer de comissão?",
+          "certa": "Relatório, voto do relator e decisão da comissão",
+          "erradas": [
+            {
+              "texto": "Título, ementa e assinatura dos vereadores",
+              "comentario": "Título e ementa são partes do projeto, não do parecer."
+            },
+            {
+              "texto": "Abertura, debate e encerramento da reunião",
+              "comentario": "Abertura, debate e encerramento descrevem uma reunião, não a estrutura de um parecer."
+            },
+            {
+              "texto": "Protocolo, despacho do Presidente e autógrafo",
+              "comentario": "Protocolo, despacho e autógrafo são momentos da tramitação, não partes do parecer."
+            }
+          ],
+          "explicacao": "O parecer tem relatório, voto fundamentado do relator e decisão da comissão.",
+          "fonte": "RI, art. 78, § 1º"
+        },
+        {
+          "pergunta": "Em regime de urgência, qual é o prazo da comissão para dar parecer?",
+          "certa": "24 horas",
+          "erradas": [
+            {
+              "texto": "10 dias",
+              "comentario": "10 dias é o prazo da tramitação ordinária. Na urgência, cai para 24 horas."
+            },
+            {
+              "texto": "5 dias úteis",
+              "comentario": "5 dias úteis é o prazo da revisão de texto (RI, art. 125, § 8º), não do parecer em urgência."
+            },
+            {
+              "texto": "30 dias",
+              "comentario": "30 dias não seria urgência. O prazo é de 24 horas."
+            }
+          ],
+          "explicacao": "Nas matérias em regime de urgência, as comissões têm 24 horas para o parecer.",
+          "fonte": "RI, art. 79, I"
+        },
+        {
+          "pergunta": "Qual comissão apresenta o texto final das proposições que receberam emendas?",
+          "certa": "Constituição e Legalidade",
+          "erradas": [
+            {
+              "texto": "Finanças e Orçamento",
+              "comentario": "Finanças faz a redação final da lei orçamentária (RI, art. 41, II), mas, em regra, o texto final cabe à CCL."
+            },
+            {
+              "texto": "Política Urbana",
+              "comentario": "Política Urbana analisa o mérito de temas urbanos (RI, art. 42), não o texto final das proposições."
+            },
+            {
+              "texto": "Legislação Participativa",
+              "comentario": "Legislação Participativa não é a responsável pelo texto final. Em regra, é a CCL."
+            }
+          ],
+          "explicacao": "Em regra, cabe à Comissão de Constituição e Legalidade apresentar o texto final.",
+          "fonte": "RI, art. 40, II"
+        },
+        {
+          "pergunta": "O parecer do relator não foi acolhido pela comissão. O que ele passa a ser?",
+          "certa": "Voto em separado",
+          "erradas": [
+            {
+              "texto": "Veto da comissão",
+              "comentario": "Veto é ato do Prefeito (LOM, art. 51), não das comissões."
+            },
+            {
+              "texto": "Emenda supressiva",
+              "comentario": "Emenda supressiva retira parte de um texto (RI, art. 148). O parecer vencido não vira emenda."
+            },
+            {
+              "texto": "Moção de repúdio",
+              "comentario": "Moção é uma manifestação da Câmara, não o destino de um parecer rejeitado."
+            }
+          ],
+          "explicacao": "O parecer não acolhido pela comissão constitui voto em separado.",
+          "fonte": "RI, art. 80, § 2º"
+        }
+      ]
+    },
+    {
+      "id": "tematicas",
+      "nome": "Comissões Temáticas",
+      "perguntas": [
+        {
+          "pergunta": "Quantas comissões permanentes a Câmara de Campinas tem?",
+          "certa": "22",
+          "erradas": [
+            {
+              "texto": "5",
+              "comentario": "5 é o número de membros da maioria das comissões, não o número de comissões."
+            },
+            {
+              "texto": "10",
+              "comentario": "São mais de 10: o Regimento lista 22 comissões permanentes."
+            },
+            {
+              "texto": "33",
+              "comentario": "33 é o número de vereadores de Campinas (LOM, art. 6º), não de comissões."
+            }
+          ],
+          "explicacao": "O Regimento lista 22 comissões permanentes, de Constituição e Legalidade a Cultura.",
+          "fonte": "RI, art. 39"
+        },
+        {
+          "pergunta": "Seu projeto trata de saúde pública. Qual comissão opina sobre o mérito?",
+          "certa": "Política Social e Saúde",
+          "erradas": [
+            {
+              "texto": "Política Urbana",
+              "comentario": "Política Urbana cuida de zoneamento, uso do solo e urbanização (RI, art. 42)."
+            },
+            {
+              "texto": "Educação e Esporte",
+              "comentario": "Educação e Esporte cuida de ensino, esporte e nomes de logradouros (RI, art. 45)."
+            },
+            {
+              "texto": "Relações Internacionais",
+              "comentario": "Relações Internacionais não trata de saúde pública. O tema é da Comissão de Política Social e Saúde."
+            }
+          ],
+          "explicacao": "Saúde pública e assistência social são temas da Comissão de Política Social e Saúde.",
+          "fonte": "RI, art. 43, a"
+        },
+        {
+          "pergunta": "Um projeto para dar nome a uma praça vai para qual comissão?",
+          "certa": "Educação e Esporte",
+          "erradas": [
+            {
+              "texto": "Finanças e Orçamento",
+              "comentario": "Dar nome a uma praça não altera receita nem despesa, então não depende de Finanças."
+            },
+            {
+              "texto": "Meio Ambiente",
+              "comentario": "Mesmo sendo uma praça, a denominação de logradouros não é tema da Comissão de Meio Ambiente."
+            },
+            {
+              "texto": "Segurança Pública",
+              "comentario": "Segurança Pública não trata de nomes de logradouros."
+            }
+          ],
+          "explicacao": "A denominação de próprios, vias e logradouros públicos cabe à Comissão de Educação e Esporte.",
+          "fonte": "RI, art. 45, a, e art. 189"
+        },
+        {
+          "pergunta": "Como as comissões tomam suas decisões?",
+          "certa": "Por maioria simples de votos",
+          "erradas": [
+            {
+              "texto": "Por unanimidade",
+              "comentario": "Não é preciso unanimidade. Basta maioria simples, e no empate o presidente da comissão desempata."
+            },
+            {
+              "texto": "Por sorteio",
+              "comentario": "Decisões de comissão são votadas, não sorteadas."
+            },
+            {
+              "texto": "Por decisão do Prefeito",
+              "comentario": "As comissões são órgãos da Câmara. O Prefeito não decide por elas."
+            }
+          ],
+          "explicacao": "As comissões deliberam por maioria simples. No empate, o presidente da comissão tem voto de qualidade.",
+          "fonte": "RI, art. 74, §§ 1º e 2º"
+        },
+        {
+          "pergunta": "A comissão perdeu o prazo e não deu parecer. O que você, autor, pode pedir?",
+          "certa": "Um relator especial",
+          "erradas": [
+            {
+              "texto": "A aprovação automática do projeto",
+              "comentario": "Prazo perdido não aprova o projeto. O Presidente designa um relator especial para dar o parecer."
+            },
+            {
+              "texto": "Um parecer do Prefeito",
+              "comentario": "O Prefeito não emite pareceres nas comissões da Câmara."
+            },
+            {
+              "texto": "A extinção da comissão",
+              "comentario": "Atraso não extingue a comissão. A solução é o relator especial."
+            }
+          ],
+          "explicacao": "Esgotado o prazo sem parecer, o Presidente da Câmara designa relator especial.",
+          "fonte": "RI, art. 81"
+        },
+        {
+          "pergunta": "Um membro da comissão pede vista do projeto, em tramitação ordinária. Por quanto tempo, no máximo?",
+          "certa": "5 dias",
+          "erradas": [
+            {
+              "texto": "60 dias",
+              "comentario": "60 dias seria um atraso enorme. A vista nas comissões é de até 5 dias para os membros."
+            },
+            {
+              "texto": "6 meses",
+              "comentario": "Seis meses travariam a comissão. O prazo é de até 5 dias."
+            },
+            {
+              "texto": "Não há limite",
+              "comentario": "Há limite, sim: até 5 dias para os membros e até 20 dias para o autor."
+            }
+          ],
+          "explicacao": "A vista nas comissões é de até 5 dias para os membros e de até 20 dias para o autor.",
+          "fonte": "RI, art. 77"
+        },
+        {
+          "pergunta": "O projeto foi a mais de uma comissão de mérito e recebeu apenas pareceres contrários. E agora?",
+          "certa": "É considerado rejeitado e arquivado",
+          "erradas": [
+            {
+              "texto": "Vai direto à votação no Plenário",
+              "comentario": "Com parecer contrário de todas as comissões de mérito, o projeto não segue ao Plenário: é arquivado."
+            },
+            {
+              "texto": "É enviado ao Prefeito para decidir",
+              "comentario": "O Prefeito não decide sobre a tramitação dentro da Câmara."
+            },
+            {
+              "texto": "Volta ao protocolo com novo número",
+              "comentario": "Não há novo número: o projeto é considerado rejeitado e arquivado."
+            }
+          ],
+          "explicacao": "Proposição que só recebe parecer contrário das comissões de mérito é rejeitada e arquivada.",
+          "fonte": "RI, art. 145"
+        },
+        {
+          "pergunta": "As reuniões das comissões são:",
+          "certa": "Públicas",
+          "erradas": [
+            {
+              "texto": "Secretas",
+              "comentario": "O Regimento determina que as reuniões das comissões sejam públicas."
+            },
+            {
+              "texto": "Restritas aos líderes",
+              "comentario": "Qualquer pessoa pode acompanhar: as reuniões são públicas, não restritas aos líderes."
+            },
+            {
+              "texto": "Fechadas à imprensa",
+              "comentario": "A imprensa pode acompanhar, porque as reuniões são públicas."
+            }
+          ],
+          "explicacao": "As reuniões das comissões são públicas.",
+          "fonte": "RI, art. 71"
+        },
+        {
+          "pergunta": "Para qual destes projetos a audiência pública é obrigatória?",
+          "certa": "Plano Diretor",
+          "erradas": [
+            {
+              "texto": "Nome de rua",
+              "comentario": "Nome de rua não está entre os casos de audiência pública obrigatória."
+            },
+            {
+              "texto": "Data comemorativa",
+              "comentario": "Data comemorativa não exige audiência pública obrigatória."
+            },
+            {
+              "texto": "Título de cidadania",
+              "comentario": "Título de cidadania é homenagem e não exige audiência pública."
+            }
+          ],
+          "explicacao": "Plano Diretor, orçamento, zoneamento e transportes públicos estão entre os casos obrigatórios.",
+          "fonte": "RI, art. 85"
+        },
+        {
+          "pergunta": "Com quantos membros presentes começa uma reunião de comissão?",
+          "certa": "A maioria dos membros",
+          "erradas": [
+            {
+              "texto": "Todos os membros",
+              "comentario": "Não é preciso que todos estejam presentes: basta a maioria."
+            },
+            {
+              "texto": "Apenas o presidente",
+              "comentario": "O presidente sozinho não abre a reunião. É preciso a maioria dos membros."
+            },
+            {
+              "texto": "Qualquer número",
+              "comentario": "Há quórum mínimo: a maioria dos membros."
+            }
+          ],
+          "explicacao": "As reuniões das comissões são iniciadas com a presença da maioria de seus membros.",
+          "fonte": "RI, art. 73"
+        },
+        {
+          "pergunta": "Um projeto sobre zoneamento e uso do solo vai para qual comissão?",
+          "certa": "Política Urbana",
+          "erradas": [
+            {
+              "texto": "Política Social e Saúde",
+              "comentario": "Política Social e Saúde cuida de saúde e assistência social (RI, art. 43)."
+            },
+            {
+              "texto": "Educação e Esporte",
+              "comentario": "Educação e Esporte cuida de ensino, esporte e nomes de logradouros (RI, art. 45)."
+            },
+            {
+              "texto": "Da Mulher",
+              "comentario": "A Comissão da Mulher não analisa zoneamento e uso do solo."
+            }
+          ],
+          "explicacao": "Urbanização, zoneamento e uso e ocupação do solo são temas da Comissão de Política Urbana.",
+          "fonte": "RI, art. 42, I, a"
+        }
+      ]
+    },
+    {
+      "id": "financas",
+      "nome": "Finanças e Orçamento",
+      "perguntas": [
+        {
+          "pergunta": "Quais projetos passam pela Comissão de Finanças e Orçamento?",
+          "certa": "Os que alteram despesa ou receita do Município",
+          "erradas": [
+            {
+              "texto": "Somente os projetos de autoria do Prefeito",
+              "comentario": "O critério é o efeito financeiro, não o autor. Projeto de vereador que mexe com despesa também passa por Finanças."
+            },
+            {
+              "texto": "Os que dão nome a ruas, praças e prédios",
+              "comentario": "Nome de rua não altera receita nem despesa. Vai à Comissão de Educação e Esporte (RI, art. 45)."
+            },
+            {
+              "texto": "Os que criam datas comemorativas na cidade",
+              "comentario": "Datas comemorativas, em regra, não mexem com o orçamento."
+            }
+          ],
+          "explicacao": "Ela opina sobre matérias tributárias e as que alterem a despesa ou a receita do Município.",
+          "fonte": "RI, art. 41, I, a"
+        },
+        {
+          "pergunta": "Seu projeto cria despesa nova. Sem o quê a Mesa não pode aceitá-lo?",
+          "certa": "Indicação dos recursos disponíveis",
+          "erradas": [
+            {
+              "texto": "Assinatura de todos os vereadores",
+              "comentario": "Não é preciso a assinatura de todos os vereadores. O que falta é dizer de onde virá o dinheiro."
+            },
+            {
+              "texto": "Aprovação prévia do Prefeito",
+              "comentario": "Não há aprovação prévia do Prefeito. A exigência é indicar os recursos para a nova despesa."
+            },
+            {
+              "texto": "Parecer do Tribunal de Contas",
+              "comentario": "O Tribunal de Contas fiscaliza as contas, mas não dá parecer prévio para admitir projetos."
+            }
+          ],
+          "explicacao": "Projeto que cria ou aumenta despesa precisa indicar os recursos para os novos encargos.",
+          "fonte": "LOM, art. 48"
+        },
+        {
+          "pergunta": "Quem elabora a redação final do projeto da lei orçamentária?",
+          "certa": "A Comissão de Finanças e Orçamento",
+          "erradas": [
+            {
+              "texto": "A Comissão de Educação e Esporte",
+              "comentario": "Educação e Esporte não cuida do orçamento."
+            },
+            {
+              "texto": "A Procuradoria",
+              "comentario": "A Procuradoria assessora juridicamente (LOM, art. 59), mas a redação final do orçamento cabe à Comissão de Finanças."
+            },
+            {
+              "texto": "O gabinete do autor",
+              "comentario": "O autor não redige sozinho a redação final. Ela é da Comissão de Finanças e Orçamento."
+            }
+          ],
+          "explicacao": "A redação final da lei orçamentária cabe à Comissão de Finanças e Orçamento.",
+          "fonte": "RI, art. 41, II, a"
+        },
+        {
+          "pergunta": "A legislação tributária do Município é matéria de qual tipo de lei?",
+          "certa": "Lei complementar",
+          "erradas": [
+            {
+              "texto": "Lei ordinária",
+              "comentario": "A LOM reserva a legislação tributária à lei complementar."
+            },
+            {
+              "texto": "Decreto legislativo",
+              "comentario": "Decreto legislativo não serve para criar ou alterar tributos."
+            },
+            {
+              "texto": "Resolução",
+              "comentario": "Resolução cuida de assuntos internos da Câmara, não de tributos."
+            }
+          ],
+          "explicacao": "Legislação tributária é matéria de lei complementar.",
+          "fonte": "LOM, art. 41, parágrafo único, I"
+        },
+        {
+          "pergunta": "Em regra, a Câmara pode aumentar a despesa prevista em projeto de iniciativa exclusiva do Prefeito?",
+          "certa": "Não",
+          "erradas": [
+            {
+              "texto": "Sim, sem limite",
+              "comentario": "Não há liberdade para aumentar: nos projetos de iniciativa exclusiva do Prefeito, a Câmara não pode criar despesa maior."
+            },
+            {
+              "texto": "Sim, até o dobro",
+              "comentario": "Nenhum percentual é permitido como regra. O aumento é vedado, salvo exceções do orçamento."
+            },
+            {
+              "texto": "Só com urgência aprovada",
+              "comentario": "A urgência só acelera a tramitação. Não libera aumento de despesa."
+            }
+          ],
+          "explicacao": "Não se admite aumento da despesa nos projetos de iniciativa exclusiva do Prefeito, salvo exceções do orçamento.",
+          "fonte": "LOM, art. 47"
+        },
+        {
+          "pergunta": "Além dos projetos, o que mais a Comissão de Finanças e Orçamento analisa?",
+          "certa": "Os balancetes da Prefeitura e da Câmara",
+          "erradas": [
+            {
+              "texto": "Os nomes das ruas e praças da cidade",
+              "comentario": "Nomes de ruas são tema da Comissão de Educação e Esporte (RI, art. 45)."
+            },
+            {
+              "texto": "Os títulos de cidadania campineira",
+              "comentario": "Títulos de cidadania são homenagens, sem relação com contas públicas."
+            },
+            {
+              "texto": "As atas das reuniões do Plenário",
+              "comentario": "As atas são aprovadas em Plenário, não analisadas pela Comissão de Finanças."
+            }
+          ],
+          "explicacao": "Ela analisa o balancete dos órgãos da administração municipal e da Câmara.",
+          "fonte": "RI, art. 41, III"
+        },
+        {
+          "pergunta": "Projetos que fixam salários e benefícios dos servidores recebem parecer de qual comissão?",
+          "certa": "Finanças e Orçamento",
+          "erradas": [
+            {
+              "texto": "Educação e Esporte",
+              "comentario": "Salários e benefícios mexem com a despesa. Por isso, a comissão é a de Finanças."
+            },
+            {
+              "texto": "Meio Ambiente",
+              "comentario": "Meio Ambiente não trata de remuneração de servidores."
+            },
+            {
+              "texto": "Relações Internacionais",
+              "comentario": "Relações Internacionais não trata de salários de servidores."
+            }
+          ],
+          "explicacao": "A Comissão de Finanças e Orçamento opina sobre salários, vantagens e benefícios dos servidores.",
+          "fonte": "RI, art. 41, I, c"
+        },
+        {
+          "pergunta": "Plano Plurianual, Diretrizes Orçamentárias e Orçamento anual exigem, na tramitação:",
+          "certa": "Pelo menos uma audiência pública",
+          "erradas": [
+            {
+              "texto": "Plebiscito com todos os eleitores",
+              "comentario": "Plebiscito não é etapa obrigatória do orçamento. O que se exige é audiência pública."
+            },
+            {
+              "texto": "Votação secreta no Plenário",
+              "comentario": "Votação secreta não é regra do orçamento. A exigência é ouvir a população em audiência."
+            },
+            {
+              "texto": "Aprovação por unanimidade",
+              "comentario": "Unanimidade não é exigida. O que o Regimento obriga é pelo menos uma audiência pública."
+            }
+          ],
+          "explicacao": "A audiência pública é obrigatória para esses projetos.",
+          "fonte": "RI, art. 85, II a IV"
+        },
+        {
+          "pergunta": "Quando a matéria depende da CCL e de Finanças, em que momento Finanças opina?",
+          "certa": "Por último",
+          "erradas": [
+            {
+              "texto": "Em primeiro lugar",
+              "comentario": "Quem é ouvida primeiro é a CCL. Finanças fecha a sequência."
+            },
+            {
+              "texto": "Antes do protocolo",
+              "comentario": "Antes do protocolo, o projeto nem existe na Câmara."
+            },
+            {
+              "texto": "Depois da sanção",
+              "comentario": "Depois da sanção, o projeto já virou lei. As comissões atuam antes."
+            }
+          ],
+          "explicacao": "A Comissão de Finanças e Orçamento é ouvida em último lugar.",
+          "fonte": "RI, art. 76, § 2º"
+        },
+        {
+          "pergunta": "A Câmara decide sobre isenções e anistias fiscais do Município?",
+          "certa": "Sim, cabe a ela autorizar",
+          "erradas": [
+            {
+              "texto": "Não, só o Prefeito decide",
+              "comentario": "O Prefeito propõe e executa, mas autorizar isenções e anistias é atribuição da Câmara."
+            },
+            {
+              "texto": "Não, só o Estado decide",
+              "comentario": "Os tributos municipais são do Município. O Estado não decide sobre eles."
+            },
+            {
+              "texto": "Só em ano eleitoral",
+              "comentario": "Não há relação com ano eleitoral. É uma atribuição permanente da Câmara."
+            }
+          ],
+          "explicacao": "Cabe à Câmara legislar sobre o sistema tributário e autorizar isenções e anistias fiscais.",
+          "fonte": "LOM, art. 7º, II"
+        }
+      ]
+    },
+    {
+      "id": "plenario",
+      "nome": "Plenário",
+      "perguntas": [
+        {
+          "pergunta": "Em regra, quantas discussões um projeto de lei tem no Plenário?",
+          "certa": "Duas",
+          "erradas": [
+            {
+              "texto": "Uma",
+              "comentario": "Uma só discussão é exceção prevista no Regimento. Em regra, são duas."
+            },
+            {
+              "texto": "Três",
+              "comentario": "Três discussões não é a regra. O Regimento prevê duas."
+            },
+            {
+              "texto": "Cinco",
+              "comentario": "Cinco discussões não existem no Regimento. São duas."
+            }
+          ],
+          "explicacao": "Os projetos de lei têm necessariamente duas discussões, salvo exceções do Regimento.",
+          "fonte": "RI, art. 160, § 1º"
+        },
+        {
+          "pergunta": "O que o Plenário analisa na primeira discussão?",
+          "certa": "A constitucionalidade e a legalidade",
+          "erradas": [
+            {
+              "texto": "O mérito e a conveniência do projeto",
+              "comentario": "O mérito é discutido, sim, mas só na segunda discussão. A primeira fica restrita à constitucionalidade e à legalidade."
+            },
+            {
+              "texto": "A redação final e a ortografia",
+              "comentario": "A revisão de técnica legislativa e de português acontece logo depois do despacho do Presidente (RI, art. 125, § 8º)."
+            },
+            {
+              "texto": "O custo do projeto para a cidade",
+              "comentario": "O impacto no orçamento é examinado pela Comissão de Finanças e Orçamento (RI, art. 41). Não é o foco da primeira discussão."
+            }
+          ],
+          "explicacao": "Na primeira discussão, só a constitucionalidade e a legalidade. O mérito fica para a segunda.",
+          "fonte": "RI, art. 160, § 2º"
+        },
+        {
+          "pergunta": "O que o Plenário analisa na segunda discussão?",
+          "certa": "O mérito do projeto",
+          "erradas": [
+            {
+              "texto": "A constitucionalidade",
+              "comentario": "A constitucionalidade já foi analisada na primeira discussão."
+            },
+            {
+              "texto": "A ata da reunião",
+              "comentario": "A ata é aprovada em outro momento da reunião e não é objeto da discussão do projeto."
+            },
+            {
+              "texto": "O veto do Prefeito",
+              "comentario": "O veto só existe depois que o projeto aprovado vai ao Prefeito."
+            }
+          ],
+          "explicacao": "Na segunda discussão é analisado o mérito.",
+          "fonte": "RI, art. 160, § 2º"
+        },
+        {
+          "pergunta": "Para aprovar uma lei ordinária, é preciso o voto favorável de:",
+          "certa": "Maioria dos vereadores presentes",
+          "erradas": [
+            {
+              "texto": "2/3 dos membros da Câmara",
+              "comentario": "2/3 é quórum para casos especiais, como rejeitar parecer contrário da CCL (RI, art. 170, § 3º)."
+            },
+            {
+              "texto": "Todos os vereadores da Câmara",
+              "comentario": "Não é preciso unanimidade. A lei ordinária precisa da maioria dos presentes."
+            },
+            {
+              "texto": "Apenas dos membros da Mesa",
+              "comentario": "Todos os vereadores votam, não só os membros da Mesa."
+            }
+          ],
+          "explicacao": "Lei ordinária exige o voto favorável da maioria dos vereadores presentes na reunião.",
+          "fonte": "LOM, art. 43"
+        },
+        {
+          "pergunta": "E para aprovar uma lei complementar?",
+          "certa": "Maioria absoluta dos membros da Câmara",
+          "erradas": [
+            {
+              "texto": "Maioria dos vereadores presentes",
+              "comentario": "Maioria dos presentes basta para lei ordinária. A complementar exige maioria absoluta dos membros."
+            },
+            {
+              "texto": "Unanimidade dos vereadores",
+              "comentario": "Unanimidade não é exigida. Basta maioria absoluta."
+            },
+            {
+              "texto": "Um terço dos membros da Câmara",
+              "comentario": "Um terço é pouco e não aprova lei nenhuma. A complementar exige maioria absoluta."
+            }
+          ],
+          "explicacao": "Lei complementar é aprovada pela maioria absoluta dos membros da Câmara.",
+          "fonte": "LOM, art. 41"
+        },
+        {
+          "pergunta": "Um colega pede vista do seu projeto na Ordem do Dia. Qual é o prazo máximo?",
+          "certa": "15 dias",
+          "erradas": [
+            {
+              "texto": "45 dias",
+              "comentario": "45 dias passa do limite. A vista na Ordem do Dia vai até 15 dias."
+            },
+            {
+              "texto": "90 dias",
+              "comentario": "90 dias travaria o Plenário. O máximo é 15 dias."
+            },
+            {
+              "texto": "Não há limite",
+              "comentario": "Há limite: o prazo vem no requerimento e não passa de 15 dias."
+            }
+          ],
+          "explicacao": "O prazo vem prefixado no requerimento e não pode passar de 15 dias.",
+          "fonte": "RI, art. 166, § 1º, I"
+        },
+        {
+          "pergunta": "Quanto tempo cada vereador tem para discutir um projeto?",
+          "certa": "10 minutos",
+          "erradas": [
+            {
+              "texto": "2 minutos",
+              "comentario": "2 minutos é o tempo do aparte (RI, art. 164), não o da discussão de projeto."
+            },
+            {
+              "texto": "30 minutos",
+              "comentario": "30 minutos passa do tempo previsto. Na discussão de projeto, são 10."
+            },
+            {
+              "texto": "1 hora",
+              "comentario": "1 hora tornaria as reuniões intermináveis. São 10 minutos."
+            }
+          ],
+          "explicacao": "São 10 minutos para a discussão de projeto.",
+          "fonte": "RI, art. 165, I, c"
+        },
+        {
+          "pergunta": "A segunda discussão pode ocorrer na mesma reunião da primeira?",
+          "certa": "Não, salvo calamidade pública",
+          "erradas": [
+            {
+              "texto": "Sim, sempre que houver tempo",
+              "comentario": "Ter tempo não basta: o Regimento separa as duas discussões em reuniões diferentes."
+            },
+            {
+              "texto": "Sim, em regime de urgência",
+              "comentario": "Nem a urgência permite. Só a calamidade pública."
+            },
+            {
+              "texto": "Sim, se o autor do projeto pedir",
+              "comentario": "O autor não pode dispensar esse intervalo. A exceção é só a calamidade pública."
+            }
+          ],
+          "explicacao": "Nem em regime de urgência. A exceção são os casos de calamidade pública.",
+          "fonte": "RI, art. 160, § 3º"
+        },
+        {
+          "pergunta": "O que é obstrução?",
+          "certa": "Sair do Plenário antes da votação, negando quórum",
+          "erradas": [
+            {
+              "texto": "Votar contra o projeto nas duas discussões",
+              "comentario": "Votar contra é participar da votação. Obstrução é sair para impedir o quórum."
+            },
+            {
+              "texto": "Pedir a palavra duas vezes na mesma discussão",
+              "comentario": "Pedir a palavra faz parte dos debates. Obstrução é sair do Plenário para negar quórum."
+            },
+            {
+              "texto": "Apresentar emenda depois de iniciada a votação",
+              "comentario": "Isso é uma questão de prazo para emendas, não obstrução."
+            }
+          ],
+          "explicacao": "É a saída do vereador do Plenário antes de iniciada a votação, negando quórum.",
+          "fonte": "RI, art. 172"
+        },
+        {
+          "pergunta": "A votação simbólica é usada quando a matéria exige:",
+          "certa": "Maioria simples",
+          "erradas": [
+            {
+              "texto": "Maioria absoluta",
+              "comentario": "Maioria absoluta exige votação nominal, para conferir o voto de cada um."
+            },
+            {
+              "texto": "Dois terços",
+              "comentario": "Matérias de 2/3 também usam votação nominal."
+            },
+            {
+              "texto": "Unanimidade",
+              "comentario": "Unanimidade não define o tipo de votação. A simbólica é usada na maioria simples."
+            }
+          ],
+          "explicacao": "Simbólica para maioria simples. Nominal para maioria absoluta ou 2/3.",
+          "fonte": "RI, art. 174"
+        },
+        {
+          "pergunta": "Para a Ordem do Dia começar, é preciso a presença de:",
+          "certa": "Maioria absoluta dos vereadores",
+          "erradas": [
+            {
+              "texto": "Um terço dos vereadores",
+              "comentario": "Um terço não basta para começar a Ordem do Dia. É preciso maioria absoluta."
+            },
+            {
+              "texto": "Dois terços dos vereadores",
+              "comentario": "2/3 é mais do que o necessário. Basta a maioria absoluta."
+            },
+            {
+              "texto": "Apenas dos membros da Mesa",
+              "comentario": "A Mesa sozinha não forma quórum para deliberar."
+            }
+          ],
+          "explicacao": "A Ordem do Dia começa com a presença da maioria absoluta dos vereadores.",
+          "fonte": "RI, art. 105"
+        },
+        {
+          "pergunta": "Seu projeto tem emendas. O que é votado primeiro, se não houver substitutivo?",
+          "certa": "O projeto",
+          "erradas": [
+            {
+              "texto": "As emendas",
+              "comentario": "As emendas vêm depois: se o projeto for rejeitado, elas ficam prejudicadas."
+            },
+            {
+              "texto": "A ata",
+              "comentario": "A ata não entra na votação do projeto."
+            },
+            {
+              "texto": "O parecer do Prefeito",
+              "comentario": "O Prefeito não dá parecer na votação da Câmara."
+            }
+          ],
+          "explicacao": "Vota-se primeiro o projeto. Aprovado, entram as emendas. Rejeitado, elas ficam prejudicadas.",
+          "fonte": "RI, art. 175"
+        },
+        {
+          "pergunta": "Você tem interesse pessoal manifesto na matéria em votação. O que deve fazer?",
+          "certa": "Abster-se de votar",
+          "erradas": [
+            {
+              "texto": "Votar normalmente",
+              "comentario": "Votar com interesse pessoal manifesto pode anular a votação, se o voto for decisivo."
+            },
+            {
+              "texto": "Presidir a reunião",
+              "comentario": "Presidir a reunião não resolve o conflito: o vereador deve se abster."
+            },
+            {
+              "texto": "Pedir urgência",
+              "comentario": "Pedir urgência não resolve o conflito de interesse. O correto é abster-se."
+            }
+          ],
+          "explicacao": "O vereador deve abster-se, sob pena de nulidade da votação se o voto for decisivo.",
+          "fonte": "RI, art. 173"
+        },
+        {
+          "pergunta": "Quantos oradores, no máximo, podem falar na discussão de uma proposição?",
+          "certa": "6",
+          "erradas": [
+            {
+              "texto": "2",
+              "comentario": "Dois oradores limitariam demais o debate. O Regimento admite até 6."
+            },
+            {
+              "texto": "12",
+              "comentario": "12 oradores passa do limite. O máximo é 6."
+            },
+            {
+              "texto": "33",
+              "comentario": "33 é o total de vereadores. Na discussão, falam no máximo 6."
+            }
+          ],
+          "explicacao": "Podem usar a palavra no máximo 6 oradores, com preferência ao autor inscrito.",
+          "fonte": "RI, art. 161, § 3º"
+        }
+      ]
+    },
+    {
+      "id": "prefeitura",
+      "nome": "Prefeitura",
+      "perguntas": [
+        {
+          "pergunta": "Aprovado o projeto, o que a Mesa da Câmara expede para enviá-lo ao Prefeito?",
+          "certa": "O autógrafo",
+          "erradas": [
+            {
+              "texto": "A indicação",
+              "comentario": "Indicação é uma sugestão ao Prefeito (RI, art. 129). O projeto aprovado segue como autógrafo."
+            },
+            {
+              "texto": "A moção",
+              "comentario": "Moção é uma manifestação da Câmara, não o documento enviado à sanção."
+            },
+            {
+              "texto": "O substitutivo",
+              "comentario": "Substitutivo é uma proposta de novo texto durante a tramitação (RI, art. 149)."
+            }
+          ],
+          "explicacao": "A Mesa tem 10 dias úteis para providenciar a expedição do autógrafo.",
+          "fonte": "RI, art. 159"
+        },
+        {
+          "pergunta": "Em quanto tempo o projeto aprovado é enviado ao Prefeito?",
+          "certa": "10 dias úteis",
+          "erradas": [
+            {
+              "texto": "48 horas",
+              "comentario": "48 horas é o prazo do Prefeito para promulgar após a rejeição do veto (LOM, art. 51, § 5º)."
+            },
+            {
+              "texto": "45 dias",
+              "comentario": "45 dias passa do prazo. O envio é feito em 10 dias úteis."
+            },
+            {
+              "texto": "6 meses",
+              "comentario": "Seis meses atrasariam demais. São 10 dias úteis."
+            }
+          ],
+          "explicacao": "O projeto aprovado é enviado ao Prefeito no prazo de 10 dias úteis.",
+          "fonte": "LOM, art. 50"
+        },
+        {
+          "pergunta": "Quanto tempo o Prefeito tem para sancionar ou vetar o projeto?",
+          "certa": "15 dias úteis",
+          "erradas": [
+            {
+              "texto": "24 horas",
+              "comentario": "24 horas seria pouco tempo para o Prefeito analisar o projeto. São 15 dias úteis."
+            },
+            {
+              "texto": "60 dias",
+              "comentario": "60 dias passa do prazo da LOM, que é de 15 dias úteis."
+            },
+            {
+              "texto": "1 ano",
+              "comentario": "Um ano deixaria a lei parada. O prazo é de 15 dias úteis."
+            }
+          ],
+          "explicacao": "São 15 dias úteis, contados do recebimento.",
+          "fonte": "LOM, arts. 50 e 51"
+        },
+        {
+          "pergunta": "O Prefeito recebeu o projeto e deixou o prazo passar sem dizer nada. E agora?",
+          "certa": "O silêncio vale como sanção",
+          "erradas": [
+            {
+              "texto": "O projeto é arquivado",
+              "comentario": "O silêncio não arquiva: vale como sanção, e a lei é promulgada."
+            },
+            {
+              "texto": "O projeto volta às comissões",
+              "comentario": "O projeto já foi aprovado e não volta às comissões."
+            },
+            {
+              "texto": "A votação é anulada",
+              "comentario": "A votação continua válida. O silêncio do Prefeito importa em sanção."
+            }
+          ],
+          "explicacao": "O silêncio importa em sanção, e o Presidente da Câmara promulga a lei em 10 dias.",
+          "fonte": "LOM, art. 50, b"
+        },
+        {
+          "pergunta": "Por quais motivos o Prefeito pode vetar um projeto?",
+          "certa": "Inconstitucional ou contrário ao interesse público",
+          "erradas": [
+            {
+              "texto": "Apenas por falta de verba no orçamento",
+              "comentario": "Falta de verba pode ser um argumento de interesse público, mas não é o único motivo possível."
+            },
+            {
+              "texto": "Por ser de autoria de vereador da oposição",
+              "comentario": "Motivo partidário não é fundamento válido. O veto deve apontar inconstitucionalidade ou contrariedade ao interesse público."
+            },
+            {
+              "texto": "Por qualquer motivo, sem precisar justificar",
+              "comentario": "O veto precisa ser justificado. Não basta a vontade do Prefeito."
+            }
+          ],
+          "explicacao": "O veto precisa ser justificado: inconstitucionalidade ou contrariedade ao interesse público.",
+          "fonte": "LOM, art. 51"
+        },
+        {
+          "pergunta": "O veto parcial pode atingir só uma palavra de um artigo?",
+          "certa": "Não: abrange o texto integral do dispositivo",
+          "erradas": [
+            {
+              "texto": "Sim, pode atingir qualquer palavra do texto",
+              "comentario": "Vetar palavras soltas poderia mudar o sentido da lei aprovada. Por isso, o veto alcança o dispositivo inteiro."
+            },
+            {
+              "texto": "Sim, mas no máximo uma frase por artigo",
+              "comentario": "Não existe veto de frase. O veto parcial atinge o artigo, parágrafo, inciso, item ou alínea inteiros."
+            },
+            {
+              "texto": "Só as palavras dos títulos e capítulos",
+              "comentario": "Títulos e capítulos não são a unidade do veto. O veto parcial atinge dispositivos inteiros."
+            }
+          ],
+          "explicacao": "O veto parcial abrange o texto integral de artigo, parágrafo, inciso, item ou alínea.",
+          "fonte": "LOM, art. 51, § 1º"
+        },
+        {
+          "pergunta": "De quantos votos a Câmara precisa para rejeitar um veto?",
+          "certa": "Maioria absoluta dos membros",
+          "erradas": [
+            {
+              "texto": "Maioria dos vereadores presentes",
+              "comentario": "Maioria dos presentes não basta. Derrubar o veto exige maioria absoluta dos membros."
+            },
+            {
+              "texto": "Unanimidade dos vereadores",
+              "comentario": "Não é preciso unanimidade. Basta maioria absoluta."
+            },
+            {
+              "texto": "Um terço dos membros da Câmara",
+              "comentario": "Um terço não derruba veto. É preciso maioria absoluta."
+            }
+          ],
+          "explicacao": "O veto só é rejeitado pelo voto da maioria absoluta dos membros da Câmara.",
+          "fonte": "LOM, art. 51, § 3º"
+        },
+        {
+          "pergunta": "Em quanto tempo a Câmara delibera sobre um veto?",
+          "certa": "30 dias do recebimento",
+          "erradas": [
+            {
+              "texto": "48 horas do recebimento",
+              "comentario": "48 horas é o prazo de promulgação após a rejeição do veto (LOM, art. 51, § 5º)."
+            },
+            {
+              "texto": "90 dias do recebimento",
+              "comentario": "90 dias passa do prazo. A Câmara delibera em 30 dias."
+            },
+            {
+              "texto": "1 ano do recebimento",
+              "comentario": "Um ano deixaria a questão pendente demais. O prazo é de 30 dias."
+            }
+          ],
+          "explicacao": "A Câmara delibera em turno único, em 30 dias contados do recebimento do veto.",
+          "fonte": "LOM, art. 51, § 3º; RI, art. 188"
+        },
+        {
+          "pergunta": "Qual comissão dá parecer sobre o veto?",
+          "certa": "Constituição e Legalidade",
+          "erradas": [
+            {
+              "texto": "Finanças e Orçamento",
+              "comentario": "Mesmo que o veto trate de dinheiro, quem dá parecer é a Comissão de Constituição e Legalidade."
+            },
+            {
+              "texto": "Política Urbana",
+              "comentario": "Política Urbana não dá parecer sobre vetos."
+            },
+            {
+              "texto": "Legislação Participativa",
+              "comentario": "Legislação Participativa não dá parecer sobre vetos."
+            }
+          ],
+          "explicacao": "O veto vai à Comissão de Constituição e Legalidade, que tem 20 dias para o parecer.",
+          "fonte": "RI, art. 187"
+        },
+        {
+          "pergunta": "Resoluções e decretos legislativos dependem da sanção do Prefeito?",
+          "certa": "Não: o Presidente da Câmara os promulga",
+          "erradas": [
+            {
+              "texto": "Sim, dependem sempre da sanção",
+              "comentario": "Só os projetos de lei vão à sanção. Resoluções e decretos legislativos são promulgados pelo Presidente da Câmara."
+            },
+            {
+              "texto": "Só os decretos legislativos dependem",
+              "comentario": "Decretos legislativos também não dependem de sanção."
+            },
+            {
+              "texto": "Só as resoluções dependem da sanção",
+              "comentario": "Resoluções também não dependem de sanção."
+            }
+          ],
+          "explicacao": "Eles não dependem de sanção e são promulgados pelo Presidente da Câmara.",
+          "fonte": "LOM, art. 57, parágrafo único"
+        },
+        {
+          "pergunta": "A Câmara rejeitou o veto. Em quanto tempo o Prefeito deve promulgar a lei?",
+          "certa": "48 horas",
+          "erradas": [
+            {
+              "texto": "15 dias úteis",
+              "comentario": "15 dias úteis é o prazo para sancionar ou vetar, não para promulgar após a derrubada do veto."
+            },
+            {
+              "texto": "30 dias",
+              "comentario": "30 dias é o prazo da Câmara para deliberar sobre o veto."
+            },
+            {
+              "texto": "90 dias",
+              "comentario": "90 dias não está previsto. A promulgação deve ocorrer em 48 horas."
+            }
+          ],
+          "explicacao": "O Prefeito promulga em 48 horas. Se não o fizer, o Presidente da Câmara promulga em igual prazo.",
+          "fonte": "LOM, art. 51, § 5º"
+        }
+      ]
+    }
+  ],
+  "imprevistos": [
+    {
+      "id": "oposicao",
+      "nome": "Oposição",
+      "perguntas": [
+        {
+          "pergunta": "A oposição pede verificação da votação simbólica. O Presidente pode negar?",
+          "certa": "Não: o pedido é acatado na hora",
+          "erradas": [
+            {
+              "texto": "Sim, se ele quiser",
+              "comentario": "O Presidente não tem escolha: pedir verificação é direito de qualquer vereador."
+            },
+            {
+              "texto": "Só com voto do Plenário",
+              "comentario": "Não há votação para aceitar o pedido. Ele é acatado imediatamente."
+            },
+            {
+              "texto": "Só se o Prefeito concordar",
+              "comentario": "O Prefeito não interfere nas votações da Câmara."
+            }
+          ],
+          "explicacao": "Qualquer vereador pode pedir a verificação, que é imediatamente acatada pelo Presidente.",
+          "fonte": "RI, art. 181"
+        },
+        {
+          "pergunta": "A oposição quer um aparte durante o seu discurso. O que é o aparte?",
+          "certa": "Interrupção breve, consentida pelo orador",
+          "erradas": [
+            {
+              "texto": "Um voto contrário ao projeto em debate",
+              "comentario": "Aparte não é voto: é uma interrupção breve, com permissão do orador."
+            },
+            {
+              "texto": "Um tipo de emenda apresentada em Plenário",
+              "comentario": "Emendas mudam o texto (RI, art. 148). O aparte é só uma fala curta durante o discurso."
+            },
+            {
+              "texto": "Um recurso enviado ao gabinete do Prefeito",
+              "comentario": "O aparte acontece no Plenário, durante o discurso, sem relação com o Prefeito."
+            }
+          ],
+          "explicacao": "Aparte é a interrupção consentida, breve e oportuna do orador. Dura no máximo 2 minutos.",
+          "fonte": "RI, art. 164"
+        },
+        {
+          "pergunta": "A matéria de um projeto rejeitado pode voltar na mesma sessão legislativa?",
+          "certa": "Só por proposta da maioria absoluta da Câmara",
+          "erradas": [
+            {
+              "texto": "Sim, a qualquer momento, por qualquer vereador",
+              "comentario": "Não é livre: na mesma sessão legislativa, a matéria rejeitada só volta com proposta da maioria absoluta."
+            },
+            {
+              "texto": "Não: a matéria nunca mais pode ser proposta",
+              "comentario": "Não é para sempre: a regra vale para a mesma sessão legislativa, e mesmo nela há exceção."
+            },
+            {
+              "texto": "Só se o Prefeito pedir por escrito à Mesa",
+              "comentario": "O pedido do Prefeito não basta. É preciso proposta da maioria absoluta da Câmara."
+            }
+          ],
+          "explicacao": "É preciso proposta da maioria absoluta dos membros da Câmara.",
+          "fonte": "LOM, art. 54"
+        }
+      ]
+    },
+    {
+      "id": "procuradoria",
+      "nome": "Procuradoria",
+      "perguntas": [
+        {
+          "pergunta": "Seu projeto altera uma lei, mas veio sem a cópia dela. O que acontece?",
+          "certa": "A proposição não é admitida",
+          "erradas": [
+            {
+              "texto": "Nada, segue normalmente",
+              "comentario": "A cópia é requisito de admissão. Sem ela, a proposição não segue."
+            },
+            {
+              "texto": "Vai direto ao Plenário",
+              "comentario": "Sem cumprir os requisitos, a proposição nem tramita, muito menos chega ao Plenário."
+            },
+            {
+              "texto": "O Prefeito providencia a cópia",
+              "comentario": "Juntar a cópia é responsabilidade do autor, não do Prefeito."
+            }
+          ],
+          "explicacao": "Proposição que altera lei precisa vir acompanhada da cópia dos dispositivos alterados.",
+          "fonte": "RI, art. 128, V"
+        },
+        {
+          "pergunta": "A emenda de um colega não tem relação direta com o seu projeto. Ela é aceita?",
+          "certa": "Não é admitida",
+          "erradas": [
+            {
+              "texto": "Sim, sempre",
+              "comentario": "Emendas precisam ter relação direta com o projeto. Sem isso, não são admitidas."
+            },
+            {
+              "texto": "Sim, se for curta",
+              "comentario": "O tamanho não importa. O que conta é a relação direta com a proposição."
+            },
+            {
+              "texto": "Só em regime de urgência",
+              "comentario": "A urgência não autoriza emendas sem relação com o projeto."
+            }
+          ],
+          "explicacao": "Emenda ou subemenda sem relação direta com a proposição principal não é admitida.",
+          "fonte": "RI, art. 128, IV"
+        }
+      ]
+    },
+    {
+      "id": "imprensa",
+      "nome": "Imprensa",
+      "perguntas": [
+        {
+          "pergunta": "A repórter pergunta: quantos vereadores Campinas tem?",
+          "certa": "33",
+          "erradas": [
+            {
+              "texto": "21",
+              "comentario": "21 é o número de casas do tabuleiro, não de vereadores. Campinas tem 33."
+            },
+            {
+              "texto": "9",
+              "comentario": "9 é o mínimo para municípios bem pequenos. Campinas, com mais de 1 milhão de habitantes, tem 33."
+            },
+            {
+              "texto": "45",
+              "comentario": "45 é mais do que a LOM prevê para Campinas. São 33."
+            }
+          ],
+          "explicacao": "Com população entre 1 e 2 milhões de habitantes, a Câmara tem 33 vereadores.",
+          "fonte": "LOM, art. 6º, § 2º, II"
+        },
+        {
+          "pergunta": "A repórter pergunta: quais são os Poderes do Município?",
+          "certa": "Legislativo e Executivo",
+          "erradas": [
+            {
+              "texto": "Legislativo, Executivo e Judiciário",
+              "comentario": "Os municípios não têm Poder Judiciário próprio. O Judiciário é estadual ou federal."
+            },
+            {
+              "texto": "Somente o Executivo",
+              "comentario": "A Câmara também é um Poder: o Legislativo municipal."
+            },
+            {
+              "texto": "Prefeitura e Estado",
+              "comentario": "O Estado não é Poder do Município. Os Poderes municipais são o Legislativo e o Executivo."
+            }
+          ],
+          "explicacao": "São Poderes do Município, independentes e harmônicos, o Legislativo e o Executivo.",
+          "fonte": "LOM, art. 2º"
+        },
+        {
+          "pergunta": "A repórter pergunta: quanto tempo dura uma legislatura?",
+          "certa": "4 anos",
+          "erradas": [
+            {
+              "texto": "1 ano",
+              "comentario": "Um ano é a duração de uma sessão legislativa, não da legislatura."
+            },
+            {
+              "texto": "2 anos",
+              "comentario": "Dois anos não correspondem à legislatura, que acompanha o mandato de quatro anos dos vereadores."
+            },
+            {
+              "texto": "8 anos",
+              "comentario": "Oito anos não: cada legislatura dura quatro anos, o mesmo tempo do mandato."
+            }
+          ],
+          "explicacao": "Cada legislatura tem a duração de quatro anos.",
+          "fonte": "LOM, art. 6º, § 1º"
+        }
+      ]
+    },
+    {
+      "id": "audiencia",
+      "nome": "Audiência Pública",
+      "perguntas": [
+        {
+          "pergunta": "Com que antecedência mínima a audiência pública deve ser convocada?",
+          "certa": "5 dias úteis",
+          "erradas": [
+            {
+              "texto": "24 horas",
+              "comentario": "24 horas não dão tempo para a população se organizar. O mínimo é de 5 dias úteis."
+            },
+            {
+              "texto": "30 dias",
+              "comentario": "30 dias não é exigido. O mínimo é de 5 dias úteis."
+            },
+            {
+              "texto": "6 meses",
+              "comentario": "Seis meses não é a regra. Basta antecedência mínima de 5 dias úteis."
+            }
+          ],
+          "explicacao": "A audiência deve ser convocada com pelo menos 5 dias úteis de antecedência.",
+          "fonte": "RI, art. 85, § 3º"
+        },
+        {
+          "pergunta": "Na audiência, quanto tempo cada pessoa do público inscrita tem para falar?",
+          "certa": "2 minutos",
+          "erradas": [
+            {
+              "texto": "10 minutos",
+              "comentario": "10 minutos é o tempo de cada vereador na discussão de projeto (RI, art. 165)."
+            },
+            {
+              "texto": "30 minutos",
+              "comentario": "30 minutos passa do previsto. O público inscrito fala por 2 minutos."
+            },
+            {
+              "texto": "1 hora",
+              "comentario": "1 hora por pessoa inviabilizaria a audiência. São 2 minutos."
+            }
+          ],
+          "explicacao": "São 2 minutos para as pessoas do público presente inscritas.",
+          "fonte": "RI, art. 88-A, § 2º, III"
+        },
+        {
+          "pergunta": "Quantos eleitores precisam requerer uma audiência pública para que ela seja convocada?",
+          "certa": "1% dos eleitores do Município",
+          "erradas": [
+            {
+              "texto": "10 eleitores do Município",
+              "comentario": "O critério é proporcional ao eleitorado, não um número fixo de eleitores."
+            },
+            {
+              "texto": "5% dos eleitores do Município",
+              "comentario": "5% é o exigido para a iniciativa popular de projeto de lei (LOM, art. 46)."
+            },
+            {
+              "texto": "Metade dos eleitores do Município",
+              "comentario": "Metade do eleitorado tornaria a audiência quase impossível. Basta 1%."
+            }
+          ],
+          "explicacao": "O Presidente convoca a audiência sempre que requerida por 1% dos eleitores do Município.",
+          "fonte": "RI, art. 85, § 2º"
+        }
+      ]
+    },
+    {
+      "id": "comissao",
+      "nome": "Comissão",
+      "perguntas": [
+        {
+          "pergunta": "A comissão pediu informações ao Prefeito. O que acontece com o prazo do parecer?",
+          "certa": "Fica suspenso por até 20 dias",
+          "erradas": [
+            {
+              "texto": "Continua correndo normalmente",
+              "comentario": "O prazo não corre enquanto a comissão espera as informações."
+            },
+            {
+              "texto": "É cancelado e recomeça do zero",
+              "comentario": "O prazo não é cancelado: fica suspenso e depois volta a correr."
+            },
+            {
+              "texto": "Passa a ser de 24 horas",
+              "comentario": "24 horas é prazo de urgência, sem relação com o pedido de informações."
+            }
+          ],
+          "explicacao": "O prazo regimental fica suspenso por no máximo 20 dias.",
+          "fonte": "RI, art. 79, § 2º"
+        },
+        {
+          "pergunta": "A comissão pode propor mudanças no seu projeto?",
+          "certa": "Sim: emendas e subemendas",
+          "erradas": [
+            {
+              "texto": "Não, só aprovar ou rejeitar",
+              "comentario": "A comissão pode ir além de aprovar ou rejeitar: pode emendar e até dividir o projeto."
+            },
+            {
+              "texto": "Só com ordem do Prefeito",
+              "comentario": "As comissões não dependem do Prefeito para propor mudanças."
+            },
+            {
+              "texto": "Só depois da sanção",
+              "comentario": "Depois da sanção, o projeto já é lei. As mudanças vêm durante a tramitação."
+            }
+          ],
+          "explicacao": "A comissão pode propor aprovação ou rejeição, formular emendas e subemendas e até dividir o projeto.",
+          "fonte": "RI, art. 75"
+        }
+      ]
+    },
+    {
+      "id": "lider",
+      "nome": "Líder de Bancada",
+      "perguntas": [
+        {
+          "pergunta": "O que é o líder de bancada, segundo o Regimento?",
+          "certa": "O porta-voz de uma representação partidária",
+          "erradas": [
+            {
+              "texto": "O vereador mais votado de cada partido",
+              "comentario": "O número de votos não define o líder. Ele é o porta-voz escolhido pela bancada."
+            },
+            {
+              "texto": "O presidente de uma comissão permanente",
+              "comentario": "Presidir comissão é outra função. O líder representa a bancada."
+            },
+            {
+              "texto": "O representante do Prefeito em cada comissão",
+              "comentario": "O representante do Prefeito é o líder do governo, uma função diferente."
+            }
+          ],
+          "explicacao": "Líder é o porta-voz da representação partidária e intérprete das decisões da bancada.",
+          "fonte": "RI, art. 91"
+        },
+        {
+          "pergunta": "No encaminhamento de votação, quanto tempo cada líder tem para falar?",
+          "certa": "3 minutos",
+          "erradas": [
+            {
+              "texto": "10 minutos",
+              "comentario": "10 minutos é o tempo de discussão do projeto, não do encaminhamento de votação."
+            },
+            {
+              "texto": "30 segundos",
+              "comentario": "30 segundos seria pouco. Cada líder tem 3 minutos."
+            },
+            {
+              "texto": "20 minutos",
+              "comentario": "20 minutos passa do previsto. O encaminhamento é de 3 minutos."
+            }
+          ],
+          "explicacao": "Cada líder, ou vereador por ele indicado, fala por 3 minutos.",
+          "fonte": "RI, art. 179"
+        }
+      ]
+    },
+    {
+      "id": "vista",
+      "nome": "Pedido de Vista",
+      "perguntas": [
+        {
+          "pergunta": "O projeto está em regime de urgência. Cabe pedido de vista?",
+          "certa": "Não cabe",
+          "erradas": [
+            {
+              "texto": "Sim, por 15 dias",
+              "comentario": "15 dias é o limite da vista na Ordem do Dia, mas não vale para matéria em urgência."
+            },
+            {
+              "texto": "Sim, por 5 dias",
+              "comentario": "5 dias é a vista nas comissões, e também não se aplica à urgência."
+            },
+            {
+              "texto": "Sim, sem limite",
+              "comentario": "Na urgência, a vista nem é admitida."
+            }
+          ],
+          "explicacao": "Não cabe pedido de vista para matéria em regime de urgência.",
+          "fonte": "RI, art. 186"
+        },
+        {
+          "pergunta": "Como se pede vista de um processo da Ordem do Dia?",
+          "certa": "Por escrito, e o Plenário decide",
+          "erradas": [
+            {
+              "texto": "Verbalmente, sem precisar de votação",
+              "comentario": "O pedido precisa ser escrito e votado pelo Plenário."
+            },
+            {
+              "texto": "Por ofício enviado ao Prefeito",
+              "comentario": "O Prefeito não participa. O pedido vai ao Plenário."
+            },
+            {
+              "texto": "Por telefone, direto à Mesa",
+              "comentario": "Pedido informal não vale. Ele deve ser feito por escrito."
+            }
+          ],
+          "explicacao": "O pedido é feito por escrito, com prazo prefixado, e submetido ao Plenário.",
+          "fonte": "RI, art. 166"
+        }
+      ]
+    },
+    {
+      "id": "emenda",
+      "nome": "Emenda",
+      "perguntas": [
+        {
+          "pergunta": "A emenda retira um artigo do seu projeto. Que tipo de emenda é essa?",
+          "certa": "Supressiva",
+          "erradas": [
+            {
+              "texto": "Aditiva",
+              "comentario": "Aditiva acrescenta parte, não retira."
+            },
+            {
+              "texto": "Modificativa",
+              "comentario": "Modificativa altera um trecho, sem retirá-lo."
+            },
+            {
+              "texto": "Substitutiva",
+              "comentario": "A substitutiva coloca um texto no lugar de outro. Aqui o artigo foi apenas retirado."
+            }
+          ],
+          "explicacao": "Supressiva retira, modificativa altera e aditiva acrescenta parte da proposição.",
+          "fonte": "RI, art. 148"
+        },
+        {
+          "pergunta": "O colega quer trocar o seu projeto inteiro por um novo texto. Isso se chama:",
+          "certa": "Substitutivo",
+          "erradas": [
+            {
+              "texto": "Subemenda",
+              "comentario": "Subemenda altera uma emenda, não o projeto inteiro."
+            },
+            {
+              "texto": "Indicação",
+              "comentario": "Indicação é uma sugestão ao Prefeito (RI, art. 129)."
+            },
+            {
+              "texto": "Moção",
+              "comentario": "Moção é manifestação da Câmara, não um novo texto do projeto."
+            }
+          ],
+          "explicacao": "Substitutivo é a proposição que visa à mudança do conjunto total de outra.",
+          "fonte": "RI, art. 149"
+        },
+        {
+          "pergunta": "A emenda acrescenta um artigo novo ao seu projeto. Que tipo de emenda é essa?",
+          "certa": "Aditiva",
+          "erradas": [
+            {
+              "texto": "Supressiva",
+              "comentario": "Supressiva retira parte do texto, o contrário do que aconteceu."
+            },
+            {
+              "texto": "Modificativa",
+              "comentario": "Modificativa altera um trecho existente. Aqui algo novo foi acrescentado."
+            },
+            {
+              "texto": "Prejudicada",
+              "comentario": "Prejudicada é a situação de uma emenda que perdeu o objeto, não um tipo de emenda."
+            }
+          ],
+          "explicacao": "A emenda aditiva acrescenta parte a uma proposição.",
+          "fonte": "RI, art. 148, III"
+        }
+      ]
+    }
+  ]
+}
