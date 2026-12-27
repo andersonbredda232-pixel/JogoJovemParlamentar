@@ -33,9 +33,9 @@ Responsável: Anderson Bredda, Câmara Municipal de Campinas.
 
 - Repositório: `andersonbredda232-pixel/JogoJovemParlamentar` (público).
   Em 17/11/2026 o GitHub ainda tinha a versão de 22/10 (cache v1), com um
-  `index.html` na raiz e outro na pasta `jovem_parlamentar_pwa/`.
+  `index.html` na raiz e outro na pasta `jovem_parlamentar_pwa/` (pasta removida na v34).
 - Hospedagem: GitHub Pages.
-- Versão atual do cache do service worker: `jovem-parlamentar-v32`.
+- Versão atual do cache do service worker: `jovem-parlamentar-v34`.
 
 ## 4. Decisões consolidadas
 
@@ -98,8 +98,17 @@ Responsável: Anderson Bredda, Câmara Municipal de Campinas.
 - Faixas ilustradas para as 7 etapas.
 - Acabamento *accent ladder*: sem gradientes, sombra só no que flutua, rótulos
   em caixa normal (ADR-011).
-- Botões no formato de “teclas de votação”, com letras A–D nas alternativas e
-  foco amarelo (ADR-013).
+- Direção visual “Folha de processo” (ADR-020, substitui o ADR-013):
+  alternativas em cédula, bilhete do gabinete do Legis, carimbos
+  (DEFERIDO, INDEFERIDO, despacho, SANCIONADA, ARQUIVADO), raio único de
+  4 px, botões planos, foco anil, gabinete como protocolo e tela final com
+  a lei no Diário Oficial do jogo ou o despacho de arquivamento.
+- Correções da revisão (ADR-021): trava do toque duplo, “Sair da partida?”
+  modal, foco e anúncio a cada tela, alternativas com letra e estado lidos,
+  limites do perguntas.json, chave da administração só na sessão.
+- Painel do mandato com o retrato do Legis (tarja PRESENTE/ATENÇÃO), mandato
+  em anos e meses com o 1º a 4º ano e faixa curta no celular com o botão
+  “Painel” (ADR-022).
 - Aviso de privacidade (LGPD) e botão “Apagar meus dados” na tela inicial
   (ADR-014).
 - No celular, logotipo da Câmara à esquerda e botão Início à direita.
@@ -161,6 +170,11 @@ Responsável: Anderson Bredda, Câmara Municipal de Campinas.
   alterar, excluir e publicar perguntas sem programador, com prévia no
   estilo do jogo, conferência do formato, rascunho, histórico e chave de
   acesso do GitHub. O jogo continua PWA e igual para quem joga.
+- v34 (ADRs 020, 021 e 022), aprovada por Anderson em 24 e 25/12/2026 e
+  refeita em 27/12/2026 depois que a cópia local se perdeu: visual “Folha de
+  processo”, correções da revisão de código, segurança e acessibilidade e o
+  painel do mandato com o Legis. Pendente com a equipe pedagógica: órgãos e
+  palavras da tabela `DESPACHO` e o número fictício da lei.
 
 ## 6. Pendências
 

@@ -36,6 +36,11 @@ python3 testes/telas.py         # capturas de tela e medida dos botões
 
 Os três terminam com código 1 quando encontram problema.
 
+Os roteiros clicam por programa (`element.click()`). Esses cliques não passam
+pela trava do toque duplo do jogo (ADR-021), que vale só para toques e
+cliques reais; por isso os roteiros não precisam esperar entre um clique e
+outro.
+
 ## Comparar duas versões
 
 O sorteio de `partidas.py` usa sementes fixas. Se você mudou só o visual ou

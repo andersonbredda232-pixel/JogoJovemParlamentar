@@ -15,7 +15,7 @@ computador. Não coleta nem envia dados pessoais (veja [Privacidade](#privacidad
 ## Estrutura do repositório
 
 ```text
-jovem_parlamentar_pwa/
+JogoJovemParlamentar/
 ├── AGENTS.md                instruções permanentes para agentes de IA
 ├── CONTEXT.md               contexto de continuidade entre sessões
 ├── LICENSE                  licença do projeto
@@ -82,7 +82,7 @@ Service Workers → Unregister**.
 ## Publicar no GitHub Pages
 
 1. Rode os testes (veja abaixo).
-2. Aumente a versão do cache em `sw.js` (`v33` → `v34`).
+2. Aumente a versão do cache em `sw.js` (`v34` → `v35`).
 3. Faça o commit em `main` e envie com `git push`.
 4. Em **Settings → Pages**, a origem deve ser a branch `main` e a pasta onde
    está `index.html`.
@@ -92,7 +92,7 @@ Service Workers → Unregister**.
 ### Versão do cache (obrigatório a cada publicação)
 
 ```js
-const CACHE = 'jovem-parlamentar-v33';
+const CACHE = 'jovem-parlamentar-v34';
 ```
 
 Sempre que qualquer arquivo publicado mudar, troque o número. Sem isso,

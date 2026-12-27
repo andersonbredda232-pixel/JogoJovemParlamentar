@@ -2,6 +2,7 @@
 
 - **Status:** Aceito
 - **Data:** 29/10/2026
+- **Complementado por:** ADR-020 (direção visual “Folha de processo”)
 
 ## Contexto
 

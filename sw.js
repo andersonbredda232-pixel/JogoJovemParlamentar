@@ -5,7 +5,7 @@
    (v31 → v32...). Sem isso, quem já abriu o jogo continua com a versão
    antiga guardada no aparelho.
    ====================================================================== */
-const CACHE = 'jovem-parlamentar-v33';
+const CACHE = 'jovem-parlamentar-v34';
 
 // Arquivos guardados na instalação. Arquivo novo que precise funcionar
 // sem internet entra nesta lista.
@@ -24,9 +24,15 @@ const FILES = [
   './fontes/montserrat.woff2',
 ];
 
-// Instalação: guarda todos os arquivos de uma vez.
+// Instalação: guarda todos os arquivos de uma vez. cache: 'reload' busca
+// direto no servidor, para não guardar uma cópia antiga que esteja no cache
+// do navegador (ADR-021).
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 // Ativação: apaga as versões antigas.
@@ -43,7 +49,8 @@ self.addEventListener('activate', event => {
 // Sem internet e sem cópia, devolve o index.html guardado.
 // Duas exceções (ADR-019):
 //  - perguntas.json: busca primeiro na internet, para as perguntas editadas
-//    na administração chegarem logo; sem internet, usa a cópia guardada;
+//    na administração chegarem logo; sem internet, ou se a internet demorar
+//    mais de 3 segundos, usa a cópia guardada (ADR-021);
 //  - admin.html: nunca passa pelo cache; a administração trabalha sempre
 //    com os arquivos reais.
 self.addEventListener('fetch', event => {
@@ -52,14 +59,16 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('/admin.html')) return;
   if (url.pathname.endsWith('/perguntas.json')) {
     event.respondWith(
-      caches.open(CACHE).then(cache =>
-        fetch(event.request)
-          .then(response => {
-            if (response.ok) cache.put('./perguntas.json', response.clone());
-            return response;
-          })
-          .catch(() => cache.match('./perguntas.json')),
-      ),
+      caches.open(CACHE).then(cache => {
+        const rede = fetch(event.request).then(response => {
+          if (response.ok) cache.put('./perguntas.json', response.clone());
+          return response;
+        });
+        const prazo = new Promise(ok => setTimeout(ok, 3000)).then(() => cache.match('./perguntas.json'));
+        // o que chegar primeiro: a rede, ou a cópia guardada depois de 3 s
+        // (sem cópia guardada, continua esperando a rede)
+        return Promise.race([rede, prazo.then(c => c || rede)]).catch(() => cache.match('./perguntas.json'));
+      }),
     );
     return;
   }
