@@ -103,6 +103,10 @@ RELAÇÃO COM O REGIMENTO INTERNO (RI) E A LEI ORGÂNICA (LOM)
   --vermelho: #c4242a; /* erros, vidas e alertas */
   --verm-txt: #b3261e; /* texto vermelho com contraste sobre o branco */
   --ouro: #c98a00; /* estrelas */
+  --foto-fundo: #e3e6f2; /* fundo do retrato do Legis no painel (ADR-022) */
+  --tempo-gasto: #d4d5ec; /* parte já gasta do mandato */
+  --tempo-gasto-fim: #f0c9c7; /* parte já gasta, no fim do mandato */
+  --trilho: #e4e4f0; /* linha que liga as etapas no trilho do celular */
   --veu: rgba(26, 27, 70, 0.62); /* véu escuro atrás do pop-up */
   --fonte-titulo: "Bebas Neue", "Arial Narrow", Arial, sans-serif; /* títulos: Bebas Neue (como o informativo Notícias da Casa) */
   --fonte-texto: Montserrat, Arial, Helvetica, sans-serif; /* texto: Montserrat */
@@ -247,7 +251,7 @@ body {
   margin: 0;
 }
 #mn:hover {
-  background: var(--claro);
+  color: var(--anil-escuro);
 }
 #rod {
   position: relative;
@@ -280,9 +284,12 @@ body {
   gap: 6px;
   color: var(--anil);
   font: 600 14px var(--fonte-texto);
-  padding: 8px 14px;
+  padding: 8px 6px;
   min-height: 44px;
-  border-width: 2px;
+  background: none;
+  border: 0;
+  text-decoration: underline; /* link "Início", como os outros links (ADR-020) */
+  text-underline-offset: 3px;
 }
 
 /* ======================================================================
@@ -425,11 +432,6 @@ button:active:not(:disabled) {
 .card {
   padding: 16px;
 }
-.bx i {
-  display: block;
-  height: 100%;
-  transition: width 0.4s;
-}
 .fx {
   display: flex;
   flex-wrap: wrap;
@@ -447,16 +449,6 @@ button:active:not(:disabled) {
   border-radius: var(--raio);
   font: 600 12px var(--fonte-texto);
   padding: 3px 10px;
-}
-.bx {
-  background: var(--claro);
-  border-radius: 999px;
-  height: 8px;
-  overflow: hidden;
-}
-.bx i, .bx.mes i {
-  background: var(--anil);
-  border-radius: 999px;
 }
 .fx span { /* efeitos em texto, sem pílulas (ADR-020) */
   display: inline-flex;
@@ -948,39 +940,6 @@ input, textarea {
   color: var(--texto2);
   overflow-wrap: anywhere;
 }
-.hc {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.hc .bx {
-  flex: 1;
-  min-width: 60px;
-}
-.md {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 6px;
-  font-size: 13px;
-  min-width: 0;
-}
-.md b {
-  font-variant-numeric: tabular-nums;
-}
-.md .bx {
-  grid-column: 1/-1;
-  height: 10px;
-}
-.md.lo b, .md.lo span {
-  color: var(--vermelho);
-}
-.md.lo .bx i {
-  background: var(--vermelho);
-}
-.mdm {
-  grid-column: 1 / -1;
-}
 .pl {
   display: flex;
   flex-direction: column;
@@ -1002,26 +961,442 @@ input, textarea {
   display: flex;
   gap: 2px;
 }
-.xv {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  display: inline-flex;
+
+/* ======================================================================
+   PARTIDA: PAINEL DO MANDATO (ADR-022)
+   Retrato do Legis com tarja, cargo com corações, estrelas com bolinhas,
+   mandato em anos e meses com os 4 anos, trilho com a cabeça do Legis
+   (só no celular). No celular, na partida, fica só a faixa curta .pmini
+   e o botão "Painel" abre o painel completo (.hud.aberto).
+   ====================================================================== */
+.hud .hj {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
   align-items: center;
-  font-size: 15px;
 }
-.md span {
-  white-space: nowrap;
+.hfoto, .pm-foto {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  text-overflow: ellipsis;
+  background: var(--foto-fundo);
+  border: 2px solid var(--anil);
+  border-radius: var(--raio);
+}
+.hfoto {
+  width: 62px;
+}
+.hfoto img, .pm-foto img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+.hfoto img {
+  height: 54px;
+}
+.hfoto em {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 3px 0 2px;
+  font: 400 12px/1 var(--fonte-titulo);
+  font-style: normal;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--verde-ok);
+}
+.aperta .hfoto, .aperta .pm-foto {
+  border-color: var(--verm-txt);
+}
+.aperta .hfoto img {
+  transform: rotate(-8deg) translateY(3px); /* o Legis preocupado */
+}
+.aperta .hfoto em, .aperta .pm-foto em {
+  background: var(--verm-txt);
+}
+.hcargo {
+  display: grid;
+}
+.hc1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+.hc1 b {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--anil);
+}
+.hc1 .hv .ico {
+  width: 16px;
+  height: 16px;
+}
+.hc2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hst {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
+}
+.hst .ico {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.hst strong {
+  font: 400 20px/1 var(--fonte-titulo);
+}
+.hpts, .pm-pts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.hpts i, .pm-pts i {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--ouro);
+  border-radius: 50%;
+}
+.hpts i.ok, .pm-pts i.ok {
+  background: var(--ouro);
+}
+.hmand > p:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 13px;
   color: var(--texto2);
 }
-.md .ico {
+.hmand .ico {
+  align-self: center;
   width: 14px;
   height: 14px;
+}
+.ham {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--anil);
+}
+.ham b {
+  font: 400 22px/1 var(--fonte-titulo);
+  letter-spacing: 0.5px;
+}
+.ham span {
+  margin-right: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hmand.lo > p:first-child, .hmand.lo .ham {
+  color: var(--verm-txt);
+}
+.hanos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.ano {
+  display: grid;
+  gap: 2px;
+}
+.ano i { /* o ano: forte = tempo que resta; apagado = tempo gasto */
+  position: relative;
+  display: block;
+  height: 12px;
+  background: var(--anil);
+  border: 2px solid var(--anil);
+  border-radius: 2px;
+}
+.ano i b {
+  display: block;
+  height: 100%;
+  background: var(--tempo-gasto);
+}
+.ano.passou i {
+  background: var(--tempo-gasto);
+  border-color: var(--tempo-gasto);
+}
+.ano i u { /* tique: hoje */
+  position: absolute;
+  top: -5px;
+  bottom: -3px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--texto);
+  border-radius: 1px;
+}
+.ano small {
+  font: 600 12px/1.1 var(--fonte-texto);
+  text-align: center;
+  color: var(--texto2);
+}
+.ano.agora small {
+  color: var(--anil);
+}
+.hmand.lo .ano i {
+  background: var(--verm-txt);
+  border-color: var(--verm-txt);
+}
+.hmand.lo .ano i b, .hmand.lo .ano.passou i {
+  background: var(--tempo-gasto-fim);
+}
+.hmand.lo .ano.passou i {
+  border-color: var(--tempo-gasto-fim);
+}
+.hmand.lo .ano.agora small {
+  color: var(--verm-txt);
+}
+.htr {
+  display: grid;
+  gap: 2px;
+}
+.htr ol {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.htr ol::before { /* a linha que liga as etapas */
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--trilho);
+}
+.htr li {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--texto2);
+  background: var(--painel);
+  border: 2px solid var(--borda-botao);
+  border-radius: 50%;
+}
+.htr li .ico {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+.htr .feita {
+  color: #fff;
+  background: var(--anil);
+  border-color: var(--anil);
+}
+.htr .atual {
+  width: 34px;
+  height: 34px;
+  margin: -5px 0;
+  overflow: hidden;
+  background: var(--foto-fundo);
+  border: 3px solid var(--anil);
+}
+.htr .atual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+.htr-n {
+  margin-top: 3px;
+  font-size: 12.5px;
+}
+.htr-n b { /* o nome da etapa acompanha a cabeça do Legis */
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--anil);
+}
+.pmini {
+  display: none;
+}
+@media (min-width: 860px) {
+  .htr {
+    display: none;
+  }
+}
+@media (max-width: 859px) {
+  .pl .tab {
+    display: none;
+  }
+  .pl {
+    padding: 10px 12px;
+  }
+  .pl > .hud {
+    display: none;
+  }
+  .pl > .hud.aberto {
+    display: flex;
+    gap: 6px;
+    padding-top: 4px;
+  }
+  .pmini {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .pm-foto {
+    position: relative;
+    width: 40px;
+    height: 46px;
+  }
+  .pm-foto img {
+    height: 40px;
+  }
+  .pm-foto em { /* tarja sem texto: verde = presente; vermelha = atenção */
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: var(--verde-ok);
+  }
+  .pm-meio {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .pm-l1, .pm-l2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pm-l2 {
+    flex-wrap: wrap; /* em telas bem estreitas o trilho desce de linha */
+    justify-content: space-between;
+    row-gap: 4px;
+  }
+  .pm-cor {
+    display: inline-flex;
+    gap: 1px;
+  }
+  .pm-cor .ico, .pm-est .ico {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+  }
+  .pm-est {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .pm-est b {
+    font: 400 18px/1 var(--fonte-titulo);
+  }
+  .pm-pts {
+    flex-wrap: nowrap;
+    gap: 2px;
+    min-width: 0;
+  }
+  .pm-pts i {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-width: 1.5px;
+  }
+  .pm-l2 > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    font-size: 12.5px;
+    color: var(--anil);
+  }
+  .pm-l2 .ico {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+  }
+  .pm-l2 b {
+    font-weight: 700;
+  }
+  .pm-l2.lo > span {
+    color: var(--verm-txt);
+  }
+  .pm-tr {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pm-tr li {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid var(--borda-botao);
+    border-radius: 50%;
+  }
+  .pm-tr .feita {
+    background: var(--anil);
+    border-color: var(--anil);
+  }
+  .pm-tr .atual {
+    width: 18px;
+    height: 18px;
+    overflow: hidden;
+    background: var(--foto-fundo);
+    border: 2px solid var(--anil);
+  }
+  .pm-tr .atual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 10%;
+  }
+  .pm-ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 8px;
+    font: 600 13px var(--fonte-texto);
+    color: var(--anil);
+    background: var(--painel);
+    border: 2px solid var(--anil);
+    border-radius: var(--raio);
+  }
+  .pm-ver i { /* seta: para baixo abre, para cima fecha */
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+  }
+  .pm-ver[aria-expanded="true"] i {
+    transform: rotate(-135deg) translateY(-1px);
+  }
+  /* faixa da etapa mais baixa na pergunta (a de abertura da etapa, .gr, fica igual) */
+  .cena:not(.gr), .cena:not(.gr) .cena-ilus {
+    min-height: 60px;
+  }
+  .cena:not(.gr) h1 {
+    font-size: 22px;
+  }
+  .cena:not(.gr) .cena-tx {
+    padding: 8px 12px;
+  }
 }
 
 /* ======================================================================
@@ -1729,12 +2104,6 @@ input, textarea {
   }
   .hn span {
     font-size: 12px;
-  }
-  .md {
-    font-size: 12.5px;
-  }
-  .md .bx {
-    height: 7px;
   }
 
   /* --- Partida: tabuleiro --- */
@@ -3174,15 +3543,55 @@ function vMenu() {
 <p class="sub cen"><button type="button" class="lk" data-a="como">${ico('duvida')}Como jogar</button></p></form></div>`;
 }
 
-// --- Painel do mandato: nome, projeto, vidas, cargo, estrelas e mandato ---
+// --- Painel do mandato (ADR-022) ---
+// Retrato do Legis com tarja (PRESENTE; ATENÇÃO com 1 vida ou 12 meses ou
+// menos), nome e ementa inteira; cargo com os corações; estrelas com uma
+// bolinha por estrela até o próximo cargo; mandato em anos e meses com os
+// quatro anos (o que resta fica forte, o gasto apagado, um tique marca hoje);
+// trilho das etapas com a cabeça do Legis (só no celular; no computador fica
+// o tabuleiro). No celular, durante a partida, aparece só a faixa curta
+// (.pmini: corações, estrelas, tempo e trilho; as bolinhas ficam só no
+// painel completo, porque não cabem em telas estreitas) e o botão "Painel"
+// abre o painel completo, para as alternativas caberem na tela sem rolar. Os números escritos por extenso ficam no .sr.
+let painelAberto = false;
+const anosMeses = m => {
+  const a = Math.floor(m / 12), r = m % 12;
+  return [a ? `${a} ${a == 1 ? 'ano' : 'anos'}` : '', r || !a ? `${r} ${r == 1 ? 'mês' : 'meses'}` : ''].filter(Boolean);
+};
 function hud() {
   const c = cargo(),
     nx = CARGOS[c + 1],
-    pc = nx ? ((G.estrelas - CARGOS[c][0]) / (nx[0] - CARGOS[c][0])) * 100 : 100, // barra até o próximo cargo
-    pm = (G.mes / REGRAS.meses) * 100;
-  return `<div class="hud"><div class="hj"><div class="hn"><b>${esc(tit() + ' ' + G.nome)}</b><span>PL nº ${G.num}/${G.ano} · ${esc(G.proj)}</span></div><div class="hv" role="img" aria-label="${G.vidas} de ${REGRAS.vidas} vidas">${ico('coracao', 'vida').repeat(G.vidas)}${ico('coracao', 'vida perdida').repeat(REGRAS.vidas - G.vidas)}</div></div>
-<div class="hc"><span class="rb">${nomeCargo(c)}</span><div class="bx" title="${nx ? `Faltam ${nx[0] - G.estrelas} estrelas para ${nomeCargo(c + 1)}` : 'Cargo máximo'}"><i style="width:${pc}%"></i></div><span class="xv">${ico('estrela', 'est')}${G.estrelas}</span></div>
-<div class="md mdm ${G.mes <= 12 ? 'lo' : ''}"><span>${ico('ampulheta')}Mandato</span><b>${G.mes} ${G.mes == 1 ? 'mês' : 'meses'}</b><div class="bx mes"><i style="width:${pm}%"></i></div></div></div>`;
+    base = CARGOS[c][0],
+    falta = nx ? `faltam ${nx[0] - G.estrelas} estrelas para ${nomeCargo(c + 1)}` : 'cargo máximo',
+    aperta = G.vidas <= 1 || G.mes <= 12,
+    lo = G.mes <= 12,
+    fim = G.pos >= FIM,
+    e = fim ? ETAPAS.length - 1 : casa().e,
+    daEtapa = CASAS.filter(x => x.e == e).length,
+    naEtapa = fim ? daEtapa : CASAS.slice(0, G.pos).filter(x => x.e == e).length + 1,
+    am = anosMeses(G.mes),
+    usados = REGRAS.meses - G.mes;
+  const coracoes = ico('coracao', 'vida').repeat(G.vidas) + ico('coracao', 'vida perdida').repeat(REGRAS.vidas - G.vidas);
+  const bolinhas = nx ? Array.from({ length: nx[0] - base }, (_, i) => `<i${i < G.estrelas - base ? ' class="ok"' : ''}></i>`).join('') : '';
+  const anos = [0, 1, 2, 3].map(i => {
+    const u = Math.max(0, Math.min(12, usados - i * 12)), w = (u / 12) * 100;
+    return `<span class="ano ${u == 12 ? 'passou' : u > 0 ? 'agora' : ''}"><i><b style="width:${w}%"></b>${u > 0 && u < 12 ? `<u style="left:${w}%"></u>` : ''}</i><small>${i + 1}º ano</small></span>`;
+  }).join('');
+  const st = i => (fim || i < e ? 'feita' : i == e ? 'atual' : '');
+  const nomeEt = fim ? 'Decisão do Prefeito' : ETAPAS[e].nome,
+    x = (e / (ETAPAS.length - 1)) * 100;
+  const resumo = `${G.vidas} de ${REGRAS.vidas} vidas. ${G.estrelas} estrelas, ${falta}. Mandato: restam ${am.join(' e ')} de 4 anos.`;
+  const mini = `<div class="pmini ${aperta ? 'aperta' : ''}"><p class="sr">${resumo}</p>
+<span class="pm-foto" aria-hidden="true"><img src="${CABECA}" alt=""><em></em></span>
+<div class="pm-meio" aria-hidden="true"><div class="pm-l1"><span class="pm-cor">${coracoes}</span><span class="pm-est">${ico('estrela', 'est')}<b>${G.estrelas}</b></span></div>
+<div class="pm-l2 ${lo ? 'lo' : ''}"><span>${ico('ampulheta')}<b>${am.join(' ')}</b></span><ol class="pm-tr">${ETAPAS.map((et, i) => `<li class="${st(i)}">${st(i) == 'atual' ? `<img src="${CABECA}" alt="">` : ''}</li>`).join('')}</ol></div></div>
+<button type="button" class="pm-ver" data-a="painel" aria-expanded="${painelAberto}" aria-controls="pcomp">${painelAberto ? 'Fechar' : 'Painel'}<i aria-hidden="true"></i></button></div>`;
+  return `${mini}<div class="hud ${aperta ? 'aperta' : ''} ${painelAberto ? 'aberto' : ''}" id="pcomp">
+<div class="hj"><span class="hfoto" aria-hidden="true"><img src="${CABECA}" alt=""><em>${aperta ? 'Atenção' : 'Presente'}</em></span><div class="hn"><b>${esc(tit() + ' ' + G.nome)}</b><span>PL nº ${G.num}/${G.ano} · ${esc(G.proj)}</span></div></div>
+<div class="hcargo"><div class="hc1"><b>${nomeCargo(c)}</b><div class="hv" role="img" aria-label="${G.vidas} de ${REGRAS.vidas} vidas">${coracoes}</div></div>
+<div class="hc2"><span class="hst">${ico('estrela', 'est')}<strong>${G.estrelas}</strong><span class="sr"> estrelas, ${falta}.</span></span><span class="hpts" aria-hidden="true">${bolinhas}</span></div></div>
+<div class="hmand ${lo ? 'lo' : ''}"><p aria-hidden="true">${ico('ampulheta')}<span>Mandato</span><span class="ham">${am.map(t => t.replace(/^(\d+) (.*)$/, '<b>$1</b><span>$2</span>')).join('')}</span></p><div class="hanos" aria-hidden="true">${anos}</div><p class="sr">Mandato: restam ${am.join(' e ')} de 4 anos.</p></div>
+<div class="htr"><p class="sr">Tramitação: ${fim ? 'decisão do Prefeito' : `etapa ${nomeEt}, casa ${naEtapa} de ${daEtapa}`}; ${e} de ${ETAPAS.length} etapas concluídas.</p><ol aria-hidden="true">${ETAPAS.map((et, i) => `<li class="${st(i)}">${st(i) == 'atual' ? `<img src="${CABECA}" alt="">` : st(i) == 'feita' ? ico('certo') : ico(et.ic)}</li>`).join('')}</ol><p class="htr-n" aria-hidden="true"><b style="left:${x}%;transform:translateX(-${x}%)">${nomeEt}</b></p></div></div>`;
 }
 
 // --- Tabuleiro: uma linha por etapa; casas feitas (✓), atual (cabeça do
@@ -3443,6 +3852,13 @@ const ACT = {
   veto() { novaPergunta('veto'); beep(520); render(); }, // responde à pergunta do veto
   fimEtapa() { G.fimVisto = casa().e - 1; beep(520); entrar(); }, // sai do encerramento da etapa
   resp: v => responder(+v), // clicou numa alternativa
+  painel() { // celular: abre ou fecha o painel completo sem redesenhar (o foco fica no botão)
+    painelAberto = !painelAberto;
+    document.getElementById('pcomp').classList.toggle('aberto', painelAberto);
+    const b = document.querySelector('[data-a=painel]');
+    b.setAttribute('aria-expanded', painelAberto);
+    b.firstChild.textContent = painelAberto ? 'Fechar' : 'Painel';
+  },
   ok: fecharPop, // OK do pop-up de erro
   continuar,
   consultar,
