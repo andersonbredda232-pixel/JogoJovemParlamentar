@@ -2188,6 +2188,7 @@ input, textarea {
       <button id="mn" data-a="menu" aria-label="Voltar à tela inicial"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg> Início</button>
     </div>
     <div id="app"></div>
+    <p id="anuncio" class="sr" aria-live="polite"></p>
     <footer id="rod"><svg class="sky" viewBox="0 0 360 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 58 H358"/><path d="M14 58 V34 h14 V58 M34 58 V22 h10 V58 M50 58 V30 l8 -6 l8 6 V58 M290 58 V26 h12 V58 M308 58 V36 h10 V58 M324 58 V18 h8 V58 M338 58 V40 h14 V58"/><path d="M92 58 V44 M268 58 V44 M80 44 H280"/><path d="M110 44 A70 40 0 0 1 250 44"/><path d="M128 44 Q140 18 180 12 M232 44 Q220 18 180 12 M150 44 Q158 20 180 12 M210 44 Q202 20 180 12 M180 12 V44 M117 34 H243 M128 24 H232"/></svg><span>Câmara Municipal de Campinas · Jogo</span></footer>
 
     <!-- 3. CONTEÚDO ======================================================= -->
@@ -2506,13 +2507,17 @@ let VETO = perguntasDeVeto();
        "explicacao", "fonte" }
    ---------------------------------------------------------------------- */
 let PERGUNTAS_NOVAS = null; // lidas do arquivo, esperando a próxima partida
+// Limites de segurança (ADR-021): arquivo até 1 MB, até 200 perguntas por
+// etapa ou imprevisto e até 1.000 caracteres por texto. O que passar disso
+// é ignorado e ficam as perguntas de reserva.
+const LIMITE = { bytes: 1e6, perguntas: 200, texto: 1000 };
 function lerPerguntas(dados) {
-  const texto = t => typeof t == 'string' && t.trim() != '';
+  const texto = t => typeof t == 'string' && t.trim() != '' && t.length <= LIMITE.texto;
   const completa = p => p && [p.pergunta, p.certa, p.explicacao, p.fonte].every(texto) &&
     Array.isArray(p.erradas) && p.erradas.length == 3 && p.erradas.every(e => e && texto(e.texto) && texto(e.comentario));
   // mesmo formato de Q: lista de 10 textos
   const comoLista = p => [p.pergunta, p.certa, ...p.erradas.map(e => e.texto), p.explicacao, p.fonte, ...p.erradas.map(e => e.comentario)];
-  const lista = ps => (Array.isArray(ps) && ps.length && ps.every(completa) ? ps.map(comoLista) : null);
+  const lista = ps => (Array.isArray(ps) && ps.length && ps.length <= LIMITE.perguntas && ps.every(completa) ? ps.map(comoLista) : null);
   const novas = { etapas: {}, imprevistos: {} };
   for (const e of dados.etapas || []) if (Q[e.id] && lista(e.perguntas)) novas.etapas[e.id] = lista(e.perguntas);
   for (const e of dados.imprevistos || []) if (EVENTOS.some(v => v.id == e.id) && lista(e.perguntas)) novas.imprevistos[e.id] = lista(e.perguntas);
@@ -2526,7 +2531,8 @@ function usarPerguntasNovas() {
   PERGUNTAS_NOVAS = null;
 }
 fetch('./perguntas.json', { cache: 'no-cache' })
-  .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
+  .then(t => (t.length <= LIMITE.bytes ? JSON.parse(t) : Promise.reject('grande demais')))
   .then(dados => {
     PERGUNTAS_NOVAS = lerPerguntas(dados);
     if (typeof G == 'undefined' || G.tela != 'jogo') usarPerguntasNovas(); // fora da partida, troca já
@@ -2626,8 +2632,13 @@ const focar = sel =>
    ====================================================================== */
 const P_VAZIA = { leis: 0, nome: '' };
 let P = { ...P_VAZIA };
+// Conferida na leitura (ADR-021): só entram números inteiros e um nome curto.
 try {
-  Object.assign(P, JSON.parse(localStorage.getItem('jv1') || '{}'));
+  const lido = JSON.parse(localStorage.getItem('jv1') || '{}') || {};
+  const inteiro = v => Number.isInteger(v) && v >= 0 && v < 1e6;
+  if (inteiro(lido.bestE)) P.bestE = lido.bestE;
+  if (inteiro(lido.leis)) P.leis = lido.leis;
+  if (typeof lido.nome == 'string') P.nome = lido.nome.slice(0, 40);
 } catch (e) {}
 const save = () => {
   try {
@@ -2668,7 +2679,8 @@ const save = () => {
      evUsados, ctUsadas  eventos e cartas já sorteados
      etapaVista          última etapa já apresentada
      acertos, perguntas  acertos de 1ª e perguntas respondidas
-     erros               lista Para rever: [enunciado, certa, fonte, [marcadas]]
+     erros               lista Para rever: [enunciado, certa, fonte, [marcadas],
+                         explicação, etapa, [comentários das marcadas]]
      sair                aviso "Sair da partida?" aberto
      win, motivo, bonus, novoRecorde   dados da tela final
    ====================================================================== */
@@ -2721,7 +2733,12 @@ function novaPergunta(src, ev) {
   } else if (src == 'extra') {
     const pool = rnd(2) ? 'procuradoria' : 'ccl';
     G.q = { src, pool, k: sorteia(pool, Q[pool].length) };
-  } else if (src == 'veto') G.q = { src, k: sorteia('veto', VETO.length) };
+  } else if (src == 'veto') {
+    // não repete pergunta já respondida na Prefeitura (ADR-021)
+    const vistas = (G.vistos.prefeitura || []).map(k => Q.prefeitura[k]),
+      livres = VETO.map((_, k) => k).filter(k => !vistas.includes(VETO[k]));
+    G.q = { src, k: livres.length ? livres[rnd(livres.length)] : sorteia('veto', VETO.length) };
+  }
   else G.q = { src, ev, k: sorteia('ev' + ev, EVENTOS[ev].qs.length) };
   // 1 = certa; 2, 3 e 4 = erradas
   Object.assign(G.q, { ops: sh([1, 2, 3, 4]), tent: 0, desc: [], err: null });
@@ -2763,9 +2780,10 @@ function chips(fx) {
     c = v => (v > 0 ? 'up' : 'dn'), // verde (ganho) ou vermelho (perda)
     pl = (v, um, varios) => (Math.abs(v) == 1 ? um : varios);
   if (fx.estrela) o.push(`<span class="${c(fx.estrela)}">${ico('estrela', 'est')}${s(fx.estrela)} ${pl(fx.estrela, 'estrela', 'estrelas')}</span>`);
-  if (fx.vida) o.push(`<span class="${c(fx.vida)}">${ico('coracao', 'vida')}${s(fx.vida)} ${pl(fx.vida, 'vida', 'vidas')}</span>`);
+  const resta = (v, n, um, varios) => (v < 0 ? ` (${n == 1 ? 'resta' : 'restam'} ${n} ${n == 1 ? um : varios})` : ''); // ADR-021
+  if (fx.vida) o.push(`<span class="${c(fx.vida)}">${ico('coracao', 'vida')}${s(fx.vida)} ${pl(fx.vida, 'vida', 'vidas')}${resta(fx.vida, G.vidas, 'vida', 'vidas').replace(/ vidas?\)/, ')')}</span>`);
   if (fx.cheio) o.push(`<span>${ico('coracao', 'vida')}vidas já estão cheias</span>`);
-  if (fx.mes) o.push(`<span class="${c(fx.mes)}">${ico('ampulheta')}${s(fx.mes)} ${pl(fx.mes, 'mês', 'meses')}</span>`);
+  if (fx.mes) o.push(`<span class="${c(fx.mes)}">${ico('ampulheta')}${s(fx.mes)} ${pl(fx.mes, 'mês', 'meses')}${resta(fx.mes, G.mes, 'mês', 'meses')}</span>`);
   if (G.subiu >= 0) o.push(`<span class="nv">Novo cargo: ${nomeCargo(G.subiu)}</span>`);
   return `<div class="fx">${o.join('')}</div>`;
 }
@@ -2898,11 +2916,12 @@ function responder(i) {
     const primeiroErro = !G.q.desc.length;
     if (primeiroErro) {
       fx = src == 'evento' ? { ...EVENTOS[G.q.ev].no } : { vida: -1 };
-      G.q.err = [q[0], q[1], q[6], []];
+      G.q.err = [q[0], q[1], q[6], [], q[5], src == 'evento' ? 'Imprevisto: ' + EVENTOS[G.q.ev].nome : etapa().nome, []];
       G.erros.push(G.q.err);
     }
     G.q.desc.push(i);
     G.q.err[3].push(q[i]);
+    G.q.err[6].push(q[i + 5] || q[5]);
     fx.mes = (fx.mes || 0) - REGRAS.custoErro;
     G.corr = { i, fx: aplicar(fx), primeiroErro };
     G.perdeu = derrota();
@@ -2996,6 +3015,9 @@ function fimDeJogo(win, motivo) {
                + vPop (pop-up de erro) + aviso de saída
      vFim      resultado, certificado da lei e Para rever
    ====================================================================== */
+
+// Com AVISO_MESES meses ou menos, o Legis avisa que o mandato está no fim.
+const AVISO_MESES = 6;
 
 // Balão de fala do Legis. Na partida, o Legis já aparece de terno na faixa
 // da etapa, então o balão vem só com o texto (fala). Na tela final, o
@@ -3160,6 +3182,8 @@ function vPalco() {
     ? `<b>Isso mesmo!</b> ${r.tent > 1 ? `Você acertou na ${r.tent}ª tentativa. ` : ''}${r.sobra && r.tent > 1 ? 'Como só restava esta alternativa, ela vale 1 estrela. ' : ''}${esc(q[5])}<br><span class="rf">${esc(q[6])}</span>`
     : G.mes <= 0
       ? 'O tempo do mandato acabou: continue acertando, porque um erro agora encerra a partida.'
+      : G.mes <= AVISO_MESES && !desc.length
+        ? `Atenção: ${G.mes == 1 ? 'resta 1 mês' : `restam ${G.mes} meses`} de mandato. Cada erro custa ${REGRAS.custoErro} meses; se o tempo acabar, a partida termina.`
       : desc.length
         ? `Você já descartou ${desc.length == 1 ? 'uma alternativa' : desc.length + ' alternativas'}. Releia a pergunta e tente de novo.`
         : src == 'evento'
@@ -3172,12 +3196,14 @@ function vPalco() {
   // alternativa: certa (após o acerto), riscada (já tentada) ou escondida (consulta)
   const classe = i => (r && i == 1 ? 'okb' : desc.includes(i) ? 'x' : G.hid.includes(i) ? 'hid' : '');
   const travada = i => r || G.corr || desc.includes(i) || G.hid.includes(i);
+  // leitor de tela: letra, texto e estado (ADR-021)
+  const estado = i => (r && i == 1 ? ', resposta certa' : desc.includes(i) ? ', errada, já tentada' : G.hid.includes(i) ? ', descartada pela Procuradoria' : '');
   return (
     cena() +
     (ev ? `<div class="evb"><i>${ico(ev.ic)}</i><div><b>Casa de imprevisto: ${ev.nome}</b>${ev.txt} Aqui, errar não tira vida.</div></div>` : '') +
     (texto ? fala(texto) : '') +
     `<div class="card qc" tabindex="-1">${esc(q[0])}</div>
-<div id="o">${G.q.ops.map(i => `<button data-a="resp" data-v="${i}" ${travada(i) ? 'disabled' : ''} class="${classe(i)}">${esc(q[i])}</button>`).join('')}</div>` +
+<div id="o">${G.q.ops.map((i, n) => `<button data-a="resp" data-v="${i}" ${travada(i) ? 'disabled' : ''} class="${classe(i)}" aria-label="${'ABCD'[n]}: ${esc(q[i])}${estado(i)}"><span class="le" aria-hidden="true">${'ABCD'[n]}</span><span class="ot">${esc(q[i])}</span></button>`).join('')}</div>` +
     (r
       ? chips(r.fx) +
         `<button class="go" data-a="continuar">${src == 'veto' ? 'Promulgar a lei' : G.pos + G.mov >= FIM ? 'Ver a decisão do Prefeito' : 'Avançar'}</button>`
@@ -3212,10 +3238,10 @@ ${chips(p.fx)}
 // --- Partida: painel e tabuleiro à esquerda, palco à direita ---
 function vJogo() {
   return (
-    `<div class="jg"><aside class="pl">${hud()}${tab()}</aside><section class="st">${vPalco()}</section></div>` +
+    `<div class="jg" ${G.corr || G.sair ? 'inert' : ''}><aside class="pl">${hud()}${tab()}</aside><section class="st">${vPalco()}</section></div>` +
     (G.corr ? vPop() : '') +
     (G.sair
-      ? `<div class="ov"><div class="card"><b>Sair da partida?</b><span class="sub">O andamento do projeto será perdido.</span><button class="go" data-a="ficar">Continuar jogando</button><button data-a="sair">Sair para o início</button></div></div>`
+      ? `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="sairt" aria-describedby="sairs"><div class="card"><b id="sairt">Sair da partida?</b><span class="sub" id="sairs">O andamento do projeto será perdido.</span><button class="go" id="ficar" data-a="ficar">Continuar jogando</button><button class="sec2" data-a="sair">Sair para o início</button></div></div>`
       : '')
   );
 }
@@ -3242,10 +3268,58 @@ function vFim() {
 
 // --- Desenho: redesenha a tela inteira a partir de G ---
 // Nas telas de entrada (início e Como jogar) o cabeçalho fica escondido.
+// Depois de desenhar, focoDaTela() cuida do foco do teclado e do que o
+// leitor de tela anuncia (ADR-021); ultimoDesenho serve à trava do toque
+// duplo, no porteiro dos cliques.
+let ultimoDesenho = 0;
 function render() {
+  const a = document.activeElement,
+    focoAntes = a && app.contains(a) ? [a.dataset.a, a.dataset.v, a.id].join('|') : null;
   document.body.classList.toggle('home', G.tela == 'inicio' || G.tela == 'como');
   app.innerHTML = { inicio: vInicio, como: vComo, menu: vMenu, fim: vFim, jogo: vJogo }[G.tela]();
+  ultimoDesenho = performance.now();
   rolarParaPalco();
+  focoDaTela(focoAntes);
+}
+
+// FOCO E ANÚNCIO (ADR-021): o foco nunca cai no <body>. Na mesma situação
+// (escolher Vereadora, usar a consulta), volta ao botão equivalente; numa
+// situação nova (etapa, pergunta, acerto, carta, tela), vai para o título
+// ou o enunciado, e a região #anuncio resume o que mudou. As ações que
+// abrem diálogos levam o foco elas mesmas (focar).
+let ultimaSituacao = '';
+const alvoDaTela = () =>
+  G.tela != 'jogo' ? (G.tela == 'menu' ? '#fm h2' : '#app h1') : G.fase == 'q' ? '.qc' : G.fase == 'resp' ? '.st .ms' : '.st h1';
+function anuncioDaTela() {
+  if (G.tela == 'fim') return G.win ? `Lei ${G.vetoDerrubado ? 'promulgada' : 'sancionada'}!` : G.motivo[0];
+  if (G.tela != 'jogo') return '';
+  const fx = ($('.st .fx') || {}).textContent || '';
+  if (G.fase == 'etapa') return `Etapa ${etapa().nome}.`;
+  if (G.fase == 'resp') return `Resposta certa. ${fx}`;
+  if (G.fase == 'carta') return `${CARTAS[G.carta].nome}. ${fx}`;
+  return '';
+}
+function focoDaTela(focoAntes) {
+  const sit = [G.tela, G.passo, G.pos, G.fase, G.q && G.q.k, G.q && G.q.src].join('|'),
+    nova = sit != ultimaSituacao,
+    primeira = !ultimaSituacao;
+  ultimaSituacao = sit;
+  if (primeira) return; // ao abrir o jogo, o foco fica onde o navegador puser
+  if (!nova && focoAntes) {
+    const [acao, valor, id] = focoAntes.split('|');
+    const igual = id ? $('#' + id) : [...app.querySelectorAll(`[data-a="${acao}"]`)].find(b => (b.dataset.v || '') == valor);
+    if (igual && !igual.disabled) return igual.focus({ preventScroll: true });
+  }
+  const alvo = $(alvoDaTela()) || $('#app h1, #app h2');
+  if (alvo && (nova || !app.contains(document.activeElement))) {
+    if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+    alvo.focus({ preventScroll: true });
+  }
+  if (nova) {
+    const an = $('#anuncio');
+    an.textContent = '';
+    setTimeout(() => (an.textContent = anuncioDaTela()), 50);
+  }
 }
 
 // No celular (uma coluna), painel e tabuleiro ficam acima da pergunta. A
@@ -3289,9 +3363,9 @@ const ACT = {
   consultar,
   menu() { // botão Início do cabeçalho: na partida, pergunta antes de sair
     if (G.corr) return; // com o pop-up aberto, só o OK funciona
-    if (G.tela == 'jogo') { G.sair = true; render(); } else ACT.sair();
+    if (G.tela == 'jogo') { G.sair = true; render(); focar('#ficar'); } else ACT.sair();
   },
-  ficar() { G.sair = false; render(); },
+  ficar() { G.sair = false; render(); focar('[data-a=menu]'); }, // volta o foco ao botão Início
   sair(destino = 'inicio') { // volta mantendo nome e tratamento
     G = { tela: destino, passo: 0, trat: G.trat, nome: G.nome, proj: '', err: '' };
     render();
@@ -3312,7 +3386,7 @@ const ACT = {
       localStorage.removeItem('jv1');
     } catch (e) {}
     P = { ...P_VAZIA };
-    Object.assign(G, { nome: '', trat: 'a', apagou: true });
+    Object.assign(G, { nome: '', trat: '', apagou: true });
     render();
   },
   instalar() {
@@ -3323,10 +3397,15 @@ const ACT = {
   },
 };
 
-// Porteiro dos cliques.
+// Porteiro dos cliques. Trava do toque duplo (ADR-021): o segundo toque
+// de um clique duplo e qualquer toque até 350 ms depois de redesenhar são
+// ignorados, para o aluno não responder a pergunta seguinte sem lê-la.
+// Cliques feitos por programa (testes automáticos) não passam pela trava.
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
-  if (b && !b.disabled) ACT[b.dataset.a](b.dataset.v);
+  if (!b || b.disabled) return;
+  if (e.isTrusted && (e.detail > 1 || performance.now() - ultimoDesenho < 350)) return; // só toques reais
+  ACT[b.dataset.a](b.dataset.v);
 });
 
 // Formulário do gabinete: guarda o texto enquanto digita (sem redesenhar,
@@ -3347,12 +3426,24 @@ app.addEventListener('submit', e => {
   iniciar();
 });
 
-// Pop-up aberto: o Tab fica preso no OK (e o Esc não fecha nada).
+// Pop-up de erro aberto: o Tab fica preso no OK (e o Esc não fecha nada).
+// "Sair da partida?" aberto: o Tab circula pelos dois botões e o Esc
+// continua o jogo (ADR-021).
 document.addEventListener('keydown', e => {
   if (G.corr && e.key == 'Tab') {
     e.preventDefault();
     const ok = $('#okp');
     if (ok) ok.focus();
+  } else if (G.sair && G.tela == 'jogo') {
+    if (e.key == 'Escape') {
+      e.preventDefault();
+      ACT.ficar();
+    } else if (e.key == 'Tab') {
+      e.preventDefault();
+      const bs = [...document.querySelectorAll('.ov button')],
+        i = bs.indexOf(document.activeElement);
+      bs[(i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus();
+    }
   }
 });
 
