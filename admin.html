@@ -563,7 +563,10 @@ ${campo('comentario' + k, 'Por que está errada?', e.comentario, LIMITES.comenta
    ====================================================================== */
 let estiloJogo = null;
 fetch('./index.html', { cache: 'no-store' }).then(r => r.text()).then(html => {
-  const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  // lê o <style> pelo HTML de verdade (o comentário do topo do jogo também
+  // tem a palavra <style>, e uma busca de texto pegava o lugar errado)
+  const st = new DOMParser().parseFromString(html, 'text/html').querySelector('style');
+  const css = st ? st.textContent : '';
   // a prévia usa sempre o desenho do celular, que cabe na coluna da prévia
   estiloJogo = css.replace(/:root\b/g, ':host').replace(/@font-face\s*{[^}]*}/g, '')
     .replace(/@media \(min-width: 860px\)/g, '@media (min-width: 99999px)').replace(/@media \(max-width: 859px\)/g, '@media all') +
@@ -578,13 +581,16 @@ function atualizarPrevia() {
   if (!alvo || !E.editando) return;
   const p = E.editando.p;
   const ops = [p.certa, ...p.erradas.map(e => e.texto)];
-  const botoes = cls => `<div id="o">${ops.map((t, i) => `<button tabindex="-1" class="${cls(i)}">${esc(t) || '&nbsp;'}</button>`).join('')}</div>`;
+  // mesma marcação do jogo (ADR-020): cédula com a letra num quadrado,
+  // bilhete do gabinete do Legis e carimbos
+  const botoes = cls => `<div id="o">${ops.map((t, i) => `<button tabindex="-1" class="${cls(i)}"><span class="le">${'ABCD'[i]}</span><span class="ot">${esc(t) || '&nbsp;'}</span></button>`).join('')}</div>`;
+  const bilhete = t => `<div class="ms so-texto"><div class="bb"><p class="bcab">${ICO_JOGO('pencil-simple')}Do gabinete de Legis</p>${t}</div></div>`;
   let html;
   if (E.aba == 'pergunta') html = `<div class="card qc">${esc(p.pergunta)}</div>${botoes(() => '')}`;
-  else if (E.aba == 'certa') html = `<div class="ms so-texto"><div class="bb"><b>Isso mesmo!</b> ${esc(p.explicacao)}<br><span class="rf">${esc(p.fonte)}</span></div></div><div class="card qc">${esc(p.pergunta)}</div>${botoes(i => (i == 0 ? 'okb' : ''))}`;
+  else if (E.aba == 'certa') html = `${bilhete(`<span class="carimbo ok">DEFERIDO</span><b>Isso mesmo!</b> ${esc(p.explicacao)}<br><span class="rf">${esc(p.fonte)}</span>`)}<div class="card qc">${esc(p.pergunta)}</div>${botoes(i => (i == 0 ? 'okb' : ''))}`;
   else {
     const k = +E.aba[1], e = p.erradas[k];
-    html = `<div class="ov"><div class="corr"><div class="tt"><span class="xx" aria-hidden="true">${ICO_JOGO('fechar')}</span><div><small>Resposta errada</small><b>Não foi desta vez</b></div></div>
+    html = `<div class="ov"><div class="corr"><div class="tt"><div><small>Resposta errada</small><b>Não foi desta vez</b></div><span class="carimbo neg">INDEFERIDO</span></div>
 <div class="cp"><div class="esc"><small>Você escolheu</small><s>${esc(e.texto)}</s></div><div class="por"><small>Por que não?</small><p id="pd">${esc(e.comentario)}</p><span class="rf">${ICO_JOGO('fonte')}Fonte da pergunta: ${esc(p.fonte)}</span></div>
 <button class="go" tabindex="-1">OK</button></div></div></div>`;
   }

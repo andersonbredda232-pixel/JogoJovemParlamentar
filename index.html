@@ -2603,7 +2603,7 @@ input, textarea {
          ================================================================== -->
     <div id="top">
       <div class="lg"><img id="logo" alt="Câmara Municipal de Campinas"></div>
-      <button id="mn" data-a="menu" aria-label="Voltar à tela inicial"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg> Início</button>
+      <button id="mn" data-a="menu" aria-label="Início, voltar à tela inicial"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg> Início</button>
     </div>
     <div id="app"></div>
     <p id="anuncio" class="sr" aria-live="polite"></p>
@@ -3684,7 +3684,7 @@ function vPalco() {
     (ev ? `<div class="evb"><i>${ico(ev.ic)}</i><div><b>Casa de imprevisto: ${ev.nome}</b>${ev.txt} Aqui, errar não tira vida.</div></div>` : '') +
     (texto ? fala(texto) : '') +
     `<div class="card qc" tabindex="-1">${esc(q[0])}</div>
-<div id="o">${G.q.ops.map((i, n) => `<button data-a="resp" data-v="${i}" ${travada(i) ? 'disabled' : ''} class="${classe(i)}" aria-label="${'ABCD'[n]}: ${esc(q[i])}${estado(i)}"><span class="le" aria-hidden="true">${'ABCD'[n]}</span><span class="ot">${esc(q[i])}</span></button>`).join('')}</div>` +
+<div id="o">${G.q.ops.map((i, n) => `<button data-a="resp" data-v="${i}" ${travada(i) ? 'disabled' : ''} class="${classe(i)}"><span class="le">${'ABCD'[n]}</span> <span class="ot">${esc(q[i])}</span>${estado(i) ? `<span class="sr">${estado(i)}</span>` : ''}</button>`).join('')}</div>` +
     (r
       ? chips(r.fx) +
         `<button class="go" data-a="continuar">${src == 'veto' ? 'Promulgar a lei' : G.pos + G.mov >= FIM ? 'Ver a decisão do Prefeito' : 'Avançar'}</button>`

@@ -151,8 +151,19 @@ Mantenha perguntas sobre veto na Prefeitura (lista `VETO`).
   [ADR-011](doc/ADR-011-regras-de-acabamento-visual.md): sem gradientes, sombra
   apenas no que flutua, rótulos em caixa normal, anil cheio só em ações e
   estados.
-- Os botões seguem o formato de “teclas de votação”
-  ([ADR-013](doc/ADR-013-botoes-teclas-de-votacao.md)).
+- O visual segue a direção “Folha de processo”
+  ([ADR-020](doc/ADR-020-direcao-visual-folha-de-processo.md)): alternativas
+  em cédula, carimbos nos vereditos, bilhete do gabinete do Legis, papel com
+  raio único de 4 px (`--raio`), botões planos (principal anil cheio,
+  secundário com borda anil), foco anil único e efeitos em texto, sem
+  pílulas. Exceção: o título e a foto da tela inicial mantêm o desenho
+  anterior (`--raio-titulo`).
+- Toda tela nova define para onde vai o foco (`alvoDaTela`) e o que a
+  região `#anuncio` diz ao leitor de tela (`anuncioDaTela`)
+  ([ADR-021](doc/ADR-021-correcoes-da-revisao-v34.md)).
+- Painel do mandato com o retrato do Legis, anos e meses e faixa curta com o
+  botão "Painel" no celular, para responder sem rolar
+  ([ADR-022](doc/ADR-022-painel-do-mandato-com-o-legis.md)).
 - Cores, fontes e medidas ficam só nas variáveis do bloco **CORES, FONTES E
   MEDIDAS** (`--anil`, `--texto2`...). Não espalhe cores soltas pelo CSS.
 - Cada seletor aparece uma vez por contexto (base, celular, computador).

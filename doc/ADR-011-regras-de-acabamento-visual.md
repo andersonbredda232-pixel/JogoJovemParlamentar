@@ -2,7 +2,7 @@
 
 - **Status:** Aceito
 - **Data:** 29/10/2026
-- **Complementado por:** ADR-013 (botões) e ADR-015 (organização do CSS)
+- **Complementado por:** ADR-013 (botões, substituído pelo ADR-020), ADR-015 (organização do CSS) e ADR-020 (direção visual)
 
 ## Contexto
 

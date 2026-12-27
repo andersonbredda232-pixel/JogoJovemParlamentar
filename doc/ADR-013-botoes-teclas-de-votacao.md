@@ -1,6 +1,6 @@
 # ADR-013 — Botões no formato de “teclas de votação”
 
-- **Status:** Aceito
+- **Status:** Substituído por ADR-020
 - **Data:** 04/11/2026
 - **Complementa:** ADR-010 e ADR-011
 
