@@ -86,7 +86,6 @@ RELAÇÃO COM O REGIMENTO INTERNO (RI) E A LEI ORGÂNICA (LOM)
 :root {
   --anil: #323380; /* anil oficial da Câmara: botão principal, casas feitas, barras */
   --anil-escuro: #26276a; /* anil do botão principal com o mouse em cima */
-  --tecla-anil: #1c1d55; /* base da "tecla" do botão principal */
   --anil-medio: #4a4db3; /* anil médio (carta de sorte) */
   --titulo: #323380; /* cor dos títulos */
   --faixa: #323380; /* faixa da etapa */
@@ -99,17 +98,21 @@ RELAÇÃO COM O REGIMENTO INTERNO (RI) E A LEI ORGÂNICA (LOM)
   --borda: #e1e2ef; /* bordas finas dos cartões */
   --linha: #e9eaf3; /* linhas finas */
   --borda-botao: #cdcfe3; /* borda dos botões brancos */
-  --tecla-clara: #b9bcd8; /* base da "tecla" dos botões brancos */
   --texto: #1d1f33; /* texto principal */
   --texto2: #545773; /* texto secundário (cinza azulado) */
   --vermelho: #c4242a; /* erros, vidas e alertas */
+  --verm-txt: #b3261e; /* texto vermelho com contraste sobre o branco */
   --ouro: #c98a00; /* estrelas */
   --veu: rgba(26, 27, 70, 0.62); /* véu escuro atrás do pop-up */
   --fonte-titulo: "Bebas Neue", "Arial Narrow", Arial, sans-serif; /* títulos: Bebas Neue (como o informativo Notícias da Casa) */
   --fonte-texto: Montserrat, Arial, Helvetica, sans-serif; /* texto: Montserrat */
-  --raio-cartao: 14px; /* cantos arredondados dos cartões */
-  --raio-botao: 10px; /* cantos arredondados dos botões */
-  --tecla: 4px; /* altura da borda de baixo dos botões (efeito de tecla) */
+  --raio: 4px; /* raio único de papel: cartões, botões e caixas (ADR-020) */
+  --raio-titulo: 14px; /* exceção: título e foto da tela inicial */
+  --verde-ok: #1d6b40; /* acerto, carimbo de deferido */
+  --verde-claro: #e3f2e8; /* fundo da alternativa certa */
+  --vermelho-claro: #fbeeee; /* fundo da alternativa errada */
+  --vermelho-txt: #8b2b2b; /* texto sobre o fundo vermelho claro */
+  --amarelo-aviso: #e5b300; /* filete do quadro de imprevisto */
   --casa: clamp(34px, 5.4vh, 50px); /* tamanho das casas do tabuleiro (acompanha a altura da tela) */
   --linha-tab: clamp(8px, 1.5vh, 14px); /* espaço entre as linhas do tabuleiro */
   color-scheme: light;
@@ -135,8 +138,11 @@ h1, h2 {
   text-wrap: balance;
 }
 :focus-visible {
-  outline: 3px solid var(--vermelho);
+  outline: 3px solid var(--anil); /* foco único, anil (ADR-020) */
   outline-offset: 2px;
+}
+[tabindex="-1"]:focus {
+  outline: none; /* títulos e enunciados que recebem o foco ao trocar de tela (ADR-021) */
 }
 .sub {
   color: var(--texto2);
@@ -281,9 +287,9 @@ body {
 
 /* ======================================================================
    BOTÕES
-   Principal (.go, anil), secundário (.sec2, borda), link (.lk) e
-   consulta (.lf). Os botões são "teclas de votação": uma borda
-   inferior mais grossa que afunda ao apertar
+   Principal (.go, anil cheio), secundário (.sec2, borda anil), link
+   (.lk) e consulta (.lf, link com lâmpada). Botões planos, raio único
+   de 4 px, sem pílulas nem "teclas" (ADR-020)
    ====================================================================== */
 button:disabled {
   opacity: 0.7;
@@ -336,9 +342,6 @@ button {
 button:active:not(:disabled) {
   transform: translateY(1px);
 }
-button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 3px solid #8f91d6;
-}
 .go, .boas .bt1 .go {
   background: var(--anil);
   color: #fff;
@@ -351,7 +354,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-color: var(--anil-escuro);
 }
 .sec2 {
-  border: 1px solid var(--borda-botao);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -360,39 +362,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--claro);
   border-color: var(--claro2);
 }
-.lf:hover:not(:disabled) {
-  background: var(--claro);
-}
 .lf:disabled {
   color: var(--texto2);
   opacity: 0.75;
 }
 .go, .boas .bt1 .go {
   min-height: 52px;
-  border: 0;
-  border-bottom: var(--tecla) solid var(--tecla-anil);
-  border-radius: 12px;
+  border: 2px solid var(--anil);
+  border-radius: var(--raio);
   font-size: 17px;
   letter-spacing: 0.2px;
   padding: 12px 18px;
-  transition: transform 0.08s, border-bottom-width 0.08s, background-color 0.12s;
-}
-.go:active:not(:disabled) {
-  transform: translateY(calc(var(--tecla) - 1px));
-  border-bottom-width: 1px;
 }
 .sec2, .bt button:not(.go), .ov .card button:not(.go) {
   min-height: 52px;
   color: var(--anil);
-  border: 2px solid var(--borda-botao);
-  border-bottom: var(--tecla) solid var(--tecla-clara);
-  border-radius: 12px;
+  border: 2px solid var(--anil);
+  border-radius: var(--raio);
   text-align: center;
-  transition: transform 0.08s, border-bottom-width 0.08s, background-color 0.12s;
-}
-.sec2:active, .bt button:not(.go):active, .ov .card button:not(.go):active {
-  transform: translateY(calc(var(--tecla) - 2px));
-  border-bottom-width: 2px;
 }
 .lf {
   width: auto;
@@ -400,18 +387,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   color: var(--anil);
-  border-radius: 999px;
-  font: 600 14.5px var(--fonte-texto);
+  background: none;
+  border: 0;
+  font: 600 15px var(--fonte-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   min-height: 44px;
-  padding: 6px 16px 6px 6px;
-  border: 2px solid var(--borda-botao);
+  padding: 6px 4px;
 }
 .lf .ico {
-  width: 30px;
-  height: 30px;
-  padding: 6px;
-  border-radius: 50%;
-  background: var(--claro);
+  width: 22px;
+  height: 22px;
 }
 .lk {
   width: auto;
@@ -427,9 +413,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   min-height: 44px;
   padding: 8px 10px;
 }
-.go:focus-visible, .sec2:focus-visible, #o button:focus-visible, .lf:focus-visible, .sg button:focus-visible, .ex button:focus-visible {
-  outline: 3px solid #f2c300;
-  outline-offset: 3px;
+.go:focus-visible {
+  outline-offset: 3px; /* o anil do foco aparece fora do botão anil */
 }
 
 /* ======================================================================
@@ -448,7 +433,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .fx {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px 14px;
 }
 .card, .pl, .boas-lado, .gab, .como, .cr, .lei, .rv {
   background: var(--painel);
@@ -459,7 +444,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--claro);
   color: var(--anil);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--raio);
   font: 600 12px var(--fonte-texto);
   padding: 3px 10px;
 }
@@ -473,41 +458,34 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   background: var(--anil);
   border-radius: 999px;
 }
-.fx span {
+.fx span { /* efeitos em texto, sem pílulas (ADR-020) */
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border-radius: 999px;
-  font: 600 13px var(--fonte-texto);
-  padding: 4px 10px;
-  background: var(--claro);
+  font: 700 14px var(--fonte-texto);
+  color: var(--texto2);
 }
+
 .fx .ico {
   width: 14px;
   height: 14px;
   margin: 0;
 }
 .fx .up {
-  background: #dcfae5;
-  color: #04250e;
+  color: var(--verde-ok);
 }
 .fx .dn {
-  background: #ffedea;
-  color: #831c1e;
+  color: var(--verm-txt);
 }
 .fx .nv {
-  border-color: var(--sobre-anil);
   color: var(--anil);
 }
-.rf {
+.rf { /* fonte legal: rodapé do papel */
   margin-top: 6px;
   font-size: 12.5px;
-  padding: 1px 8px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border-radius: 999px;
-  border: 1px solid var(--borda);
   color: var(--texto2);
   font-weight: 600;
 }
@@ -517,8 +495,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 
 /* ======================================================================
-   LEGIS E BALÃO DE FALA
-   O mascote narra o jogo; xh = feliz (pula), xs = triste (inclina)
+   LEGIS E BILHETE DO GABINETE
+   O mascote narra o jogo num bilhete timbrado ("Do gabinete de Legis"),
+   no lugar do balão de fala (ADR-020); xh = feliz (pula), xs = triste
+   (inclina)
    ====================================================================== */
 .ms {
   display: flex;
@@ -546,22 +526,27 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 .bb, .st .bb {
   position: relative;
-  background: var(--claro);
-  border-radius: 12px;
-  padding: 12px 14px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--anil); /* o timbre do papel */
+  border-radius: var(--raio);
+  padding: 10px 14px 12px;
 }
-.ms.so-texto .bb::before {
-  display: none; /* balão sem o Legis ao lado: sem o rabinho */
+.bb .bcab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font: 700 13px var(--fonte-texto);
+  color: var(--anil);
 }
-.ms .bb::before {
-  content: "";
-  position: absolute;
-  left: -8px;
-  top: 50%;
-  margin-top: -8px;
-  border-style: solid;
-  border-width: 8px 8px 8px 0;
-  border-color: transparent var(--claro) transparent transparent;
+.bb .bcab .ico {
+  width: 15px;
+  height: 15px;
+}
+.bb .carimbo {
+  float: right;
+  margin: 0 0 6px 10px;
 }
 
 /* ======================================================================
@@ -658,22 +643,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   order: 2;
   overflow: hidden;
   height: 250px;
-  border-radius: var(--raio-cartao);
+  border-radius: var(--raio-titulo);
 }
 .boas .tbox {
   padding: 14px 12px 16px;
   color: #fff;
   background: var(--anil);
-  border-radius: var(--raio-cartao);
+  border-radius: var(--raio-titulo);
 }
 .boas .tbox .je {
   display: block;
   font: 600 14px var(--fonte-texto);
   letter-spacing: 0.5px;
   opacity: 0.85;
-}
-.boas .bt1 button {
-  border-radius: var(--raio-botao);
 }
 
 /* ======================================================================
@@ -709,7 +691,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .pts i.on {
   background: var(--anil);
   width: 26px;
-  border-radius: 5px;
+  border-radius: 2px;
 }
 .cc1 {
   flex: 1;
@@ -722,7 +704,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   padding: 0 18px 24px;
   overflow: hidden;
   animation: fl 0.35s ease-out;
-  border-radius: 12px;
+  border-radius: var(--raio);
 }
 /* ilustração da etapa (a mesma faixa do jogo), com o ícone por cima */
 .cc1-img {
@@ -769,7 +751,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 /* ======================================================================
    TELA DO GABINETE
-   Cena do Legis atrás da mesa, balão e ficha do mandato (formulário)
+   Cena do Legis atrás da mesa, balão e a ficha do mandato como um
+   formulário de protocolo (cabeçalho da Câmara, campos e carimbo do
+   botão Protocolar) (ADR-020)
    ====================================================================== */
 .fm {
   display: flex;
@@ -884,11 +868,23 @@ input, textarea {
 .ex button:hover {
   background: var(--claro);
 }
+.fm .prot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -16px -16px 0;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--anil);
+  font: 600 12.5px var(--fonte-texto);
+  color: var(--texto2);
+}
+.fm .prot b {
+  color: var(--anil);
+}
 .fm h2.t {
   font-size: 34px;
   color: var(--anil);
-  padding-bottom: 2px;
-  border-bottom: 2px solid var(--claro2);
+  line-height: 1;
 }
 .gabl {
   display: flex;
@@ -906,12 +902,11 @@ input, textarea {
 .sg .on {
   background: var(--anil);
   border-color: var(--anil);
-  border-bottom: var(--tecla) solid var(--tecla-anil);
 }
 .ex button {
   width: auto;
   font-size: 13px;
-  border-radius: 999px;
+  border-radius: var(--raio);
   font-weight: 500;
   min-height: 44px;
   padding: 8px 14px;
@@ -1176,7 +1171,14 @@ input, textarea {
   align-items: center;
   gap: 10px;
   background: var(--faixa);
-  border-radius: var(--raio-cartao);
+  border-radius: var(--raio);
+}
+.tipo { /* linha "Pergunta · Parecer jurídico" logo abaixo da faixa */
+  font-size: 14.5px;
+  color: var(--texto2);
+}
+.tipo b {
+  color: var(--anil);
 }
 .cena .ce {
   font: 600 12px var(--fonte-texto);
@@ -1189,32 +1191,34 @@ input, textarea {
 
 /* ======================================================================
    PARTIDA: PERGUNTA E ALTERNATIVAS
-   Imprevisto, enunciado, alternativas com letras A–D (riscadas quando
-   erradas) e o botão de continuar
+   Imprevisto, enunciado e as alternativas como uma cédula: uma caixa só,
+   uma linha por alternativa, com a letra num quadrado (riscada quando
+   errada, verde quando certa) (ADR-020)
    ====================================================================== */
-#o .hid {
-  opacity: 0.35;
-  text-decoration: line-through;
-}
-#o .x::after {
-  font-weight: 500;
-  font-size: 13px;
-}
-/* resumo da etapa que terminou (tela de apresentação da etapa) */
+/* despacho da etapa que terminou: papel com órgão, texto, encaminhamento
+   e carimbo (ADR-020) */
 .resumo {
   display: grid;
   gap: 8px;
+  border-top: 3px solid var(--anil);
 }
 .resumo .rt {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 700;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--borda);
+}
+.resumo .rt b {
+  display: block;
+  font: 400 24px/1 var(--fonte-titulo);
+  letter-spacing: 1px;
   color: var(--anil);
 }
-.resumo .rt .ico {
-  width: 22px;
-  height: 22px;
+.resumo .rt small {
+  font-size: 12.5px;
+  color: var(--texto2);
 }
 .rmapa {
   display: grid;
@@ -1235,7 +1239,7 @@ input, textarea {
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: var(--raio);
   background: var(--claro);
   color: var(--texto2);
 }
@@ -1258,11 +1262,13 @@ input, textarea {
 }
 .evb {
   display: flex;
-  gap: 10px;
-  padding: 8px 12px;
+  gap: 12px;
+  padding: 10px 14px;
   font-size: 14.5px;
-  background: var(--claro);
-  border-radius: var(--raio-cartao);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--amarelo-aviso);
+  border-radius: var(--raio);
   align-items: center;
 }
 .evb b {
@@ -1282,80 +1288,83 @@ input, textarea {
   width: 26px;
   height: 26px;
 }
-.qc {
+.qc { /* o enunciado, direto no papel */
   line-height: 1.3;
   font-weight: 700;
-}
-.qc:focus {
-  outline: none; /* recebe o foco depois do OK do pop-up, sem moldura */
-}
-#o button:hover:not(:disabled) {
-  border-color: var(--anil);
+  font-size: 20px;
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
 }
 #o {
   display: grid;
-  counter-reset: alt;
+  background: var(--painel);
+  border: 1px solid var(--borda-botao);
+  border-radius: var(--raio);
+  overflow: hidden;
 }
 #o button {
+  width: 100%;
   line-height: 1.3;
-  position: relative;
   display: flex;
   align-items: center;
+  gap: 14px;
   min-height: 56px;
-  padding: 10px 14px 10px 54px;
-  border: 2px solid var(--borda-botao);
-  border-bottom: var(--tecla) solid var(--tecla-clara);
-  border-radius: 14px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--painel);
   font-weight: 600;
-  transition: transform 0.08s, border-bottom-width 0.08s, border-color 0.12s,
-          background-color 0.12s;
+  transition: background-color 0.12s;
 }
-#o button::before {
-  counter-increment: alt;
-  content: counter(alt, upper-alpha);
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  margin-top: -16px;
+#o button + button {
+  border-top: 1px solid var(--linha);
+}
+#o button:focus-visible {
+  outline-offset: -3px;
+}
+#o .le { /* a letra, num quadrado como na cédula */
+  flex: none;
   display: grid;
   place-items: center;
-  width: 32px;
+  width: 30px;
   height: 32px;
-  border-radius: 9px;
-  background: var(--claro);
+  border: 2px solid var(--anil);
+  border-radius: 2px;
   color: var(--anil);
   font: 400 20px/1 var(--fonte-titulo);
   letter-spacing: 0.5px;
 }
-#o button:active:not(:disabled) {
-  transform: translateY(calc(var(--tecla) - 2px));
-  border-bottom-width: 2px;
+#o .ot {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 #o .okb {
-  background: #e3f2e8 !important;
-  border-color: #247b50 !important;
-  color: #0f3d24 !important;
-  border-bottom: var(--tecla) solid #1a5c3a !important;
+  background: var(--verde-claro);
+  color: #0f3d24;
+  opacity: 1;
 }
-#o .okb::before {
-  background: #247b50;
+#o .okb .le {
+  background: var(--verde-ok);
+  border-color: var(--verde-ok);
   color: #fff;
 }
 #o .x {
-  text-decoration: line-through;
-  background: #fbeeee;
-  border-color: #efc9c9;
-  color: #8b2b2b;
+  background: var(--vermelho-claro);
+  color: var(--vermelho-txt);
   opacity: 1;
-  transform: translateY(calc(var(--tecla) - 2px));
-  border-bottom-width: 2px;
 }
-#o .x::before {
-  background: #f3d6d6;
-  color: #8b2b2b;
+#o .x .ot, #o .hid .ot {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
 }
-#o .hid::before {
-  opacity: 0.5;
+#o .x .le {
+  border-color: var(--vermelho-txt);
+  color: var(--vermelho-txt);
+}
+#o .hid {
+  opacity: 0.45;
 }
 
 /* ======================================================================
@@ -1395,13 +1404,13 @@ input, textarea {
   width: 64px;
   height: 64px;
   margin: 6px auto 0;
-  border-radius: 50%;
+  border-radius: var(--raio);
   background: var(--claro);
   color: var(--anil);
 }
 .cr.mau .ic {
-  background: #fbeeee;
-  color: #8b2b2b;
+  background: var(--vermelho-claro);
+  color: var(--vermelho-txt);
 }
 .cr .ic .ico {
   width: 32px;
@@ -1409,9 +1418,10 @@ input, textarea {
 }
 
 /* ======================================================================
-   POP-UP DE ERRO E AVISOS
-   Véu escuro (.ov) e o pop-up de Crowder (.corr); .shk faz a tela
-   tremer no erro
+   POP-UP DE ERRO, CARIMBOS E AVISOS
+   Véu escuro (.ov) e o pop-up de Crowder (.corr), que é um papel com o
+   carimbo INDEFERIDO; .carimbo também marca o acerto (DEFERIDO), o
+   despacho da etapa e a tela final (ADR-020); .shk faz a tela tremer
    ====================================================================== */
 .shk {
   animation: sk 0.25s;
@@ -1474,7 +1484,25 @@ input, textarea {
 .corr .go {
   font-size: 18px;
   padding: 14px;
-  border-radius: 6px;
+}
+.carimbo { /* carimbo de tinta: borda dupla, Bebas, levemente torto */
+  display: inline-block;
+  flex: none;
+  padding: 4px 10px 2px;
+  border: 3px double currentColor;
+  border-radius: var(--raio);
+  font: 400 20px/1 var(--fonte-titulo);
+  letter-spacing: 2px;
+  transform: rotate(-6deg);
+}
+.carimbo.ok {
+  color: var(--verde-ok);
+}
+.carimbo.neg {
+  color: var(--verm-txt);
+}
+.carimbo.az {
+  color: var(--anil);
 }
 .corr {
   max-width: 460px;
@@ -1487,30 +1515,16 @@ input, textarea {
 .corr .tt {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  background: #ffedea;
-  color: #831c1e;
-  border-bottom: 1px solid #f6cfc9;
+  border-top: 4px solid var(--vermelho);
+  border-bottom: 1px solid var(--borda);
+  color: var(--verm-txt);
 }
 .corr .tt small {
   display: block;
-  color: #831c1e;
-}
-.corr .xx {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font: 900 22px/1 var(--fonte-texto);
-  background: var(--vermelho);
-  color: #fff;
-}
-.corr .xx .ico {
-  width: 22px;
-  height: 22px;
+  color: var(--verm-txt);
 }
 .corr small {
   font: 700 13px var(--fonte-texto);
@@ -1521,68 +1535,111 @@ input, textarea {
   gap: 6px;
   background: var(--claro);
   padding: 12px 14px;
-  border-left: 0;
-  border-radius: 12px;
+  border-left: 3px solid var(--anil);
+  border-radius: var(--raio);
 }
 
 /* ======================================================================
    TELA FINAL
-   Resultado, certificado da lei, números da partida e Para rever
+   Vitória: a lei publicada no Diário Oficial (do jogo). Derrota: o
+   despacho de arquivamento. Depois, os números da partida e Para rever,
+   com o comentário de cada erro (ADR-020)
    ====================================================================== */
 .lei {
-  outline: 2px solid var(--borda);
-  outline-offset: -10px;
-  padding: 26px 22px;
-  text-align: center;
+  padding: 16px 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  position: relative;
+  border-top: 4px solid var(--anil);
+}
+.lei .do {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--texto);
+  font: 400 26px/1 var(--fonte-titulo);
+  letter-spacing: 1px;
+  color: var(--texto);
+}
+.lei .do small {
+  font: 600 12px var(--fonte-texto);
+  letter-spacing: 0;
+  color: var(--texto2);
 }
 .lei .lt {
-  font: 400 20px var(--fonte-titulo);
-  letter-spacing: 2px;
-  color: var(--titulo);
+  font: 700 15px/1.35 var(--fonte-texto);
+  text-align: center;
+  color: var(--texto);
 }
 .lei q {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.3;
   quotes: "“" "”";
   overflow-wrap: anywhere;
 }
-.lei .au {
+.lei p {
   font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.lei .au {
+  font-size: 14px;
   color: var(--texto2);
   overflow-wrap: anywhere;
 }
-.sel {
-  align-self: center;
-  font: 400 15px var(--fonte-titulo);
-  letter-spacing: 2px;
-  color: var(--vermelho);
-  border: 1px solid var(--vermelho);
-  border-radius: 8px;
-  padding: 3px 12px;
-  transform: rotate(-5deg);
+.lei .carimbo {
+  align-self: flex-end;
   margin-top: 4px;
 }
 .rv {
   display: grid;
-  gap: 8px;
+  gap: 10px;
+  background: none;
+  border: 0;
 }
 .rv h2 {
   color: var(--titulo);
 }
-.rv div {
+.rv .sub {
+  margin-top: -6px;
+}
+.rvi { /* um erro: onde foi, a pergunta, o que marcou e por quê, a certa */
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
   background: var(--painel);
   border: 1px solid var(--borda);
-  border-radius: 4px;
-  padding: 8px 12px;
-  font-size: 14px;
+  border-left: 3px solid var(--anil);
+  border-radius: var(--raio);
+  font-size: 14.5px;
 }
-.rv b {
+.rvi .onde {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--texto2);
+}
+.rvi .pq {
+  font-weight: 700;
+}
+.rvi .mk {
+  padding-left: 10px;
+  border-left: 2px solid var(--vermelho-claro);
+}
+.rvi .mk s {
+  font-weight: 600;
+  color: var(--vermelho-txt);
+  text-decoration-thickness: 2px;
+}
+.rvi .mk span {
   display: block;
+  color: var(--texto2);
+}
+.rvi .ct {
+  color: var(--verde-ok);
+  font-weight: 700;
 }
 .fimg {
   display: flex;
@@ -1599,6 +1656,9 @@ input, textarea {
   font: 400 48px/1.1 var(--fonte-titulo);
   letter-spacing: 1px;
   text-align: center;
+}
+.big.dr {
+  color: var(--verm-txt); /* derrota */
 }
 .rs {
   display: grid;
@@ -1620,7 +1680,8 @@ input, textarea {
   border-left: 0;
 }
 .rs b {
-  font: 700 22px var(--fonte-texto);
+  font: 400 32px/1 var(--fonte-titulo); /* números em Bebas Neue (ADR-020) */
+  letter-spacing: 0.5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1727,14 +1788,11 @@ input, textarea {
     font-size: 14px;
   }
   .qc {
-    font-size: 16.5px;
-    padding: 10px 12px;
-  }
-  #o {
-    gap: 7px;
+    font-size: 18px;
   }
   #o button {
     font-size: 15px;
+    min-height: 50px;
   }
   .st > .go {
     padding: 12px;
@@ -1750,11 +1808,6 @@ input, textarea {
   /* --- Pop-up de erro e avisos --- */
   .corr .tt {
     padding: 10px 14px;
-  }
-  .corr .xx {
-    width: 32px;
-    height: 32px;
-    font-size: 18px;
   }
   .corr .tt b {
     font-size: 25px;
@@ -2017,12 +2070,7 @@ input, textarea {
     height: clamp(84px, 14vh, 150px) !important;
   }
   .qc {
-    font-size: clamp(18px, 2.9vh, 26px);
-    padding: clamp(14px, 2.4vh, 26px) 22px;
-  }
-  #o {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 14px;
+    font-size: clamp(20px, 3vh, 28px);
   }
   #o button {
     font-size: clamp(16px, 2.3vh, 21px);
@@ -2062,19 +2110,20 @@ input, textarea {
 
   /* --- Botões --- */
   .go:hover:not(:disabled), .boas .bt1 .go:hover {
-    background: #3b3d96;
+    background: var(--anil-escuro);
   }
   .sec2:hover, .bt button:not(.go):hover, .ov .card button:not(.go):hover {
     background: var(--claro);
-    border-color: var(--claro2);
-    border-bottom-color: var(--tecla-clara);
+  }
+  .lf:hover:not(:disabled) {
+    color: var(--anil-escuro);
   }
 
   /* --- Partida: pergunta e alternativas --- */
   #o button:hover:not(:disabled) {
-    border-bottom-color: var(--tecla-anil);
+    background: var(--claro);
   }
-  #o button:hover:not(:disabled)::before {
+  #o button:hover:not(:disabled) .le {
     background: var(--anil);
     color: #fff;
   }
@@ -2087,7 +2136,7 @@ input, textarea {
 
   /* --- Partida: pergunta e alternativas --- */
   #o button:hover:not(:disabled) {
-    border-color: var(--borda-botao);
+    background: var(--painel);
   }
 }
 
@@ -2538,6 +2587,20 @@ fetch('./perguntas.json', { cache: 'no-cache' })
     if (typeof G == 'undefined' || G.tela != 'jogo') usarPerguntasNovas(); // fora da partida, troca já
   })
   .catch(() => {}); // sem o arquivo, ficam as perguntas de reserva
+
+/* ----------------------------------------------------------------------
+   DESPACHO: quem assina o despacho de cada etapa concluída e a palavra do
+   carimbo (ADR-020). A Prefeitura não tem despacho: ela sanciona ou veta.
+   A equipe pedagógica deve conferir estes nomes e palavras.
+   ---------------------------------------------------------------------- */
+const DESPACHO = {
+  protocolo: ['Presidência da Câmara', 'ADMITIDO'],
+  procuradoria: ['Procuradoria', 'PARECER EMITIDO'],
+  ccl: ['Comissão de Constituição e Legalidade', 'APROVADO'],
+  tematicas: ['Comissões Temáticas', 'APROVADO'],
+  financas: ['Comissão de Finanças e Orçamento', 'APROVADO'],
+  plenario: ['Plenário', 'APROVADO'],
+};
 
 const EXEMPLOS = ['Institui a Semana Municipal da Leitura nas escolas','Cria o programa Praça Viva de cuidado com as praças','Institui o Dia Municipal do Skate'];
     </script>
@@ -3019,12 +3082,15 @@ function fimDeJogo(win, motivo) {
 // Com AVISO_MESES meses ou menos, o Legis avisa que o mandato está no fim.
 const AVISO_MESES = 6;
 
-// Balão de fala do Legis. Na partida, o Legis já aparece de terno na faixa
-// da etapa, então o balão vem só com o texto (fala). Na tela final, o
-// balão vem com o Legis de terno (legis). Humor: n normal, h feliz, s triste.
-const fala = t => `<div class="ms so-texto"><div class="bb">${t}</div></div>`;
+// Bilhete do gabinete do Legis (ADR-020). Na partida, o Legis já aparece de
+// terno na faixa da etapa, então o bilhete vem só com o texto (fala). Na
+// tela final, vem com o Legis de terno (legis). Humor: n normal, h feliz,
+// s triste. carimbo(palavra, cor) desenha um carimbo: ok, neg ou az.
+const bilhete = t => `<div class="bb"><p class="bcab">${ico('lapis')}Do gabinete de Legis</p>${t}</div>`;
+const fala = t => `<div class="ms so-texto">${bilhete(t)}</div>`;
 const legis = (t, m = 'n') =>
-  `<div class="ms"><img class="mc x${m}" src="${PATO_TERNO}" alt="" style="height:94px"><div class="bb">${t}</div></div>`;
+  `<div class="ms"><img class="mc x${m}" src="${PATO_TERNO}" alt="" style="height:94px">${bilhete(t)}</div>`;
+const carimbo = (t, cor) => `<span class="carimbo ${cor}">${t}</span>`;
 
 // Recortes (viewBox) das cenas desenhadas: no computador mostra a cena
 // inteira; no celular, só a parte do meio, em volta do Legis.
@@ -3098,7 +3164,7 @@ const CENA_GABINETE = fala =>
 function vMenu() {
   const sg = (v, t) => `<button type="button" data-a="trat" data-v="${v}" class="${G.trat == v ? 'on' : ''}" aria-pressed="${G.trat == v}">${t}</button>`;
   return `<div class="gabw"><aside class="gabl"><h1 class="sr">Seu gabinete</h1>${CENA_GABINETE('Vamos montar o seu gabinete!')}</aside>
-<form class="card fm gab" id="fm" novalidate><h2 class="t">Ficha do mandato</h2>
+<form class="card fm gab" id="fm" novalidate><p class="prot"><span>Câmara Municipal de Campinas</span><b>Protocolo</b></p><h2 class="t">Ficha do mandato</h2>
 <div><span class="lb">Você será</span><div class="sg">${sg('a', 'Vereadora')}${sg('o', 'Vereador')}</div></div>
 <div><label class="lb" for="nome">Seu nome</label><input id="nome" maxlength="40" autocomplete="off" placeholder="Ex: Bruna Rafaela" value="${esc(G.nome)}"></div>
 <div><label class="lb" for="proj">Seu projeto de lei</label><textarea id="proj" maxlength="90" rows="2" placeholder="Ex: Institui a Semana Municipal da Leitura nas escolas">${esc(G.proj)}</textarea></div>
@@ -3139,8 +3205,13 @@ function cena(gr, ant) {
   const fig = ilus
     ? `<div class="cena-ilus" aria-hidden="true"><svg data-vb="faixa" viewBox="${vbFaixa()}" preserveAspectRatio="xMidYMid slice">${ilus.replace(/@L/g, PATO_TERNO)}</svg></div>`
     : '';
-  return `<div class="cena ${gr ? 'gr' : ''} ${ilus ? 'ilus' : ''}">${fig}<div class="cena-tx"><span class="ce">${et.local}</span><h1 class="t">${et.nome}</h1><span class="cc">${ant ? 'Etapa concluída' : G.pos >= FIM ? 'Decisão do Prefeito' : casa().n}</span></div></div>`;
+  const tx = gr
+    ? `<span class="ce">${et.local}</span><h1 class="t">${et.nome}</h1><span class="cc">${ant ? 'Etapa concluída' : `Etapa ${casa().e + 1} de ${ETAPAS.length}`}</span>`
+    : `<h1 class="t">${et.nome}</h1>`;
+  return `<div class="cena ${gr ? 'gr' : ''} ${ilus ? 'ilus' : ''}">${fig}<div class="cena-tx">${tx}</div></div>`;
 }
+// Linha logo abaixo da faixa: o que é esta casa e o assunto da etapa.
+const tipo = t => `<p class="tipo"><b>${t}</b> · ${G.pos >= FIM ? 'Decisão do Prefeito' : etapa().local}</p>`;
 
 // --- Palco: o centro da partida, conforme G.fase ---
 //   'fimEtapa' encerramento da etapa anterior (resumo e caminho do projeto)
@@ -3162,13 +3233,13 @@ function vPalco() {
     return cena(1, 1) + vResumo() + `<button class="go" data-a="fimEtapa">Prosseguir</button>`;
   if (G.fase == 'veto')
     return (
-      cena() +
+      cena() + tipo('Veto') +
       `<div class="cr mau"><span class="tp">Decisão do Prefeito</span><span class="ic">${ico('alerta')}</span><h2 class="t">Veto!</h2><p>O Prefeito vetou o seu projeto. A Câmara pode derrubar o veto pelo voto da maioria absoluta dos vereadores (LOM, art. 51). Responda certo para derrubá-lo.</p></div><button class="go" data-a="veto">Responder</button>`
     );
   if (G.fase == 'carta') {
     const c = CARTAS[G.carta];
     return (
-      cena() +
+      cena() + tipo(c.bom ? 'Carta de sorte' : 'Carta de azar') +
       `<div class="cr ${c.bom ? 'bom' : 'mau'}"><span class="tp">${c.bom ? 'Carta de sorte' : 'Carta de azar'}</span><span class="ic">${ico(c.ic)}</span><h2 class="t">${c.nome}</h2><p>${c.txt}</p>${chips(G.cartaFx)}</div><button class="go" data-a="continuar">${G.perdeu ? 'Ver resultado' : c.fx.extra ? 'Responder' : 'Continuar'}</button>`
     );
   }
@@ -3179,7 +3250,7 @@ function vPalco() {
     ev = src == 'evento' ? EVENTOS[G.q.ev] : null;
   // fala do Legis
   const texto = r
-    ? `<b>Isso mesmo!</b> ${r.tent > 1 ? `Você acertou na ${r.tent}ª tentativa. ` : ''}${r.sobra && r.tent > 1 ? 'Como só restava esta alternativa, ela vale 1 estrela. ' : ''}${esc(q[5])}<br><span class="rf">${esc(q[6])}</span>`
+    ? `${carimbo('DEFERIDO', 'ok')}<b>Isso mesmo!</b> ${r.tent > 1 ? `Você acertou na ${r.tent}ª tentativa. ` : ''}${r.sobra && r.tent > 1 ? 'Como só restava esta alternativa, ela vale 1 estrela. ' : ''}${esc(q[5])}<br><span class="rf">${esc(q[6])}</span>`
     : G.mes <= 0
       ? 'O tempo do mandato acabou: continue acertando, porque um erro agora encerra a partida.'
       : G.mes <= AVISO_MESES && !desc.length
@@ -3192,7 +3263,7 @@ function vPalco() {
             ? 'Questionamento jurídico! Responda para o projeto seguir.'
             : src == 'veto'
               ? 'Derrube o veto: acerte para a Câmara promulgar a lei.'
-              : 'Acerte para avançar uma casa.';
+              : ''; // pergunta comum: sem bilhete (a linha "Pergunta · ..." já diz o que é)
   // alternativa: certa (após o acerto), riscada (já tentada) ou escondida (consulta)
   const classe = i => (r && i == 1 ? 'okb' : desc.includes(i) ? 'x' : G.hid.includes(i) ? 'hid' : '');
   const travada = i => r || G.corr || desc.includes(i) || G.hid.includes(i);
@@ -3200,6 +3271,7 @@ function vPalco() {
   const estado = i => (r && i == 1 ? ', resposta certa' : desc.includes(i) ? ', errada, já tentada' : G.hid.includes(i) ? ', descartada pela Procuradoria' : '');
   return (
     cena() +
+    tipo(src == 'evento' ? 'Imprevisto' : src == 'extra' ? 'Questionamento jurídico' : src == 'veto' ? 'Veto' : 'Pergunta') +
     (ev ? `<div class="evb"><i>${ico(ev.ic)}</i><div><b>Casa de imprevisto: ${ev.nome}</b>${ev.txt} Aqui, errar não tira vida.</div></div>` : '') +
     (texto ? fala(texto) : '') +
     `<div class="card qc" tabindex="-1">${esc(q[0])}</div>
@@ -3217,7 +3289,8 @@ function vResumo() {
   const at = casa().e;
   if (!at) return '';
   const mapa = ETAPAS.map((e, i) => `<li class="${i < at ? 'feita' : i == at ? 'atual' : ''}" title="${e.nome}"><i>${i < at ? ico('certo') : ico(e.ic)}</i><span class="sr">${e.nome}${i < at ? ' (concluída)' : i == at ? ' (atual)' : ''}</span></li>`).join('');
-  return `<div class="card resumo"><p class="rt">${ico('confere')}O que aconteceu nesta etapa</p><p>${ETAPAS[at - 1].feito}</p><p class="prox">Próxima etapa: <b>${ETAPAS[at].nome}</b></p><ol class="rmapa" aria-label="Caminho do projeto">${mapa}</ol></div>`;
+  const [orgao, palavra] = DESPACHO[ETAPAS[at - 1].id] || [ETAPAS[at - 1].nome, 'CONCLUÍDO'];
+  return `<div class="card resumo"><div class="rt"><div><b>Despacho</b><small>${orgao} · PL nº ${G.num}/${G.ano}</small></div>${carimbo(palavra, 'az')}</div><p>${ETAPAS[at - 1].feito}</p><p class="prox">Encaminhe-se à etapa seguinte: <b>${ETAPAS[at].nome}</b></p><ol class="rmapa" aria-label="Caminho do projeto">${mapa}</ol></div>`;
 }
 
 // --- Pop-up de erro (Crowder): alternativa escolhida, comentário dela,
@@ -3228,7 +3301,7 @@ function vPop() {
     p = G.corr,
     com = q[p.i + 5] || q[5];
   return `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="pt" aria-describedby="pd"><div class="corr">
-<div class="tt"><span class="xx" aria-hidden="true">${ico('fechar')}</span><div><small>Resposta errada</small><b id="pt">Não foi desta vez</b></div></div>
+<div class="tt"><div><small>Resposta errada</small><b id="pt">Não foi desta vez</b></div>${carimbo('INDEFERIDO', 'neg')}</div>
 <div class="cp"><div class="esc"><small>Você escolheu</small><s>${esc(q[p.i])}</s></div>
 <div class="por"><small>Por que não?</small><p id="pd">${esc(com)}</p><span class="rf">${ico('fonte')}Fonte da pergunta: ${esc(q[6])}</span></div>
 ${chips(p.fx)}
@@ -3246,23 +3319,35 @@ function vJogo() {
   );
 }
 
-// --- Tela final: certificado (vitória) ou motivo (derrota), números e Para rever ---
+// --- Tela final (ADR-020) ---
+// Vitória: a lei publicada no Diário Oficial do jogo, com número fictício
+// (16. + número do PL). Derrota: o despacho de arquivamento, com o motivo.
+// Depois, os números da partida e Para rever: onde foi o erro, a pergunta,
+// o que o jogador marcou com o comentário de cada errada, a certa e a fonte.
 function vFim() {
   // números da partida: só valores simples, sem frações (nada de "15/17")
   const res = `<div class="rs"><div><b>${ico('estrela', 'est')}${G.estrelas}</b>estrelas${G.novoRecorde ? ' · recorde!' : ''}</div><div><b>${ico('coracao', 'vida')}${G.vidas}</b>${G.vidas == 1 ? 'vida sobrou' : 'vidas sobraram'}</div><div><b>${G.mes}</b>${G.mes == 1 ? 'mês restante' : 'meses restantes'}</div></div>`;
   const rev = G.erros.length
-    ? `<div class="rv"><h2 class="t">Para rever</h2>${G.erros.map(e => `<div><b>${esc(e[0])}</b>Você marcou: ${e[3].map(esc).join(' · ')}<br>Certa: ${esc(e[1])} <span class="rf">${esc(e[2])}</span></div>`).join('')}</div>`
+    ? `<div class="rv"><h2 class="t">Para rever</h2><p class="sub">As perguntas em que você errou, com o porquê.</p>${G.erros
+        .map(
+          e => `<div class="rvi"><span class="onde">${esc(e[5] || '')}</span><span class="pq">${esc(e[0])}</span>${e[3]
+            .map((m, k) => `<div class="mk"><s>${esc(m)}</s><span>${esc((e[6] || [])[k] || '')}</span></div>`)
+            .join('')}<span class="ct">Certa: ${esc(e[1])}</span>${e[4] ? `<span>${esc(e[4])}</span>` : ''}<span class="rf">${ico('fonte')}${esc(e[2])}</span></div>`,
+        )
+        .join('')}</div>`
     : '';
   const bt = `<div class="bt"><button class="go" data-a="denovo">${G.win ? 'Novo mandato' : 'Tentar de novo'}</button><button data-a="sair">Início</button></div>`;
   const cargoFinal = `<span class="rb" style="align-self:flex-start">${nomeCargo(cargo())}</span>`;
+  const hoje = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const autoria = esc(tit() + ' ' + G.nome);
   // vitória com veto derrubado: a lei é promulgada (não sancionada)
   const v = G.vetoDerrubado;
   if (G.win)
     return `<div class="fimg"><div><h1 class="big">${v ? 'Promulgada!' : 'Sanção!'}</h1>${legis(v ? 'Parabéns. A Câmara derrubou o veto e seu projeto virou lei municipal.' : 'Parabéns. Seu projeto foi transformado em lei municipal.', 'h')}
-<div class="lei"><span class="lt">LEI MUNICIPAL</span><q>${esc(G.proj)}</q><span class="au">Projeto de Lei nº ${G.num}/${G.ano} · Autoria: ${esc(tit() + ' ' + G.nome)}${v ? ' · Veto derrubado pela Câmara' : ''}</span><span class="sel">${v ? 'PROMULGADA' : 'SANCIONADA'}</span></div></div>
+<div class="lei"><p class="do">Diário Oficial<small>Jogo Jovem Parlamentar · ${hoje}</small></p><p class="lt">LEI Nº 16.${String(G.num).padStart(3, '0')}, DE ${hoje.toUpperCase()}</p><q>${esc(G.proj)}</q><p>${v ? 'A Câmara Municipal de Campinas derrubou o veto e promulga a seguinte lei, ' : 'A Câmara Municipal de Campinas aprovou e o Prefeito sanciona a seguinte lei, '}originada do Projeto de Lei nº ${G.num}/${G.ano}.</p><span class="au">Autoria: ${autoria}${v ? ' · Veto derrubado pela Câmara' : ''}</span>${carimbo(v ? 'PROMULGADA' : 'SANCIONADA', 'az')}</div></div>
 <div>${cargoFinal}${res}<p class="sub">Bônus ${v ? 'final' : 'da sanção'}: +${G.bonus} ${G.bonus == 1 ? 'estrela' : 'estrelas'} (uma por vida que sobrou).</p>${bt}${rev}</div></div>`;
   return `<div class="fimg"><div><h1 class="big dr">${G.motivo[0]}</h1>${legis(G.motivo[1] + ' Todo projeto pode ser reapresentado: tente outra vez!', 's')}
-<div class="card"><b>${esc(G.proj)}</b><br><span class="sub">PL nº ${G.num}/${G.ano} · ${esc(tit() + ' ' + G.nome)} · parou em ${etapa().nome}</span></div></div>
+<div class="lei arq"><p class="do">Despacho<small>${hoje}</small></p><p>Arquive-se o Projeto de Lei nº ${G.num}/${G.ano}, de autoria de ${autoria}, que parou na etapa ${etapa().nome}:</p><q>${esc(G.proj)}</q><span class="au">Motivo: ${G.motivo[0] == 'SEM VIDAS' ? 'o gabinete ficou sem vidas' : 'fim do mandato'}.</span>${carimbo('ARQUIVADO', 'neg')}</div></div>
 <div>${cargoFinal}${res}${bt}${rev}</div></div>`;
 }
 
